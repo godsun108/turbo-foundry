@@ -1,0 +1,13 @@
+parameter_id,parameter,expression,value,unit,evidence_class,status,notes
+ESC-001,balance_frequency,f,4,Hz,A,preliminary_target,WP-09 target; not measured
+ESC-002,beats_per_complete_cycle,2,2,beats/cycle,D,derived_target,4 Hz means 8 beats per second
+ESC-003,full_cycle_period,1/f,0.25,s,D,derived_target,Ideal period at exactly 4 Hz
+ESC-004,beat_interval,1/(2f),0.125,s,D,derived_target,Ideal interval at exactly 4 Hz
+ESC-005,events_per_cycle_general,b,,events/cycle,H,open,Must be defined by selected escapement kinematics
+ESC-006,events_per_escape_revolution_general,L,,events/rev,H,open,Must be defined by selected escapement kinematics
+ESC-007,escape_wheel_teeth,N,,teeth,H,open,No C-01 tooth count assigned
+ESC-008,escape_speed_general,60*f*b/L,,rpm,D,conditional,Requires approved f b and L
+ESC-009,escape_speed_conventional_lever,480/N,,rpm,D,conditional,One advancement per beat; b=2 and L=N
+ESC-010,escape_speed_one_event_per_cycle,240/N,,rpm,D,sensitivity_only,One advancement per complete cycle; not selected
+ESC-011,fourth_arbor_speed,1,,rpm,H,conditional,Provisional direct running-seconds arbor hypothesis from WP-SQ-06
+ESC-012,fourth_to_escape_ratio_conventional,480/N,,ratio,D,conditional,Only if fourth arbor is 1 rpm and directly drives escape pinion via external mesh
