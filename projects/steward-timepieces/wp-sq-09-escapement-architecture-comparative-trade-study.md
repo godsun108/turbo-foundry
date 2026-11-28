@@ -180,23 +180,23 @@ The intended product is a durable, maintainable mechanical watch. Serviceability
 
 The following sources inform the qualitative comparison. Manufacturer statements are identified as such and are not treated as independent proof of C-01 performance.
 
-1. **Horology Atlas — Detached Lever Escapement.** Overview of the lever, pallet, impulse jewel, safety arrangement and common wristwatch use.  
-   https://horologyatlas.com/escapements/detached-lever-escapement/
+1. **Horology Atlas — Detached lever escapement.** Describes the pallet fork, impulse pin, detached balance arc, safety action and lubrication requirement.  
+   https://horologyatlas.com/escapements/lever-escapement
 
-2. **ScienceDirect — Instrumentation of a contact with the Finite Element Method and experimental coupling: The case of the Swiss lever escapement mechanism.** Technical discussion of Swiss lever contacts and the release, impulse and fall sequence.  
-   https://www.sciencedirect.com/science/article/abs/pii/S0020740318306504
+2. **Rolland et al., Tribology International (2017) — Instrumentation of a contact with the Finite Element Method and experimental coupling: The case of the Swiss lever escapement mechanism.** Peer-reviewed technical study of Swiss-lever contact dynamics; describes release, impulse and fall phases and frictional dissipation.  
+   https://www.sciencedirect.com/science/article/pii/S0301679X17301299
 
-3. **Hodinkee — In-Depth: The Modern Watch Escapement, Part I.** Explanatory discussion of Swiss lever sliding contacts, lubrication and established use.  
-   https://www.hodinkee.com/articles/in-depth-the-modern-watch-escapement-part-i
+3. **Hodinkee — In-Depth: The Modern Watch Escapement, And How It Got That Way.** Technical editorial context for modern escapement families, including Co-Axial development and impulse arrangement.  
+   https://www.hodinkee.com/articles/the-modern-watch-escapement-and-how-it-got-that-way
 
-4. **Swatch Group / Omega — The Co-Axial Story.** Manufacturer explanation of the Co-Axial design intent and friction/lubrication claims. These claims require independent validation for any C-01 implementation.  
-   https://www.omegawatches.com/planet-omega/watchmaking/the-co-axial-escapement
+4. **Omega official user manual — Co-Axial escapement statement.** Manufacturer states that its Co-Axial escapement reduces friction and lubrication need. Treat this as a manufacturer claim requiring independent validation for any C-01 implementation.  
+   https://media.omegawatches.com/documents/manuals/31032425004001_User_Manual_EN.pdf
 
-5. **British Horological Institute — 2024 article on escapement developments.** Comparative discussion of lever and Co-Axial architecture, lubrication and manufacturing demands.  
-   https://bhi.co.uk/
+5. **Hodinkee — Watch 101: Detent Escapement.** Explains direct impulse, low lubrication requirement, shock-triggered release risk and lack of self-starting in traditional detent forms.  
+   https://www.hodinkee.com/watch101/detent-escapement
 
-6. **Hodinkee — The Detent Escapement.** Historical and technical context for detent efficiency and shock sensitivity.  
-   https://www.hodinkee.com/articles/the-detent-escapement
+6. **Horology Atlas — Escapement Encyclopedia.** Comparative reference for lever, detent and Co-Axial family descriptions.  
+   https://horologyatlas.com/escapements
 
 The source set is an initial study bibliography, not a complete technical design package. Before detailed design, obtain exact technical drawings and manuals for the chosen reference implementation and record revision, applicability, permissions and provenance.
 
