@@ -1,7 +1,12 @@
 import unittest
+from math import cos, radians, sin
 from c01_escapement_wheel_geometry import (
     generate_openscad, sample_sector_fixture, validate_wheel_input
 )
+
+
+def polar(radius, angle_deg):
+    return [radius*cos(radians(angle_deg)), radius*sin(radians(angle_deg))]
 
 
 class EscapeWheelGeometryTests(unittest.TestCase):
@@ -25,13 +30,13 @@ class EscapeWheelGeometryTests(unittest.TestCase):
 
     def test_sector_outside_pitch_rejected(self):
         data=sample_sector_fixture()
-        data["sector_profile_xy_mm"]=[[2,-20],[3,-20],[3,20],[2,20]]
+        data["sector_profile_xy_mm"]=[polar(2,-20),polar(3,-20),polar(3,20),polar(2,20)]
         with self.assertRaisesRegex(ValueError,"half the angular tooth pitch"):
             validate_wheel_input(data)
 
     def test_missing_sector_boundary_rejected(self):
         data=sample_sector_fixture()
-        data["sector_profile_xy_mm"]=[[2,-10],[3,-10],[3,10],[2,10]]
+        data["sector_profile_xy_mm"]=[polar(2,-10),polar(3,-10),polar(3,10),polar(2,10)]
         with self.assertRaisesRegex(ValueError,"both +/- half-pitch"):
             validate_wheel_input(data)
 
@@ -43,7 +48,9 @@ class EscapeWheelGeometryTests(unittest.TestCase):
 
     def test_self_intersection_rejected(self):
         data=sample_sector_fixture()
-        data["sector_profile_xy_mm"]=[[2,-15],[3,15],[3,-15],[2,15]]
+        data["sector_profile_xy_mm"]=[
+            polar(2,-15),polar(3,-10),polar(2,15),polar(3,10),polar(2.5,0)
+        ]
         with self.assertRaisesRegex(ValueError,"self-intersecting"):
             validate_wheel_input(data)
 

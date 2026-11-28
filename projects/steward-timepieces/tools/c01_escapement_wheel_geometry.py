@@ -92,7 +92,6 @@ def validate_wheel_input(data: dict[str, Any]) -> dict[str, Any]:
             raise ValueError("all sector vertices must lie within +/- half the angular tooth pitch")
         radii.append(radius)
         angles.append(angle)
-    # Sector edges must reach both pitch boundaries to close a complete wheel pattern.
     if not any(abs(a+half)<=1e-6 for a in angles) or not any(abs(a-half)<=1e-6 for a in angles):
         raise ValueError("sector profile must include vertices on both +/- half-pitch boundaries")
     center=data.get("wheel_center_xy_mm",[0.0,0.0])
@@ -173,12 +172,13 @@ def sample_sector_fixture() -> dict[str, Any]:
         "configuration_revision":"TEST-ONLY",
         "source_revision":"SYNTHETIC-FIXTURE",
         "evidence_id":"UNIT-TEST-NOT-DESIGN-EVIDENCE",
-        "profile_definition":"synthetic rectangular sector, not an escapement tooth",
+        "profile_definition":"synthetic sector polygon, not an escapement tooth",
         "tooth_count":12,
         "thickness_mm":0.2,
         "bore_diameter_mm":0.5,
         "wheel_center_xy_mm":[0.0,0.0],
         "sector_profile_xy_mm":[
-            [2.0,-15.0],[3.0,-15.0],[3.0,15.0],[2.0,15.0]
+            [1.931851653,-0.517638090],[2.897777479,-0.776457135],
+            [2.897777479,0.776457135],[1.931851653,0.517638090]
         ]
     }
