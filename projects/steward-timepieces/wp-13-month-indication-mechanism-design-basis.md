@@ -1,8 +1,8 @@
 # STEWARD C-01 — WP-13 Month Indication Mechanism Design Basis
 
 - **Document ID:** SEB-C01-WP-13
-- **Revision:** 0.1
-- **Status:** Approved scope direction for engineering development; mechanism architecture and geometry open
+- **Revision:** 0.2
+- **Status:** Approved scope direction; architecture trade study issued, physical mechanism and geometry open
 - **Supersedes:** The month-indication scope-decision portion of WP-12 Rev 0.1 only
 - **Software:** `tools/c01_month_indication.py`
 - **Verification:** `tools/test_c01_month_indication.py`
@@ -37,6 +37,8 @@ The month indication shall:
 The month index is a state from 0 to 11. This software convention does not prescribe a physical 12-tooth star, gear tooth count, cam profile, or component dimensions.
 
 ## 3. Architecture candidates
+
+The comparative evaluation and preliminary work allocation are controlled by [WP-14 Calendar Architecture Trade Study](wp-14-calendar-architecture-trade-study.md). WP-14 advances Candidate A as the low-complexity reference and Candidate B as the preferred development challenger; this is not a final architecture selection.
 
 ### A — Twelve-position month star / disc with independent corrector
 A 12-position month disc or ring is retained by a jumper and advanced by a monthly actuator. A separate corrector provides month setting. This is the simplest display mechanism and a useful packaging baseline.
@@ -116,7 +118,7 @@ Numerical tolerances, spring forces, torque, energy, materials, dimensions and e
 The executable state model is functional logic only. It is not a physical month cam, gear train, contact solver, tolerance model, dynamics model, or prototype validation.
 
 Release sequence:
-1. Select A/B/C after a comparative packaging and user-operation study.
+1. Complete the comparative layout of A and B under WP-14 using a common movement envelope, dial aperture and datum scheme; return for architecture selection.
 2. Define the physical source and phase of `MONTH_ADVANCE`.
 3. Create controlled component and interface records.
 4. Establish dial aperture and movement envelope.
