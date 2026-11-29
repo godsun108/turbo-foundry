@@ -38,3 +38,7 @@ jobs:
         run: python3 -m unittest discover -s tests -v
       - name: Test Base One Engine
         run: python3 -m unittest discover -s projects/base-one-engine/tests -v
+      - name: Test C-01 month indication model
+        run: |
+          cd projects/steward-timepieces/tools
+          python3 -m unittest test_c01_month_indication.py -v
