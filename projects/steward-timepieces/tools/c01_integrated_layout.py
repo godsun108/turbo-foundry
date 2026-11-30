@@ -159,6 +159,100 @@ CALENDAR_ARCHITECTURE_CANDIDATES = {
     },
 }
 
+COMMON_ENVELOPE_COMPARISON_CRITERIA = [
+    {
+        "id": "CR-01",
+        "name": "Chronograph priority, readability and hand/register separation",
+        "required_evidence": "Legibility review; hand sweep and scale separation; counter visibility; operating-state review",
+    },
+    {
+        "id": "CR-02",
+        "name": "Weekday, date and month legibility",
+        "required_evidence": "Controlled aperture/character requirements; viewing assessment; indexing and display review",
+    },
+    {
+        "id": "CR-03",
+        "name": "Radial envelope clearance",
+        "required_evidence": "Controlled dial/case perimeter and full component profiles with tolerance-aware clearance analysis",
+    },
+    {
+        "id": "CR-04",
+        "name": "Axial stack and Z clearance",
+        "required_evidence": "Approved axial datum; component Z intervals; hand, rotor and swept-volume envelopes",
+    },
+    {
+        "id": "CR-05",
+        "name": "Calendar event correctness and month-boundary source",
+        "required_evidence": "Explicit month transition source; state/event model; month-end and correction tests",
+    },
+    {
+        "id": "CR-06",
+        "name": "Correction safety and control access",
+        "required_evidence": "Control axes/travel; safe-setting states; interlock, misuse and sealing review",
+    },
+    {
+        "id": "CR-07",
+        "name": "Energy and timekeeping impact",
+        "required_evidence": "WP-28 measured loads and matched operating-state rate/torque evidence",
+    },
+    {
+        "id": "CR-08",
+        "name": "Structural support and bridge access",
+        "required_evidence": "Bearing/support definition; stiffness/deflection analysis; fastener and tool access",
+    },
+    {
+        "id": "CR-09",
+        "name": "Serviceability and assembly sequence",
+        "required_evidence": "Documented assembly/removal order; service paths; adjustment and replacement access",
+    },
+    {
+        "id": "CR-10",
+        "name": "Square-package fit and coherence",
+        "required_evidence": "Controlled rounded-square envelope; corner-zone assessment; casing and sealing interfaces",
+    },
+]
+
+
+def build_common_envelope_comparison() -> dict[str, Any]:
+    """Return the six D/E/F × Calendar A/B comparisons without false scoring."""
+    combinations = []
+    for display_id in ("D", "E", "F"):
+        for calendar_id in ("A", "B"):
+            combinations.append({
+                "id": f"{display_id}-{calendar_id}",
+                "display_candidate": display_id,
+                "calendar_candidate": calendar_id,
+                "candidate_status": "candidate_not_selected",
+                "evaluation_status": "not_evaluable_without_controlled_envelope",
+                "criteria": [
+                    {
+                        **criterion,
+                        "status": "not_evaluable",
+                        "result": None,
+                        "evidence_reference": None,
+                    }
+                    for criterion in COMMON_ENVELOPE_COMPARISON_CRITERIA
+                ],
+                "common_inputs_required": [
+                    "approved dial opening and visible crystal aperture",
+                    "controlled square case/plate perimeter and corner geometry",
+                    "movement radial and axial limits with approved Z datum",
+                    "hand-stack, register, window and calendar swept envelopes",
+                    "stem, pusher and corrector axes and service paths",
+                    "source-controlled component profiles and tolerance data",
+                ],
+                "decision": "no ranking or selection permitted until required evidence is reviewed",
+            })
+    return {
+        "schema": "steward.c01.common-envelope-comparison.v1",
+        "status": "evidence-gated comparison matrix; no candidate evaluated or selected",
+        "combination_count": len(combinations),
+        "criterion_count": len(COMMON_ENVELOPE_COMPARISON_CRITERIA),
+        "scoring": "prohibited_until_controlled_geometry_and_evidence_exist",
+        "combinations": combinations,
+    }
+
+
 PACKAGING_FAMILIES = [
     {
         "id": "horizontal_lateral",
@@ -204,6 +298,7 @@ def build_baseline() -> dict[str, Any]:
         "common_envelope_display_candidates": COMMON_ENVELOPE_DISPLAY_CANDIDATES,
         "common_envelope_display_zones": COMMON_ENVELOPE_DISPLAY_ZONES,
         "calendar_architecture_candidates": CALENDAR_ARCHITECTURE_CANDIDATES,
+        "common_envelope_comparison": build_common_envelope_comparison(),
         "packaging_families": PACKAGING_FAMILIES,
         "display_inventory": [
             {"id": "DISP-01", "component": "hour_minute_hands", "function": "hours and minutes", "priority": "must"},
