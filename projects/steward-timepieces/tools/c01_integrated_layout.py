@@ -90,6 +90,39 @@ DISPLAY_ALTERNATIVES = {
     },
 }
 
+COMMON_ENVELOPE_DISPLAY_CANDIDATES = {
+    "D": {
+        "description": "Inherited square-display topology with a reserved month-name zone; month aperture remains unlocated.",
+        "status": "candidate_not_selected",
+    },
+    "E": {
+        "description": "Upper calendar band for weekday, date and month; aperture and subdial clearances unverified.",
+        "status": "candidate_not_selected",
+    },
+    "F": {
+        "description": "Split calendar perimeter with month-window location deferred to common-envelope review.",
+        "status": "candidate_not_selected",
+    },
+}
+
+CALENDAR_ARCHITECTURE_CANDIDATES = {
+    "A": {
+        "description": "Twelve-position month indicator with manually commanded monthly advance; low-complexity reference.",
+        "role": "reference",
+        "status": "candidate_not_selected",
+    },
+    "B": {
+        "description": "Annual-calendar program controlling month lengths and month advance; preferred development challenger.",
+        "role": "development_challenger",
+        "status": "candidate_not_selected",
+    },
+    "C": {
+        "description": "Perpetual-calendar program; bounded feasibility only, not a baseline development path.",
+        "role": "bounded_feasibility",
+        "status": "candidate_not_selected",
+    },
+}
+
 PACKAGING_FAMILIES = [
     {
         "id": "horizontal_lateral",
@@ -132,6 +165,8 @@ def build_baseline() -> dict[str, Any]:
             for source, target, kind, note in INTERFACES
         ],
         "display_alternatives": DISPLAY_ALTERNATIVES,
+        "common_envelope_display_candidates": COMMON_ENVELOPE_DISPLAY_CANDIDATES,
+        "calendar_architecture_candidates": CALENDAR_ARCHITECTURE_CANDIDATES,
         "packaging_families": PACKAGING_FAMILIES,
         "display_inventory": [
             {"id": "DISP-01", "component": "hour_minute_hands", "function": "hours and minutes", "priority": "must"},
@@ -148,7 +183,7 @@ def build_baseline() -> dict[str, Any]:
             "clutch: vertical friction or horizontal/lateral coupling",
             "control: column wheel or cam/lever",
             "30-minute and 12-hour totalizers: continuous or jumping",
-            "dial arrangement: A, B or C",
+            "legacy dial arrangement A/B/C remains a source-study alternative; WP-68 common-envelope layouts D/E/F are the current comparison set",
             "month indexing architecture: manual monthly correction reference versus annual-program challenger; no selection",
             "month boundary event source and phase: unresolved; a generic 31-day date-wheel rollover is not sufficient",
             "month display form: disc versus ring; aperture and label geometry TBD",
