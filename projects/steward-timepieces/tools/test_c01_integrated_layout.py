@@ -14,8 +14,28 @@ class IntegratedLayoutTests(unittest.TestCase):
         self.assertIn("chrono_12h", ids)
         self.assertIn("weekday_display", ids)
         self.assertIn("date_display", ids)
+        self.assertIn("month_indexing", ids)
+        self.assertIn("month_display", ids)
+        self.assertIn("month_corrector", ids)
         self.assertIn("automatic_rotor", ids)
         self.assertTrue(all(item["xy_mm"] is None for item in baseline["components"]))
+
+    def test_month_display_inventory_and_interfaces_are_explicit(self):
+        baseline = build_baseline()
+        inventory = {item["id"]: item for item in baseline["display_inventory"]}
+        self.assertEqual(set(inventory), {f"DISP-{i:03d}" for i in range(1, 9)})
+        self.assertEqual(inventory["DISP-08"]["component"], "month_display")
+        self.assertEqual(inventory["DISP-08"]["priority"], "must")
+        edges = {(edge["from"], edge["to"], edge["type"])
+                 for edge in baseline["interfaces"]}
+        self.assertIn(("calendar_drive", "month_indexing", "candidate_event"), edges)
+        self.assertIn(("month_indexing", "month_display", "indication"), edges)
+        self.assertIn(("case_interface", "month_corrector", "control"), edges)
+        self.assertIn(("month_corrector", "month_indexing", "correction"), edges)
+        components = {item["id"]: item for item in baseline["components"]}
+        for ident in ("month_indexing", "month_display", "month_corrector"):
+            self.assertIsNone(components[ident]["xy_mm"])
+            self.assertIsNone(components[ident]["z_interval_mm"])
 
     def test_baseline_interfaces_resolve(self):
         baseline = build_baseline()
