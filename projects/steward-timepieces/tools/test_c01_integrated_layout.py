@@ -54,6 +54,36 @@ class IntegratedLayoutTests(unittest.TestCase):
             self.assertIsNone(components[ident]["xy_mm"])
             self.assertIsNone(components[ident]["z_interval_mm"])
 
+
+    def test_six_common_envelope_combinations_are_evidence_gated(self):
+        baseline = build_baseline()
+        matrix = baseline["common_envelope_comparison"]
+        combinations = matrix["combinations"]
+        expected = {f"{display}-{calendar}"
+                    for display in ("D", "E", "F")
+                    for calendar in ("A", "B")}
+        self.assertEqual(matrix["combination_count"], 6)
+        self.assertEqual({item["id"] for item in combinations}, expected)
+        self.assertEqual(matrix["criterion_count"], 10)
+        self.assertEqual(matrix["scoring"],
+                         "prohibited_until_controlled_geometry_and_evidence_exist")
+        expected_criteria = {f"CR-{i:02d}" for i in range(1, 11)}
+        for item in combinations:
+            self.assertEqual(item["candidate_status"], "candidate_not_selected")
+            self.assertEqual(item["evaluation_status"],
+                             "not_evaluable_without_controlled_envelope")
+            self.assertEqual({criterion["id"] for criterion in item["criteria"]},
+                             expected_criteria)
+            self.assertTrue(all(criterion["status"] == "not_evaluable"
+                                and criterion["result"] is None
+                                and criterion["evidence_reference"] is None
+                                for criterion in item["criteria"]))
+            self.assertNotIn("score", item)
+            self.assertNotIn("rank", item)
+            self.assertNotIn("winner", item)
+            self.assertEqual(item["decision"],
+                             "no ranking or selection permitted until required evidence is reviewed")
+
     def test_baseline_interfaces_resolve(self):
         baseline = build_baseline()
         result = validate_interfaces(baseline["components"], baseline["interfaces"])
