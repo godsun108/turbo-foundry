@@ -1,7 +1,7 @@
 # STEWARD C-01 — WP-68 Common-Envelope Dial-Side and Movement Integration Study
 
 **Document ID:** C01-WP-68  
-**Revision:** 0.1  
+**Revision:** 0.2  
 **Status:** Controlled concept study; no physical layout or architecture frozen  
 **Date:** 2026-11-29  
 **Applies to:** C-01 integrated movement, dial-side display, square-package study  
@@ -188,7 +188,18 @@ Physical fit gauges/prototype, chrono/calendar concurrent operation, correction 
 
 No gate is passed by a rendered concept sheet alone.
 
-## 10. Acceptance criteria for this study
+## 10. Executable functional-register integration
+
+WP-20's `tools/c01_integrated_layout.py` now includes three explicit month-related functional roles:
+- `month_indexing` — twelve-state indexing mechanism; physical event source remains unresolved.
+- `month_display` — month disc/ring and month-name window.
+- `month_corrector` — independent correction control and safe-state interface.
+
+The functional graph now distinguishes a candidate event from calendar drive to month indexing, month indexing to display indication, external correction input, and correction command. The model also publishes a DISP-01 through DISP-08 display inventory. No physical positions or dimensions are assigned. The model deliberately does not choose whether the month-boundary event comes from an annual program or manual monthly operation.
+
+The integrated-layout unit suite now checks the eight display requirements, month component roles, and all four month-related interfaces. Foundry CI is configured to run this suite alongside the calendar regression suites. Test execution outcome is tracked by the CI run for the resulting branch commit.
+
+## 11. Acceptance criteria for this study
 
 - WP68-AC-01: every required indication DISP-01 through DISP-08 is present in the common display inventory.
 - WP68-AC-02: chronograph remains the primary complication and central chronograph seconds is not conflated with running seconds.
@@ -199,7 +210,7 @@ No gate is passed by a rendered concept sheet alone.
 - WP68-AC-07: axial, radial, swept-motion, bridge and service interfaces are included in the comparison plan.
 - WP68-AC-08: no physical fit, energy, accuracy, durability or manufacturability claim is made without evidence.
 
-## 11. Open engineering inputs
+## 12. Open engineering inputs
 
 1. Approved case and dial-opening envelope, including square corner geometry.
 2. Dial plane, crystal underside and axial datum.
@@ -211,11 +222,12 @@ No gate is passed by a rendered concept sheet alone.
 8. Tolerance classes, inspection method and prototype measurement plan.
 9. Month-boundary event source and correction policy selected from WP-14 candidates.
 
-## 12. Revision history
+## 13. Revision history
 
 | Revision | Date | Change |
 |---|---|---|
 | 0.1 | 2026-11-29 | Initial common-envelope reconciliation; adds month indication to integrated display scope and defines D/E/F × Calendar A/B comparison |
+| 0.2 | 2026-11-29 | Integrates month indexing, display and correction roles into WP-20 executable register and adds display/interface regression coverage |
 
 ---
 **Engineering integrity statement:** WP-68 is a controlled integration study. It is not a dimensioned drawing, parametric CAD assembly, selected architecture, physical-fit certification, prototype, or manufacturing release.
