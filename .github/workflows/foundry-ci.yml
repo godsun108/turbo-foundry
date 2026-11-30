@@ -41,4 +41,4 @@ jobs:
       - name: Test C-01 month indication model
         run: |
           cd projects/steward-timepieces/tools
-          python3 -m unittest test_c01_calendar.py test_c01_calendar_model.py test_c01_month_indication.py -v
+          python3 -m unittest test_c01_calendar.py test_c01_calendar_model.py test_c01_month_indication.py test_c01_integrated_layout.py -v
