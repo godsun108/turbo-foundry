@@ -1,7 +1,7 @@
 # STEWARD C-01 — WP-20 Integrated Parametric Movement Layout
 
 **Document ID:** C01-WP-20  
-**Revision:** 0.2  
+**Revision:** 0.3  
 **Status:** Integrated functional layout baseline; physical geometry remains open  
 **Branch:** `steward/c-01-movement-foundation`  
 **Predecessors:** WP-14 through WP-19 and the existing dial, datum and packaging studies  
@@ -30,7 +30,7 @@ The functional indication baseline includes:
 
 The design frequency target carried from prior work is 4 Hz / 28,800 vph. The 60–70 hour reserve remains an aspiration, not a demonstrated result. Neither value is converted into geometry by WP-20.
 
-**Scope update (Rev 0.2):** the C-01 component/display baseline now includes a twelve-position month indication with preferred month-name window. WP-68 controls common-envelope dial-side and movement integration; WP-13 month indication design basis and WP-14 calendar trade study govern mechanism alternatives. The existing executable functional register has not yet been extended with a month-display component; that model update is an explicit follow-on action and must not be inferred from this document alone.
+**Scope update (Rev 0.2):** the C-01 component/display baseline now includes a twelve-position month indication with preferred month-name window. WP-68 controls common-envelope dial-side and movement integration; WP-13 month indication design basis and WP-14 calendar trade study govern mechanism alternatives. The executable functional register has now been extended with separate `month_indexing`, `month_display` and `month_corrector` roles, plus candidate-event, indication, external-control and correction interfaces. It also publishes a DISP-01 through DISP-08 display inventory. The physical month-boundary source remains unresolved; no annual-program or manual-drive architecture is selected. See WP-68 Rev 0.2 for the controlling integration study.
 
 ## 3. Integrated subsystem register
 
@@ -186,6 +186,7 @@ No values are assumed in place of these inputs.
 |---|---|---|---|
 | 0.1 | 2026-11-26 | Initial integrated component/interface baseline and evidence-gated candidate geometry evaluator | Preliminary; review required |
 | 0.2 | 2026-11-29 | Aligns display scope with WP-68 month indication; executable register extension remains open | Preliminary; review required |
+| 0.3 | 2026-11-29 | Adds month indexing, display and correction roles and eight-indication inventory to executable baseline | Preliminary; review required |
 
 ## 11. Current decision status
 
