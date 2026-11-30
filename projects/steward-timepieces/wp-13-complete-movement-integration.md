@@ -1,7 +1,7 @@
 # STEWARD C-01 — WP-13 Complete Movement Integration
 
 **Document ID:** C01-WP-13  
-**Revision:** 0.1  
+**Revision:** 0.2  
 **Status:** Preliminary system integration definition; architecture not frozen  
 **Branch:** `steward/c-01-movement-foundation`  
 **Predecessors:** WP-08 Automatic Winding; WP-09 Balance and Escapement; WP-10 Gear Train and Energy Transmission; WP-11 Chronograph; WP-12 Integrated Calendar  
@@ -26,7 +26,7 @@ C-01 remains an automatic mechanical chronograph with:
 
 Hand winding and hacking seconds remain desired features pending compatibility verification. The project frequency target remains 4 Hz / 28,800 vph. The preliminary rate goal of −4/+6 seconds per day remains unvalidated. The 60–70-hour reserve is aspirational and is not an acceptance result.
 
-**Scope control:** the current C-01 baseline is chronograph + weekday + date. The user's requested month window remains an explicit open scope decision against the separate LUNAR concept; it is not silently treated as included in this integration baseline. Moon phase and planetary indications are outside this package.
+**Scope control (Rev 0.2):** C-01 integrated display scope includes chronograph, weekday, date and a twelve-position month indication with preferred month-name window. WP-68 is the controlling cross-subsystem layout reconciliation and supersedes the earlier statement that the month window was excluded or a separate scope decision. WP-13 month mechanism design basis and WP-14 calendar trade study continue to govern mechanism selection. Moon phase and planetary indications remain outside this package.
 
 ## 3. Integrated functional architecture
 
@@ -254,6 +254,7 @@ A missing item is an open gate, not an assumed pass.
 | Revision | Date | Change |
 |---|---|---|
 | 0.1 | 2026-11-26 | Initial integrated architecture, interfaces, energy-accounting rules, dimensional data schema, verification matrix and release gate |
+| 0.2 | 2026-11-29 | Aligns integrated indication scope with twelve-position month display; WP-68 controls common-envelope reconciliation |
 
 ## 14. Limitations and execution
 
