@@ -105,6 +105,42 @@ COMMON_ENVELOPE_DISPLAY_CANDIDATES = {
     },
 }
 
+COMMON_ENVELOPE_DISPLAY_ZONES = {
+    "D": {
+        "hour_minute_hands": "center",
+        "chrono_seconds": "center_coaxial",
+        "chrono_30m": "upper_left",
+        "chrono_12h": "lower_right",
+        "running_seconds": "lower_left",
+        "weekday_display": "upper_right_calendar_cluster",
+        "date_display": "upper_right_calendar_cluster",
+        "month_display": "upper_perimeter_reserved",
+        "status": "normalized_concept_only",
+    },
+    "E": {
+        "hour_minute_hands": "center",
+        "chrono_seconds": "center_coaxial",
+        "chrono_30m": "upper_left",
+        "chrono_12h": "lower_right",
+        "running_seconds": "lower_left",
+        "weekday_display": "upper_calendar_band",
+        "date_display": "upper_calendar_band",
+        "month_display": "upper_calendar_band",
+        "status": "normalized_concept_only",
+    },
+    "F": {
+        "hour_minute_hands": "center",
+        "chrono_seconds": "center_coaxial",
+        "chrono_30m": "upper_left",
+        "chrono_12h": "lower_right",
+        "running_seconds": "lower_left",
+        "weekday_display": "upper_right_calendar_cluster",
+        "date_display": "upper_right_calendar_cluster",
+        "month_display": "perimeter_zone_deferred",
+        "status": "normalized_concept_only",
+    },
+}
+
 CALENDAR_ARCHITECTURE_CANDIDATES = {
     "A": {
         "description": "Twelve-position month indicator with manually commanded monthly advance; low-complexity reference.",
@@ -166,6 +202,7 @@ def build_baseline() -> dict[str, Any]:
         ],
         "display_alternatives": DISPLAY_ALTERNATIVES,
         "common_envelope_display_candidates": COMMON_ENVELOPE_DISPLAY_CANDIDATES,
+        "common_envelope_display_zones": COMMON_ENVELOPE_DISPLAY_ZONES,
         "calendar_architecture_candidates": CALENDAR_ARCHITECTURE_CANDIDATES,
         "packaging_families": PACKAGING_FAMILIES,
         "display_inventory": [
