@@ -38,7 +38,7 @@ jobs:
         run: python3 -m unittest discover -s tests -v
       - name: Test Base One Engine
         run: python3 -m unittest discover -s projects/base-one-engine/tests -v
-      - name: Test C-01 month indication model
+      - name: Test C-01 calendar and integrated layout regression
         run: |
           cd projects/steward-timepieces/tools
           python3 -m unittest test_c01_calendar.py test_c01_calendar_model.py test_c01_month_indication.py test_c01_integrated_layout.py -v
