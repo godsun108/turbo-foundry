@@ -32,6 +32,15 @@ class IntegratedLayoutTests(unittest.TestCase):
         self.assertIn(("month_indexing", "month_display", "indication"), edges)
         self.assertIn(("case_interface", "month_corrector", "control"), edges)
         self.assertIn(("month_corrector", "month_indexing", "correction"), edges)
+        self.assertEqual(set(baseline["common_envelope_display_candidates"]), {"D", "E", "F"})
+        self.assertTrue(all(item["status"] == "candidate_not_selected"
+                            for item in baseline["common_envelope_display_candidates"].values()))
+        calendars = baseline["calendar_architecture_candidates"]
+        self.assertEqual(calendars["A"]["role"], "reference")
+        self.assertEqual(calendars["B"]["role"], "development_challenger")
+        self.assertEqual(calendars["C"]["role"], "bounded_feasibility")
+        self.assertTrue(all(item["status"] == "candidate_not_selected"
+                            for item in calendars.values()))
         components = {item["id"]: item for item in baseline["components"]}
         for ident in ("month_indexing", "month_display", "month_corrector"):
             self.assertIsNone(components[ident]["xy_mm"])
