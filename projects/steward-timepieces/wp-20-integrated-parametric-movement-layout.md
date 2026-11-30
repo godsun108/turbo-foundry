@@ -1,7 +1,7 @@
 # STEWARD C-01 — WP-20 Integrated Parametric Movement Layout
 
 **Document ID:** C01-WP-20  
-**Revision:** 0.1  
+**Revision:** 0.2  
 **Status:** Integrated functional layout baseline; physical geometry remains open  
 **Branch:** `steward/c-01-movement-foundation`  
 **Predecessors:** WP-14 through WP-19 and the existing dial, datum and packaging studies  
@@ -30,7 +30,7 @@ The functional indication baseline includes:
 
 The design frequency target carried from prior work is 4 Hz / 28,800 vph. The 60–70 hour reserve remains an aspiration, not a demonstrated result. Neither value is converted into geometry by WP-20.
 
-The user's month-window preference remains a separate scope decision. No month display or month mechanism is silently added to the C-01 component baseline.
+**Scope update (Rev 0.2):** the C-01 component/display baseline now includes a twelve-position month indication with preferred month-name window. WP-68 controls common-envelope dial-side and movement integration; WP-13 month indication design basis and WP-14 calendar trade study govern mechanism alternatives. The existing executable functional register has not yet been extended with a month-display component; that model update is an explicit follow-on action and must not be inferred from this document alone.
 
 ## 3. Integrated subsystem register
 
@@ -185,6 +185,7 @@ No values are assumed in place of these inputs.
 | Revision | Date | Change | Status |
 |---|---|---|---|
 | 0.1 | 2026-11-26 | Initial integrated component/interface baseline and evidence-gated candidate geometry evaluator | Preliminary; review required |
+| 0.2 | 2026-11-29 | Aligns display scope with WP-68 month indication; executable register extension remains open | Preliminary; review required |
 
 ## 11. Current decision status
 
@@ -194,7 +195,7 @@ No values are assumed in place of these inputs.
 - Horizontal/lateral, vertical/coaxial and hybrid packaging: **open**.
 - Chronograph take-off and clutch: **open**.
 - Gear train and arbor coordinates: **open**.
-- Calendar and month-window scope: **open**.
+- Month indication is in display scope; mechanism and physical layout remain open.
 - Case/movement envelope and axial datum: **open**.
 - Dimensioned CAD and physical fit: **not established**.
 
