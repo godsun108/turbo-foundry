@@ -37,6 +37,9 @@ COMPONENTS = [
     ("calendar_drive", "calendar drive and indexing works", "calendar"),
     ("weekday_display", "weekday disc/window and jumper interface", "calendar"),
     ("date_display", "day-of-month disc/window and jumper interface", "calendar"),
+    ("month_indexing", "twelve-state month indexing mechanism; physical event source unresolved", "calendar"),
+    ("month_display", "twelve-position month disc/ring and month-name window", "calendar"),
+    ("month_corrector", "independent month correction control and safe-state interface", "calendar_control"),
     ("main_plate", "main plate structural and bearing datum", "structure"),
     ("bridges", "bridge and cock structural envelopes", "structure"),
     ("case_interface", "stem, casing supports, pushers and caseback envelope", "case"),
@@ -66,6 +69,10 @@ INTERFACES = [
     ("center_wheel", "calendar_drive", "candidate_energy", "calendar take-off TBD"),
     ("calendar_drive", "weekday_display", "indication", "weekday indexing interface TBD"),
     ("calendar_drive", "date_display", "indication", "date indexing interface TBD"),
+    ("calendar_drive", "month_indexing", "candidate_event", "candidate month-boundary input only; verified physical source and phase unresolved"),
+    ("month_indexing", "month_display", "indication", "one accepted index event advances one of twelve month states; physical geometry TBD"),
+    ("case_interface", "month_corrector", "control", "external correction input; control location/travel/force TBD"),
+    ("month_corrector", "month_indexing", "correction", "independent correction; safe mechanical permission state and interlock TBD"),
 ]
 
 DISPLAY_ALTERNATIVES = {
@@ -126,13 +133,26 @@ def build_baseline() -> dict[str, Any]:
         ],
         "display_alternatives": DISPLAY_ALTERNATIVES,
         "packaging_families": PACKAGING_FAMILIES,
+        "display_inventory": [
+            {"id": "DISP-01", "component": "hour_minute_hands", "function": "hours and minutes", "priority": "must"},
+            {"id": "DISP-02", "component": "chrono_seconds", "function": "central chronograph seconds", "priority": "must"},
+            {"id": "DISP-03", "component": "chrono_30m", "function": "30-minute chronograph totalizer", "priority": "must"},
+            {"id": "DISP-04", "component": "chrono_12h", "function": "12-hour chronograph totalizer", "priority": "must"},
+            {"id": "DISP-05", "component": "running_seconds", "function": "continuous running seconds", "priority": "desired"},
+            {"id": "DISP-06", "component": "weekday_display", "function": "weekday", "priority": "must"},
+            {"id": "DISP-07", "component": "date_display", "function": "day of month 1-31", "priority": "must"},
+            {"id": "DISP-08", "component": "month_display", "function": "twelve-position month name", "priority": "must"},
+        ],
         "open_decisions": [
             "chronograph take-off: fourth-wheel/seconds arbor or dedicated drive",
             "clutch: vertical friction or horizontal/lateral coupling",
             "control: column wheel or cam/lever",
             "30-minute and 12-hour totalizers: continuous or jumping",
             "dial arrangement: A, B or C",
-            "month window: separate scope decision; not included in this C-01 baseline",
+            "month indexing architecture: manual monthly correction reference versus annual-program challenger; no selection",
+            "month boundary event source and phase: unresolved; a generic 31-day date-wheel rollover is not sufficient",
+            "month display form: disc versus ring; aperture and label geometry TBD",
+            "month correction control and safe-setting interlock: TBD",
             "case/movement envelope, axial datum and plate/bridge split",
         ],
     }
