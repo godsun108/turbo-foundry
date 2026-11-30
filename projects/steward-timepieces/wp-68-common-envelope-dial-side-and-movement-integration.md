@@ -1,7 +1,7 @@
 # STEWARD C-01 — WP-68 Common-Envelope Dial-Side and Movement Integration Study
 
 **Document ID:** C01-WP-68  
-**Revision:** 0.3  
+**Revision:** 0.4  
 **Status:** Controlled concept study; no physical layout or architecture frozen  
 **Date:** 2026-11-29  
 **Applies to:** C-01 integrated movement, dial-side display, square-package study  
@@ -195,9 +195,9 @@ WP-20's `tools/c01_integrated_layout.py` now includes three explicit month-relat
 - `month_display` — month disc/ring and month-name window.
 - `month_corrector` — independent correction control and safe-state interface.
 
-The functional graph now distinguishes a candidate event from calendar drive to month indexing, month indexing to display indication, external correction input, and correction command. The model also publishes a DISP-01 through DISP-08 display inventory, encodes the D/E/F common-envelope dial candidates, and records Calendar A/B/C work allocation and selection status. No physical positions or dimensions are assigned. The model deliberately does not choose whether the month-boundary event comes from an annual program or manual monthly operation.
+The functional graph now distinguishes a candidate event from calendar drive to month indexing, month indexing to display indication, external correction input, and correction command. The model also publishes a DISP-01 through DISP-08 display inventory, encodes the D/E/F common-envelope dial candidates, and records Calendar A/B/C work allocation and selection status. A qualitative normalized-zone map assigns each required indication to D/E/F display zones without introducing millimetre coordinates. No physical positions or dimensions are assigned. The model deliberately does not choose whether the month-boundary event comes from an annual program or manual monthly operation.
 
-The integrated-layout unit suite now checks the eight display requirements, month component roles, and all four month-related interfaces. Foundry CI is configured to run this suite alongside the calendar regression suites. Test execution outcome is tracked by the CI run for the resulting branch commit.
+The integrated-layout unit suite now checks the eight display requirements, month component roles, all four month-related interfaces, and coverage of the eight required display roles in each normalized D/E/F zone map. Foundry CI is configured to run this suite alongside the calendar regression suites. Test execution outcome is tracked by the CI run for the resulting branch commit.
 
 ## 11. Acceptance criteria for this study
 
@@ -229,6 +229,7 @@ The integrated-layout unit suite now checks the eight display requirements, mont
 | 0.1 | 2026-11-29 | Initial common-envelope reconciliation; adds month indication to integrated display scope and defines D/E/F × Calendar A/B comparison |
 | 0.2 | 2026-11-29 | Integrates month indexing, display and correction roles into WP-20 executable register and adds display/interface regression coverage |
 | 0.3 | 2026-11-29 | Encodes D/E/F dial candidates and Calendar A/B/C roles in the executable baseline with unselected status |
+| 0.4 | 2026-11-29 | Adds normalized D/E/F indication-zone matrix and regression coverage; no physical coordinates assigned |
 
 ---
 **Engineering integrity statement:** WP-68 is a controlled integration study. It is not a dimensioned drawing, parametric CAD assembly, selected architecture, physical-fit certification, prototype, or manufacturing release.
