@@ -381,7 +381,8 @@ def evaluate_candidate(data: dict[str, Any]) -> dict[str, Any]:
 
     geometry = evaluate_component_clearances(geometric) if geometric else None
     meshes = [evaluate_gear_mesh(mesh) for mesh in data.get("gear_meshes", [])]
-    complete = not missing_roles and not incomplete
+    register_complete = not missing_roles
+    geometry_complete = not incomplete
     return {
         "schema": "steward.c01.integrated-layout-evaluation.v1",
         "candidate_id": data.get("candidate_id", "unnamed_candidate"),
@@ -392,7 +393,8 @@ def evaluate_candidate(data: dict[str, Any]) -> dict[str, Any]:
         "component_clearance_evaluation": geometry,
         "gear_mesh_evaluations": meshes,
         "geometry_status": "evaluated_subset_only" if geometry else "not_evaluable",
-        "completeness_status": "complete_register" if complete else "incomplete_register",
+        "completeness_status": "complete_register" if register_complete else "incomplete_register",
+        "geometry_input_status": "complete" if geometry_complete else "incomplete",
         "overall_fit_status": "not_certified",
         "interference_detected_in_evaluated_subset": (
             geometry["has_envelope_interference"] if geometry else None
