@@ -23,7 +23,7 @@ class IntegratedLayoutTests(unittest.TestCase):
     def test_month_display_inventory_and_interfaces_are_explicit(self):
         baseline = build_baseline()
         inventory = {item["id"]: item for item in baseline["display_inventory"]}
-        self.assertEqual(set(inventory), {f"DISP-{i:03d}" for i in range(1, 9)})
+        self.assertEqual(set(inventory), {f"DISP-{i:02d}" for i in range(1, 9)})
         self.assertEqual(inventory["DISP-08"]["component"], "month_display")
         self.assertEqual(inventory["DISP-08"]["priority"], "must")
         edges = {(edge["from"], edge["to"], edge["type"])
@@ -98,6 +98,7 @@ class IntegratedLayoutTests(unittest.TestCase):
         })
         self.assertEqual(result["geometry_status"], "not_evaluable")
         self.assertEqual(result["completeness_status"], "complete_register")
+        self.assertEqual(result["geometry_input_status"], "incomplete")
         self.assertEqual(result["overall_fit_status"], "not_certified")
 
     def test_partial_geometry_only_evaluates_supplied_subset(self):
