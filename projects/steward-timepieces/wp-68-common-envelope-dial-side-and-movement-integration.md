@@ -1,7 +1,7 @@
 # STEWARD C-01 — WP-68 Common-Envelope Dial-Side and Movement Integration Study
 
 **Document ID:** C01-WP-68  
-**Revision:** 0.4  
+**Revision:** 0.5  
 **Status:** Controlled concept study; no physical layout or architecture frozen  
 **Date:** 2026-11-29  
 **Applies to:** C-01 integrated movement, dial-side display, square-package study  
@@ -188,7 +188,48 @@ Physical fit gauges/prototype, chrono/calendar concurrent operation, correction 
 
 No gate is passed by a rendered concept sheet alone.
 
-## 10. Executable functional-register integration
+## 10. Six-combination evidence-gated comparison matrix
+
+The executable model now expands the comparison into exactly six combinations:
+
+| Combination | Dial/display candidate | Calendar architecture |
+|---|---|---|
+| D-A | D — inherited square topology with month zone reserved | A — manual monthly correction reference |
+| D-B | D — inherited square topology with month zone reserved | B — annual-calendar development challenger |
+| E-A | E — upper calendar band | A — manual monthly correction reference |
+| E-B | E — upper calendar band | B — annual-calendar development challenger |
+| F-A | F — split calendar perimeter | A — manual monthly correction reference |
+| F-B | F — split calendar perimeter | B — annual-calendar development challenger |
+
+Every combination carries the same ten criteria:
+
+1. Chronograph priority, readability and hand/register separation.
+2. Weekday, date and month legibility.
+3. Radial envelope clearance.
+4. Axial stack and Z clearance.
+5. Calendar event correctness and month-boundary source.
+6. Correction safety and control access.
+7. Energy and timekeeping impact.
+8. Structural support and bridge access.
+9. Serviceability and assembly sequence.
+10. Square-package fit and coherence.
+
+The executable record identifies each criterion as **not evaluable**, with result and evidence reference unset. Each combination is marked `not_evaluable_without_controlled_envelope`; all remain `candidate_not_selected`. The model intentionally contains no score, rank, winner, or implicit preference. A blank result is not a pass.
+
+The common evidence inputs are identical for all six combinations: approved dial and crystal opening, controlled square perimeter/corner geometry, radial and axial limits with a named Z datum, hand/register/window/calendar swept envelopes, control axes and service paths, and source-controlled component profiles with tolerance data.
+
+### Required comparison decision record
+
+When the controlled envelope becomes available, each criterion shall record:
+- evidence reference and revision;
+- method and responsible reviewer;
+- result as pass, fail, conditional, or not evaluable;
+- risk and required corrective action;
+- effect on chronograph priority and serviceability.
+
+Only after all six candidates have been assessed against the same input revision may a comparative recommendation be prepared. Weighted scoring, if later justified, requires an approved weighting rationale and sensitivity review; it must not conceal a failed mandatory requirement.
+
+## 11. Executable functional-register integration
 
 WP-20's `tools/c01_integrated_layout.py` now includes three explicit month-related functional roles:
 - `month_indexing` — twelve-state indexing mechanism; physical event source remains unresolved.
@@ -199,7 +240,7 @@ The functional graph now distinguishes a candidate event from calendar drive to 
 
 The integrated-layout unit suite now checks the eight display requirements, month component roles, all four month-related interfaces, and coverage of the eight required display roles in each normalized D/E/F zone map. Foundry CI is configured to run this suite alongside the calendar regression suites. Test execution outcome is tracked by the CI run for the resulting branch commit.
 
-## 11. Acceptance criteria for this study
+## 12. Acceptance criteria for this study
 
 - WP68-AC-01: every required indication DISP-01 through DISP-08 is present in the common display inventory.
 - WP68-AC-02: chronograph remains the primary complication and central chronograph seconds is not conflated with running seconds.
@@ -210,7 +251,7 @@ The integrated-layout unit suite now checks the eight display requirements, mont
 - WP68-AC-07: axial, radial, swept-motion, bridge and service interfaces are included in the comparison plan.
 - WP68-AC-08: no physical fit, energy, accuracy, durability or manufacturability claim is made without evidence.
 
-## 12. Open engineering inputs
+## 13. Open engineering inputs
 
 1. Approved case and dial-opening envelope, including square corner geometry.
 2. Dial plane, crystal underside and axial datum.
@@ -222,7 +263,7 @@ The integrated-layout unit suite now checks the eight display requirements, mont
 8. Tolerance classes, inspection method and prototype measurement plan.
 9. Month-boundary event source and correction policy selected from WP-14 candidates.
 
-## 13. Revision history
+## 14. Revision history
 
 | Revision | Date | Change |
 |---|---|---|
@@ -230,6 +271,7 @@ The integrated-layout unit suite now checks the eight display requirements, mont
 | 0.2 | 2026-11-29 | Integrates month indexing, display and correction roles into WP-20 executable register and adds display/interface regression coverage |
 | 0.3 | 2026-11-29 | Encodes D/E/F dial candidates and Calendar A/B/C roles in the executable baseline with unselected status |
 | 0.4 | 2026-11-29 | Adds normalized D/E/F indication-zone matrix and regression coverage; no physical coordinates assigned |
+| 0.5 | 2026-11-29 | Adds executable six-combination D/E/F × Calendar A/B matrix with ten evidence criteria; no scores or selections |
 
 ---
 **Engineering integrity statement:** WP-68 is a controlled integration study. It is not a dimensioned drawing, parametric CAD assembly, selected architecture, physical-fit certification, prototype, or manufacturing release.
