@@ -35,6 +35,14 @@ class IntegratedLayoutTests(unittest.TestCase):
         self.assertEqual(set(baseline["common_envelope_display_candidates"]), {"D", "E", "F"})
         self.assertTrue(all(item["status"] == "candidate_not_selected"
                             for item in baseline["common_envelope_display_candidates"].values()))
+        required_zone_roles = {"hour_minute_hands", "chrono_seconds", "chrono_30m",
+                               "chrono_12h", "running_seconds", "weekday_display",
+                               "date_display", "month_display"}
+        for zones in baseline["common_envelope_display_zones"].values():
+            self.assertTrue(required_zone_roles.issubset(zones))
+            self.assertEqual(zones["status"], "normalized_concept_only")
+        self.assertEqual(baseline["common_envelope_display_zones"]["E"]["month_display"],
+                         "upper_calendar_band")
         calendars = baseline["calendar_architecture_candidates"]
         self.assertEqual(calendars["A"]["role"], "reference")
         self.assertEqual(calendars["B"]["role"], "development_challenger")
