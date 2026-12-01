@@ -32,7 +32,7 @@ def fixture():
             },
             {
                 "branch_id": "ELAPSED-MINUTES-30",
-                "input_arbor_id": "C01-CHRONO-SOURCE-ARBOR",
+                "input_arbor_id": "C01-CHRONO-SECONDS-ARBOR",
                 "output_arbor_id": "C01-MINUTE-REGISTER-ARBOR",
                 "target_period_seconds": "1800",
                 "stages": [
