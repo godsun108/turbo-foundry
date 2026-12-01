@@ -61,6 +61,20 @@ def evaluate_candidate(data: dict[str, Any]) -> dict[str, Any]:
         ratio = Fraction(1, 1)
         stages = branch.get("stages", [])
         for index, stage in enumerate(stages):
+            stage_type = stage.get("stage_type", "gear_mesh")
+            if stage_type == "direct_coupling":
+                for field in ("input_arbor_id", "output_arbor_id", "ratio", "evidence_id", "source_revision"):
+                    if not stage.get(field):
+                        raise ValueError(f"{bid} direct coupling requires {field}")
+                if stage["input_arbor_id"] != current_arbor:
+                    raise ValueError(f"{bid}: direct coupling input does not match current arbor")
+                stage_ratio = _positive_fraction(stage["ratio"], "direct coupling ratio")
+                ratio *= stage_ratio
+                speed *= stage_ratio
+                current_arbor = stage["output_arbor_id"]
+                continue
+            if stage_type != "gear_mesh":
+                raise ValueError(f"{bid}: unsupported stage_type {stage_type!r}")
             for field in ("driver_gear_id", "driven_gear_id", "mesh_type"):
                 if not stage.get(field):
                     raise ValueError(f"{bid} stage {index} requires {field}")
