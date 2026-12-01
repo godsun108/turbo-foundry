@@ -44,7 +44,18 @@ def rack_rolling_envelope(*, rack_outline_xy_mm: Sequence[Sequence[float]],
         if len(p) != 2:
             raise WP72BEnvelopeError("each rack point must be [x,y]")
         outline.append((_finite(p[0], "rack_x"), _finite(p[1], "rack_y")))
-    if len(set(outline)) < 3:
+    # Polygon producers may repeat the first vertex as an explicit closing
+    # point. Normalize that representation and consecutive duplicate points
+    # before edge traversal; otherwise a valid closed outline creates a
+    # zero-length final edge.
+    cleaned=[]
+    for point in outline:
+        if not cleaned or hypot(point[0]-cleaned[-1][0], point[1]-cleaned[-1][1]) > 1e-12:
+            cleaned.append(point)
+    if len(cleaned) > 1 and hypot(cleaned[0][0]-cleaned[-1][0], cleaned[0][1]-cleaned[-1][1]) <= 1e-12:
+        cleaned.pop()
+    outline=cleaned
+    if len(outline) < 3 or len(set(outline)) < 3:
         raise WP72BEnvelopeError("rack outline is degenerate")
 
     trace=[]
