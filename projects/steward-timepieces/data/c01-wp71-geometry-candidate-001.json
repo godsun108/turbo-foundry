@@ -1,0 +1,38 @@
+{
+  "candidate_id": "C01-WP71-ANALYTICAL-SCREEN-001",
+  "status": "provisional_not_selected",
+  "source": {
+    "predecessor": "WP-69",
+    "geometry_basis": "WP-70-A",
+    "module_mm": 0.08,
+    "pressure_angle_deg": 20,
+    "addendum_coefficient": 1.0,
+    "dedendum_coefficient": 1.25,
+    "pinion_profile_shift": 0.45,
+    "mating_wheel_profile_shift": -0.45,
+    "evidence_id": "ASSUMPTION-WP70-SHIFT"
+  },
+  "meshes": [
+    {"mesh_id":"MESH-10-60-A","teeth":[10,60],"center_distance_mm":2.8},
+    {"mesh_id":"MESH-12-60","teeth":[12,60],"center_distance_mm":2.88},
+    {"mesh_id":"MESH-10-40","teeth":[10,40],"center_distance_mm":2.0},
+    {"mesh_id":"MESH-10-60-B","teeth":[10,60],"center_distance_mm":2.8}
+  ],
+  "arbor_coordinates": [
+    {"arbor_id":"C01-CHRONO-SECONDS-ARBOR","x_mm":0.0,"y_mm":0.0},
+    {"arbor_id":"C01-MINUTE-INTERMEDIATE-ARBOR","x_mm":2.8,"y_mm":0.0},
+    {"arbor_id":"C01-MINUTE-REGISTER-ARBOR","x_mm":5.68,"y_mm":0.0},
+    {"arbor_id":"C01-HOUR-INTERMEDIATE-ARBOR","x_mm":7.68,"y_mm":0.0},
+    {"arbor_id":"C01-HOUR-REGISTER-ARBOR","x_mm":7.68,"y_mm":2.8}
+  ],
+  "layout_status": "kinematic_graph_coordinates_only",
+  "release_flags": {
+    "complete_tooth_form": false,
+    "rack_generation_and_interference_verified": false,
+    "root_fillet_defined": false,
+    "package_collision_verified": false,
+    "axial_stack_verified": false,
+    "torque_and_strength_verified": false,
+    "manufacturing_release": false
+  }
+}
