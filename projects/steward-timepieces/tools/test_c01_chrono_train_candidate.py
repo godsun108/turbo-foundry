@@ -13,7 +13,7 @@ def fixture():
             "source_revision": "WP69-0.1"
         },
         "gears": [
-            {"gear_id": "G-SEC-10", "arbor_id": "C01-CHRONO-SOURCE-ARBOR", "teeth": 10},
+            {"gear_id": "G-SEC-10", "arbor_id": "C01-CHRONO-SECONDS-ARBOR", "teeth": 10},
             {"gear_id": "G-MIN-60A", "arbor_id": "C01-MINUTE-INTERMEDIATE-ARBOR", "teeth": 60},
             {"gear_id": "G-MIN-12", "arbor_id": "C01-MINUTE-INTERMEDIATE-ARBOR", "teeth": 12},
             {"gear_id": "G-MIN-60B", "arbor_id": "C01-MINUTE-REGISTER-ARBOR", "teeth": 60},
