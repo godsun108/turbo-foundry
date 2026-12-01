@@ -25,6 +25,12 @@ C-01 is the first integrated proving ground for the program. Its defining intent
 
 Chronograph function is the primary complication priority. The square package remains an active engineering objective, not a frozen physical design. The current common-envelope work compares multiple display and calendar candidates without claiming physical fit.
 
+## Machine-readable platform registry
+
+[Platform Registry SPR-001](platform-registry.json) is the machine-readable inventory of functional modules, interfaces, watch families, compatibility status, verification evidence, and unresolved decisions. It currently records the C-01 square reference family and a separate circular chronograph concept family.
+
+The registry is deliberately evidence-gated: module reuse remains unassessed, interfaces remain proposed and physically undefined, compatibility and verification are unassessed, and no interface is released. The circular concept inherits no C-01 geometry or modules. Validate the registry with `python3 projects/steward-timepieces/tools/steward_platform_registry.py`; its regression tests run in Foundry CI.
+
 ## Platform architecture
 
 The program separates the following concerns so future watches can evolve independently:
