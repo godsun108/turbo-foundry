@@ -14,6 +14,13 @@ class WP72BRollingEnvelopeTests(unittest.TestCase):
         self.assertTrue(all(math.isfinite(v) for p in result["envelope_xy_mm"] for v in p))
         self.assertEqual(result["status"],"RACK_ROLLING_ENVELOPE_TRACE_GENERATED")
 
+    def test_explicitly_closed_outline_is_normalized(self):
+        outline=[[-0.8,-1.0],[-0.4,1.0],[0.4,1.0],[0.8,-1.0],[-0.8,-1.0]]
+        result=rack_rolling_envelope(rack_outline_xy_mm=outline,pitch_radius_mm=2.0,
+                                     samples_per_edge=8)
+        self.assertEqual(result["rack_outline_point_count"],4)
+        self.assertEqual(result["envelope_point_count"],36)
+
     def test_vertical_edge_fails_closed(self):
         with self.assertRaises(WP72BEnvelopeError):
             rack_rolling_envelope(rack_outline_xy_mm=[[0,0],[0,1],[1,2],[1,0]],
