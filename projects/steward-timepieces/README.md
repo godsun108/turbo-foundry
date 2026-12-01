@@ -39,6 +39,16 @@ The program separates the following concerns so future watches can evolve indepe
 
 A shared functional interface does not prove physical compatibility. Each derivative watch must have its own controlled requirements, envelope, interface review, and verification evidence.
 
+## Platform architecture standard
+
+The proposed [STEWARD Platform Architecture Standard](STEWARD-PLATFORM-ARCHITECTURE-STANDARD.md) translates the Magna Carta into repeatable architecture rules for every watch family. It defines architecture layers, module boundaries, interface classes, reuse classifications, evidence requirements, and human review gates.
+
+Two working templates support the standard:
+- [Module Interface Contract](templates/module-interface-contract.md)
+- [Watch-Family Architecture Brief](templates/watch-family-architecture-brief.md)
+
+These documents are proposed for review. They do not freeze C-01 geometry, select a movement architecture, or establish universal physical interfaces.
+
 ## Engineering principles
 
 1. Mechanical integrity, accuracy, durability, legibility, and serviceability are first-order design requirements.
