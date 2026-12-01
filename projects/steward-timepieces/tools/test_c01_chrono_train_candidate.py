@@ -28,7 +28,7 @@ def fixture():
                 "input_arbor_id": "C01-CHRONO-SOURCE-ARBOR",
                 "output_arbor_id": "C01-CHRONO-SECONDS-ARBOR",
                 "target_period_seconds": "60",
-                "stages": []
+                "stages": [{"stage_type": "direct_coupling", "input_arbor_id": "C01-CHRONO-SOURCE-ARBOR", "output_arbor_id": "C01-CHRONO-SECONDS-ARBOR", "ratio": "1", "evidence_id": "ASSUMPTION-DIRECT-1-TO-1", "source_revision": "WP69-0.1"}]
             },
             {
                 "branch_id": "ELAPSED-MINUTES-30",
