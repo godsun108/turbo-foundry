@@ -15,7 +15,7 @@
     "elapsed_hour_register": {"range_hours": 12, "period_seconds_per_revolution": 43200, "required_rpm": "1/720", "mode": "continuous_candidate"}
   },
   "gears": [
-    {"gear_id": "G-SEC-10", "arbor_id": "C01-CHRONO-SOURCE-ARBOR", "teeth": 10, "role": "minute branch driver"},
+    {"gear_id": "G-SEC-10", "arbor_id": "C01-CHRONO-SECONDS-ARBOR", "teeth": 10, "role": "minute branch driver"},
     {"gear_id": "G-MIN-60A", "arbor_id": "C01-MINUTE-INTERMEDIATE-ARBOR", "teeth": 60, "role": "minute branch first driven wheel"},
     {"gear_id": "G-MIN-12", "arbor_id": "C01-MINUTE-INTERMEDIATE-ARBOR", "teeth": 12, "role": "compound minute branch pinion"},
     {"gear_id": "G-MIN-60B", "arbor_id": "C01-MINUTE-REGISTER-ARBOR", "teeth": 60, "role": "30-minute register wheel"},
