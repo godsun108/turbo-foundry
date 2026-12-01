@@ -43,4 +43,4 @@ jobs:
       - name: Test C-01 calendar and integrated layout regression
         run: |
           cd projects/steward-timepieces/tools
-          python3 -m unittest test_c01_calendar.py test_c01_calendar_model.py test_c01_month_indication.py test_c01_integrated_layout.py test_steward_platform_registry.py test_c01_chrono_train_candidate.py test_c01_wp71_geometry.py -v
+          python3 -m unittest test_c01_calendar.py test_c01_calendar_model.py test_c01_month_indication.py test_c01_integrated_layout.py test_steward_platform_registry.py test_c01_chrono_train_candidate.py test_c01_wp71_geometry.py test_c01_wp72_rack.py -v
