@@ -1,0 +1,51 @@
+{
+  "candidate_id": "C01-WP70-GEOMETRY-SCREEN-001",
+  "status": "provisional_analytical_screen_not_selected",
+  "provenance": {
+    "source_revision": "WP70-A",
+    "method": "WP-38 involute equations; external parallel-axis spur gears",
+    "evidence_id": "ASSUMPTION-WP70-SCREENING-BASIS"
+  },
+  "assumptions": {
+    "module_mm": 0.08,
+    "pressure_angle_deg": 20,
+    "addendum_coefficient": 1,
+    "dedendum_coefficient": 1.25,
+    "profile_shift_pinions": 0.45,
+    "profile_shift_mating_wheels": -0.45
+  },
+  "meshes": [
+    {
+      "mesh_id": "MESH-10-60-A",
+      "driver_teeth": 10,
+      "driven_teeth": 60,
+      "center_distance_mm": 2.8,
+      "transverse_contact_ratio": 1.4295881487159132
+    },
+    {
+      "mesh_id": "MESH-12-60",
+      "driver_teeth": 12,
+      "driven_teeth": 60,
+      "center_distance_mm": 2.88,
+      "transverse_contact_ratio": 1.4664161385722863
+    },
+    {
+      "mesh_id": "MESH-10-40",
+      "driver_teeth": 10,
+      "driven_teeth": 40,
+      "center_distance_mm": 2,
+      "transverse_contact_ratio": 1.416157595076399
+    }
+  ],
+  "critical_findings": [
+    "10T pinions are the controlling undercut/interference risk",
+    "positive profile shift is mitigation candidate, not proof",
+    "contact ratio is not a strength or manufacturing acceptance result"
+  ],
+  "release_flags": {
+    "geometry_selected": false,
+    "physical_fit_verified": false,
+    "torque_power_verified": false,
+    "manufacturing_release": false
+  }
+}
