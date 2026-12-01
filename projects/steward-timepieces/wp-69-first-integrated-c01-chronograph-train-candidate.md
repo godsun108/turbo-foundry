@@ -17,7 +17,7 @@ It is a kinematic starting point only. It does not select the source arbor, coun
 
 - Source arbor speed: **1 rpm**, entered solely as a placeholder to close the ratios. It is not a measured or approved fourth-wheel speed.
 - Central chronograph seconds: direct 1:1 drive from the assumed source through an as-yet-unselected coupling.
-- Minute register: continuous 30-minute revolution.
+- Minute register: continuous 30-minute revolution, driven downstream of the engaged chronograph coupling from the central chronograph seconds arbor. This ensures it is stopped/held with the chronograph rather than running continuously from the going train.
 - Hour register: continuous 12-hour revolution.
 - All listed meshes are external spur-gear kinematic relationships.
 - Compound pinions are rigidly assigned to the same arbor as their companion wheels.
@@ -29,7 +29,7 @@ These assumptions are deliberately visible in the JSON input. Changing source RP
 | Branch | Stage | Driver | Driven | Ratio magnitude |
 |---|---:|---:|---:|---:|
 | Central seconds | Direct coupling | — | — | 1 |
-| 30-minute register | 1 | 10T | 60T | 1/6 |
+| 30-minute register | 1 | 10T on chrono-seconds arbor | 60T | 1/6 |
 | 30-minute register | 2 | 12T | 60T | 1/5 |
 | 12-hour register | 1 | 10T | 40T | 1/4 |
 | 12-hour register | 2 | 10T | 60T | 1/6 |
@@ -40,7 +40,7 @@ Therefore:
 - Minute register: (1\times\frac{10}{60}\times\frac{12}{60}=\frac{1}{30}\) rpm (one revolution per 30 minutes).
 - Hour register: \(\frac{1}{30}\times\frac{10}{40}\times\frac{10}{60}=\frac{1}{720}\) rpm (one revolution per 12 hours).
 
-Each two-mesh counter branch returns to the same rotational direction as its input. The hour branch is driven from the minute-register arbor, avoiding a separate very-high-ratio branch directly from central seconds.
+Each two-mesh counter branch returns to the same rotational direction as its input. The minute branch is driven from the central chronograph seconds arbor, downstream of the clutch; the hour branch is driven from the minute-register arbor. This keeps both totalizers within the chronograph's coupled elapsed-time train.
 
 ## 4. What is now actually closed
 
@@ -57,7 +57,7 @@ The synthetic tests exercise exact 1 rpm, 1/30 rpm and 1/720 rpm closure, discon
 
 ## 5. What remains open before geometry
 
-The tooth schedule is not yet a gear design. The next engineering pass must establish:
+The minute and hour counters are downstream of the central chronograph seconds arbor/coupling in this candidate, so they stop and resume with the elapsed-time train. The tooth schedule is not yet a gear design. The next engineering pass must establish:
 
 1. approved source arbor identity and measured RPM under defined conditions;
 2. counter display convention (continuous versus jumping) for each register;
