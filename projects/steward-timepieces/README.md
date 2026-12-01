@@ -88,3 +88,12 @@ The program progresses through requirements, functional definition, analytical v
 ## Current repository boundary
 
 This repository contains engineering requirements, architecture studies, models, calculations, verification plans, and decision records. It does not yet contain a validated production movement, released manufacturing drawings, or a manufactured prototype.
+
+## Independent watch-family architecture briefs
+
+The family architecture work now has two separate starting baselines:
+- [C-01 family architecture brief](families/C-01-ARCHITECTURE-BRIEF.md): square, automatic, chronograph-first, with weekday/date/twelve-position month requirements. Existing candidate mechanisms and package studies remain unselected.
+- [CIRC-CHRONO-01 family architecture brief](families/CIRC-CHRONO-01-ARCHITECTURE-BRIEF.md): independent circular mechanical chronograph concept. Winding, indications, totalizer range, movement and chronograph architecture remain open for its own G0 requirements decision.
+- [Family architecture comparison FAC-001](families/FAMILY-ARCHITECTURE-COMPARISON-001.md): distinguishes shared functional concerns from family-specific mechanical architecture and identifies only preliminary P0/P1 contract candidates.
+
+No movement geometry, physical interface, module reuse, or compatibility is inherited between these families. No P2/P3 interface or R1/R2 reuse claim is made. Both briefs are proposed for human review; neither passes an architecture gate or authorizes procurement, manufacture, or release.
