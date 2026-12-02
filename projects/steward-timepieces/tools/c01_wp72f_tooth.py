@@ -110,7 +110,7 @@ def rack_cutter_downward(*, module_mm=0.08, pressure_angle_deg=20.0,
         "dedendum_coefficient": hf,
         "tip_radius_coefficient": rho,
         "tip_radius_mm": radius,
-        "tip_land_width_mm": 2.0 * (half_tip - radius * tan((pi / 2.0 - alpha) / 2.0)),
+        "tip_land_width_mm": right["end_xy_mm"][0] - left["start_xy_mm"][0],
         "pitch_line_y_mm": 0.0,
         "tip_y_mm": -hf * m,
         "base_y_mm": ha * m,
@@ -427,7 +427,7 @@ def generate_single_tooth_profile(*, module_mm=0.08, teeth=40,
     material_ok = (
         left_material["status"] == "MATERIAL_SIDE_CLASSIFIED" and
         right_material["status"] == "MATERIAL_SIDE_CLASSIFIED" and
-        left_material["cutter_material_side"] == right_material["cutter_material_side"]
+        left_material["cutter_material_side"] != right_material["cutter_material_side"]
     )
     profile_status = (
         "REJECT_UNDERCUT_RISK" if undercut else
