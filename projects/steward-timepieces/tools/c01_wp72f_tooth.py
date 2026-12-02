@@ -74,20 +74,24 @@ def _corner_fillet(previous, vertex, following, radius, samples):
 
 def rack_cutter_downward(*, module_mm=0.08, pressure_angle_deg=20.0,
                          addendum_coefficient=1.0, dedendum_coefficient=1.25,
-                         tip_radius_coefficient=0.25, arc_samples=48):
+                         tip_radius_coefficient=0.25, arc_samples=48,
+                         tooth_thickness_addition_mm=0.0):
     """Construct a rack tooth with its narrow, filleted tip below the pitch line."""
     m = _finite(module_mm, "module_mm")
     alpha_deg = _finite(pressure_angle_deg, "pressure_angle_deg")
     ha = _finite(addendum_coefficient, "addendum_coefficient")
     hf = _finite(dedendum_coefficient, "dedendum_coefficient")
     rho = _finite(tip_radius_coefficient, "tip_radius_coefficient")
+    thickness_addition = _finite(tooth_thickness_addition_mm, "tooth_thickness_addition_mm")
+    if thickness_addition < 0:
+        raise WP72FToothError("tooth_thickness_addition_mm must be nonnegative")
     if m <= 0 or not 0 < alpha_deg < 45 or ha <= 0 or hf <= 0 or rho <= 0:
         raise WP72FToothError("invalid cutter dimensions")
     if isinstance(arc_samples, bool) or not isinstance(arc_samples, int) or not 8 <= arc_samples <= 500:
         raise WP72FToothError("arc_samples must be 8..500")
     alpha = alpha_deg * pi / 180.0
-    half_tip = pi * m / 4.0 - hf * m * tan(alpha)
-    half_base = pi * m / 4.0 + ha * m * tan(alpha)
+    half_tip = pi * m / 4.0 + thickness_addition / 2.0 - hf * m * tan(alpha)
+    half_base = pi * m / 4.0 + thickness_addition / 2.0 + ha * m * tan(alpha)
     if half_tip <= 0:
         raise WP72FToothError("non-positive cutter tip land")
     p0 = (-half_tip, -hf * m)
@@ -110,6 +114,7 @@ def rack_cutter_downward(*, module_mm=0.08, pressure_angle_deg=20.0,
         "dedendum_coefficient": hf,
         "tip_radius_coefficient": rho,
         "tip_radius_mm": radius,
+        "tooth_thickness_addition_mm": thickness_addition,
         "tip_land_width_mm": right["end_xy_mm"][0] - left["start_xy_mm"][0],
         "pitch_line_y_mm": 0.0,
         "tip_y_mm": -hf * m,
