@@ -86,7 +86,7 @@ def independent_involute_coordinate_check(*, module_mm, teeth, pressure_angle_de
                                           samples=25):
     """Cross-check WP-72C polar involute against independent Cartesian construction."""
     from c01_wp72c_closed_profile import closed_involute_gear_profile
-    from math import acos, atan, sqrt, tan
+    from math import acos, atan, atan2, sqrt, tan
     g=closed_involute_gear_profile(module_mm=module_mm,teeth=teeth,
         pressure_angle_deg=pressure_angle_deg,flank_samples=samples,
         tip_arc_samples=3,root_arc_samples=4)
