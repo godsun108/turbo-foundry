@@ -51,14 +51,15 @@ r_b=r\cos\alpha
 
 Profile shift changes tooth thickness and addendum/root radii; it does not change the reference pitch radius or reference base circle.
 
-The phase correction used to compare the generated flank with an independently parameterized Cartesian involute is:
+The generated base-point phase remains:
 
 [
 \phi=-\frac{\pi}{2}-\frac{\pi}{z}
-+\frac{2x\tan\alpha}{z}
 ]
 
-The shifted half-tooth angle at the base circle is:
+The shift term is carried in the independently derived shifted half-tooth angle at the base circle, rather than being added a second time to the profile phase:
+
+
 
 [
 \beta_b=\frac{\pi}{2z}
