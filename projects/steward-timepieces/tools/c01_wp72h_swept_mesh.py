@@ -292,7 +292,8 @@ def screen_mesh_swept_clearance(*, teeth, shifts, center_distance_mm,
 
 def screen_mesh_tolerance_matrix(*, teeth, shifts, center_distance_mm,
         module_mm=0.08, center_offsets_mm=(-0.005, 0.0, 0.005),
-        shift_perturbations=(-0.02, 0.0, 0.02), phase_samples=36):
+        shift_perturbations=(-0.02, 0.0, 0.02), phase_samples=36,
+        profile_additions_mm=(0.0, 0.0)):
     """Run independent centre-distance and zero-sum shift sensitivity cases."""
     rows = []
     for delta_c in center_offsets_mm:
@@ -303,7 +304,8 @@ def screen_mesh_tolerance_matrix(*, teeth, shifts, center_distance_mm,
             candidate_center = center_distance_mm+dc
             result = screen_mesh_swept_clearance(teeth=teeth,
                 shifts=candidate_shifts, center_distance_mm=candidate_center,
-                module_mm=module_mm, phase_samples=phase_samples)
+                module_mm=module_mm, phase_samples=phase_samples,
+                profile_additions_mm=profile_additions_mm)
             rows.append({
                 "center_offset_mm": dc, "shift_perturbation": dx,
                 "profile_shifts": list(candidate_shifts),
@@ -321,7 +323,8 @@ def screen_mesh_tolerance_matrix(*, teeth, shifts, center_distance_mm,
 
 
 def screen_mesh_phase_convergence(*, teeth, shifts, center_distance_mm,
-        module_mm=0.08, resolutions=(48, 96, 192), stability_tolerance_mm=0.001):
+        module_mm=0.08, resolutions=(48, 96, 192), stability_tolerance_mm=0.001,
+        profile_additions_mm=(0.0, 0.0)):
     """Compare minimum sampled clearance at successively finer phase grids."""
     if not isinstance(resolutions, (tuple, list)) or len(resolutions) < 2:
         raise WP72HError("at least two phase resolutions are required")
@@ -329,7 +332,7 @@ def screen_mesh_phase_convergence(*, teeth, shifts, center_distance_mm,
     for resolution in resolutions:
         result = screen_mesh_swept_clearance(teeth=teeth, shifts=shifts,
             center_distance_mm=center_distance_mm, module_mm=module_mm,
-            phase_samples=resolution)
+            phase_samples=resolution, profile_additions_mm=profile_additions_mm)
         runs.append({
             "phase_samples": resolution,
             "status": result["sweep"]["status"],
