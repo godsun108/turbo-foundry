@@ -41,8 +41,8 @@ class WP72FToothTests(unittest.TestCase):
                 profile = generate_single_tooth_profile(teeth=teeth)
                 self.assertTrue(profile["undercut_risk"])
                 self.assertEqual(profile["status"], "REJECT_UNDERCUT_RISK")
-                self.assertGreater(profile["rack_flank_to_involute_join_y_mm"],
-                                   profile["base_circle_branch_y_mm"])
+                self.assertLess(profile["rack_flank_to_involute_join_y_mm"],
+                                  profile["base_circle_branch_y_mm"])
                 self.assertLess(profile["left_join_gap_mm"], 1e-9)
                 self.assertLess(profile["right_join_gap_mm"], 1e-9)
 
