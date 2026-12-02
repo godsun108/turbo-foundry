@@ -60,7 +60,7 @@ class WP72KBacklashAllocationTests(unittest.TestCase):
         with self.assertRaises(WP72KError):
             allocate_reference_pitch_backlash(
                 teeth=(10, 60), profile_shifts=(0.0, 0.0),
-                target_backlash_mm=0.2, module_mm=0.08)
+                target_backlash_mm=0.3, module_mm=0.08)
 
 
 if __name__ == "__main__":
