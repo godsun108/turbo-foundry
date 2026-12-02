@@ -114,9 +114,11 @@ def polygon_relation_exact(points_a, points_b):
                 "predicate": "EXACT_RATIONAL_POLYGON_PREDICATES"}
 
     edges_b = []
+    max_edge_dx = Fraction(0)
     for j, p in enumerate(b):
         q = b[(j + 1) % len(b)]
         box = _edge_box(p, q)
+        max_edge_dx = max(max_edge_dx, box[2] - box[0])
         edges_b.append((box[0], box, p, q))
     edges_b.sort(key=lambda item: item[0])
     min_xs = [item[0] for item in edges_b]
@@ -124,8 +126,9 @@ def polygon_relation_exact(points_a, points_b):
     for i, p in enumerate(a):
         q = a[(i + 1) % len(a)]
         box_a_edge = _edge_box(p, q)
+        first = bisect_right(min_xs, box_a_edge[0] - max_edge_dx - Fraction(1))
         stop = bisect_right(min_xs, box_a_edge[2])
-        for _, box_b_edge, r, s in edges_b[:stop]:
+        for _, box_b_edge, r, s in edges_b[first:stop]:
             if box_b_edge[2] < box_a_edge[0]:
                 continue
             if not _boxes_overlap(box_a_edge, box_b_edge):
