@@ -266,3 +266,92 @@ def screen_mesh_tolerance_matrix(*, teeth, shifts, center_distance_mm,
         "status": "TOLERANCE_MATRIX_SCREEN_PASS" if passed else "TOLERANCE_MATRIX_REJECT",
         "scope": "bounded deterministic sensitivity screen; not a production tolerance stack",
     }
+
+
+
+def screen_mesh_phase_convergence(*, teeth, shifts, center_distance_mm,
+        module_mm=0.08, resolutions=(48, 96, 192), stability_tolerance_mm=0.001):
+    """Compare minimum sampled clearance at successively finer phase grids."""
+    if not isinstance(resolutions, (tuple, list)) or len(resolutions) < 2:
+        raise WP72HError("at least two phase resolutions are required")
+    runs = []
+    for resolution in resolutions:
+        result = screen_mesh_swept_clearance(teeth=teeth, shifts=shifts,
+            center_distance_mm=center_distance_mm, module_mm=module_mm,
+            phase_samples=resolution)
+        runs.append({
+            "phase_samples": resolution,
+            "status": result["sweep"]["status"],
+            "minimum_boundary_gap_mm": result["sweep"]["minimum_boundary_gap_mm"],
+        })
+    deltas = [
+        abs(runs[i]["minimum_boundary_gap_mm"]-
+            runs[i-1]["minimum_boundary_gap_mm"])
+        for i in range(1, len(runs))
+    ]
+    stable = all(r["status"] == "SWEPT_CLEARANCE_SCREEN_PASS" for r in runs) and (
+        deltas[-1] <= _finite(stability_tolerance_mm, "stability_tolerance_mm"))
+    return {
+        "runs": runs, "successive_gap_deltas_mm": deltas,
+        "stability_tolerance_mm": stability_tolerance_mm,
+        "status": "PHASE_RESOLUTION_STABLE_SCREEN" if stable
+            else "PHASE_RESOLUTION_NOT_ESTABLISHED",
+        "scope": "empirical sampled-grid convergence only; not a continuous proof",
+    }
+
+
+def generate_c01_wp72h_validation(*, module_mm=0.08, phase_samples=96,
+        tolerance_phase_samples=24):
+    """Run the four C-01 mesh instances and bounded tolerance matrices."""
+    meshes = [
+        {"mesh_id": "MESH-10-60-A", "teeth": (10, 60),
+         "shifts": (0.55, -0.55), "center_distance_mm": 2.8},
+        {"mesh_id": "MESH-12-60", "teeth": (12, 60),
+         "shifts": (0.45, -0.45), "center_distance_mm": 2.88},
+        {"mesh_id": "MESH-10-40", "teeth": (10, 40),
+         "shifts": (0.55, -0.55), "center_distance_mm": 2.0},
+        {"mesh_id": "MESH-10-60-B", "teeth": (10, 60),
+         "shifts": (0.55, -0.55), "center_distance_mm": 2.8},
+    ]
+    results = []
+    for mesh in meshes:
+        nominal = screen_mesh_swept_clearance(
+            teeth=mesh["teeth"], shifts=mesh["shifts"],
+            center_distance_mm=mesh["center_distance_mm"],
+            module_mm=module_mm, phase_samples=phase_samples)
+        convergence = screen_mesh_phase_convergence(
+            teeth=mesh["teeth"], shifts=mesh["shifts"],
+            center_distance_mm=mesh["center_distance_mm"],
+            module_mm=module_mm, resolutions=(48, 96, 192))
+        tolerance = screen_mesh_tolerance_matrix(
+            teeth=mesh["teeth"], shifts=mesh["shifts"],
+            center_distance_mm=mesh["center_distance_mm"],
+            module_mm=module_mm, phase_samples=tolerance_phase_samples)
+        results.append({
+            **mesh, "nominal_sweep": nominal["sweep"],
+            "phase_convergence": convergence,
+            "tolerance_matrix": tolerance,
+            "status": "PASS" if (
+                nominal["sweep"]["status"] == "SWEPT_CLEARANCE_SCREEN_PASS"
+                and convergence["status"] == "PHASE_RESOLUTION_STABLE_SCREEN"
+                and tolerance["status"] == "TOLERANCE_MATRIX_SCREEN_PASS"
+            ) else "REJECT_OR_UNRESOLVED",
+        })
+    passed = all(item["status"] == "PASS" for item in results)
+    return {
+        "candidate_id": "C01-WP72H-SWEPT-MESH-VALIDATION-001",
+        "status": "PROVISIONAL_SWEPT_2D_GATE_PASS" if passed
+            else "PROVISIONAL_SWEPT_2D_GATE_REJECT_OR_UNRESOLVED",
+        "module_mm": module_mm, "mesh_instances": results,
+        "release_flags": {
+            "sampled_tooth_body_interference_screen": True,
+            "all_four_meshes_screened": True,
+            "phase_grid_convergence_assessed": True,
+            "bounded_center_and_shift_sensitivity_assessed": True,
+            "exact_cad_boolean": False,
+            "continuous_phase_proof": False,
+            "3d_solid_validation": False,
+            "production_tolerance_stack": False,
+            "manufacturing_release": False,
+        },
+    }
