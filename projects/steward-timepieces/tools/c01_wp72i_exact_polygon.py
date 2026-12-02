@@ -7,7 +7,7 @@ polygons into exact involute curves or prove continuous-time/3-D clearance.
 """
 from __future__ import annotations
 
-from bisect import bisect_right
+from bisect import bisect_left, bisect_right
 from fractions import Fraction
 from math import isfinite
 
@@ -126,7 +126,7 @@ def polygon_relation_exact(points_a, points_b):
     for i, p in enumerate(a):
         q = a[(i + 1) % len(a)]
         box_a_edge = _edge_box(p, q)
-        first = bisect_right(min_xs, box_a_edge[0] - max_edge_dx - Fraction(1))
+        first = bisect_left(min_xs, box_a_edge[0] - max_edge_dx)
         stop = bisect_right(min_xs, box_a_edge[2])
         for _, box_b_edge, r, s in edges_b[first:stop]:
             if box_b_edge[2] < box_a_edge[0]:
