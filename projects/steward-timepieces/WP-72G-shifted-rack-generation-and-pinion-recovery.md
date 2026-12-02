@@ -1,7 +1,7 @@
 # WP-72G — Shifted Rack Generation and C-01 Pinion Recovery
 
 - **Document ID:** SEB-C01-WP-72G
-- **Status:** provisional 2-D implementation; automated validation pending
+- **Status:** provisional 2-D geometry gate passed; Foundry CI run #2481 succeeded on commit `1c924d1dfc59ec65fe0202374f2bfdad22a42a46`
 - **Predecessor:** WP-72F downward rack-generated profiles
 - **Executable model:** `tools/c01_wp72g_shifted_rack.py`
 - **Tests:** `tools/test_c01_wp72g_shifted_rack.py`
@@ -120,6 +120,19 @@ The WP-72G automated suite checks:
 7. Closed, simple 2-D tooth polygons and declared root/addendum radii.
 8. All four C-01 mesh instances, including line-of-action contact ratio and radial tip-to-mate-root clearance screens.
 9. Fail-closed behavior for invalid inputs and non-zero-sum nominal-centre shift pairs.
+
+### Automated result — provisional 2-D gate
+
+Foundry CI run **#2481** completed successfully on commit `1c924d1dfc59ec65fe0202374f2bfdad22a42a46`. The complete C-01 regression command ran **104 tests; all passed**, including all six WP-72G tests.
+
+- 10-tooth pinion at +0.55: shifted root branch and involute join pass.
+- 12-tooth pinion at +0.45: shifted root branch and involute join pass.
+- 40-tooth wheel at -0.55: shifted flank and root connection pass.
+- 60-tooth wheel at -0.55 and -0.45: both distinct shifted profiles pass.
+- Five unique gear profiles are therefore generated across the four mesh instances.
+- All four nominal mesh screens pass with positive approach/recess paths, transverse contact ratio above 1, and approximately 0.020 mm nominal radial tip-to-mate-root clearance on each side.
+
+The nominal transverse contact-ratio screens are approximately 1.3899 for each 10:60 instance, 1.4664 for 12:60, and 1.3804 for 10:40. The 0.020 mm radial clearance is a nominal geometric screen only—not a tolerance allowance or proof of continuous tooth-body clearance.
 
 ## 6. Limits and next gate
 
