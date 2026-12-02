@@ -2,11 +2,20 @@ import unittest
 
 from c01_wp72h_swept_mesh import (
     WP72HError, _polygon_relation, screen_mesh_swept_clearance,
-    screen_mesh_tolerance_matrix, generate_c01_wp72h_validation,
+    screen_mesh_tolerance_matrix, _polygon_centroid,
+    generate_shifted_tooth,
 )
 
 
 class WP72HSweptMeshTests(unittest.TestCase):
+    def test_wp72g_tooth_profile_phase_is_centered_on_positive_x(self):
+        for teeth, shift in ((10, 0.55), (12, 0.45), (40, -0.55), (60, -0.55)):
+            profile = generate_shifted_tooth(teeth=teeth, profile_shift=shift)
+            cx, cy = _polygon_centroid(profile["closed_xy_mm"])
+            with self.subTest(teeth=teeth, shift=shift):
+                self.assertGreater(cx, 0.0)
+                self.assertLess(abs(cy), 1e-8)
+
     def test_polygon_relation_detects_crossing_and_containment(self):
         square = [(0, 0), (1, 0), (1, 1), (0, 1)]
         crossing = [(0.5, -0.2), (1.2, 0.5), (0.5, 1.2), (-0.2, 0.5)]
