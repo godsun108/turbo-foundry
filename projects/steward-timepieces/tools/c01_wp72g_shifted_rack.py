@@ -202,7 +202,7 @@ def generate_shifted_tooth(*, teeth, profile_shift, module_mm=0.08,
     valid_start = max(y_join, y_base)
     for i in range(flank_samples+1):
         y = valid_start+(y_add-valid_start)*i/flank_samples
-        x = -pi*m/4.0-y*tan(alpha)
+        x = -pi*m/4.0-thickness_addition/2.0-y*tan(alpha)
         q, _ = shifted_envelope_point((x, y), lt, pitch_radius_mm=r,
             module_mm=m, profile_shift=xshift)
         actual = _rotate(q, phase)
@@ -273,6 +273,7 @@ def generate_shifted_tooth(*, teeth, profile_shift, module_mm=0.08,
         "profile_id": f"C01-WP72G-Z{teeth}-X{xshift:+.3f}",
         "teeth": teeth, "module_mm": m, "pressure_angle_deg": alpha_deg,
         "profile_shift": xshift,
+        "involute_half_base_angle_rad": half_base,
         "rack_cutter_tooth_thickness_addition_mm": thickness_addition,
         "pitch_radius_mm": r, "base_radius_mm": rb,
         "addendum_radius_mm": ra, "root_radius_mm": rf,
