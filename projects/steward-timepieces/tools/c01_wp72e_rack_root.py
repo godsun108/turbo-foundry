@@ -55,7 +55,14 @@ def active_cutter_chain(outline_xy_mm, *, tolerance_mm=1e-10):
             candidates.append(((a[1]+b[1])/2,i))
     if not candidates:
         raise WP72ERackRootError("cannot identify the near-horizontal backing edge")
-    _,base_edge=min(candidates)
+    lowest=min(item[0] for item in candidates)
+    vertical_span=max(q[1] for q in p)-min(q[1] for q in p)
+    near_bottom=[item for item in candidates if item[0] <= lowest+0.05*vertical_span]
+    # The backing land is the long near-horizontal segment at the lowest
+    # ordinate; tiny adjacent fillet chords are not mistaken for the base.
+    _,base_edge=max(near_bottom,key=lambda item:
+        hypot(p[(item[1]+1)%len(p)][0]-p[item[1]][0],
+              p[(item[1]+1)%len(p)][1]-p[item[1]][1]))
     # Traverse the perimeter from the end of the backing edge to its start.
     chain=[p[(base_edge+1)%len(p)]]
     index=(base_edge+2)%len(p)
