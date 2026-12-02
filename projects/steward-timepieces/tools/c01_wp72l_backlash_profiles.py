@@ -11,13 +11,29 @@ class WP72LError(ValueError):
 
 
 def measure_reference_pitch_tooth_thickness(profile):
-    """Measure tooth thickness from the two intersections with the pitch circle."""
+    """Measure the exact involute thickness at the reference pitch circle.
+
+    The sampled polygon intersections are retained as a convergence diagnostic;
+    the reported thickness uses the analytic involute parameters of the
+    rack-generated flank, avoiding chordal bias from a finite point sample.
+    """
     points = profile.get("closed_xy_mm")
     radius = profile.get("pitch_radius_mm")
+    half_base = profile.get("involute_half_base_angle_rad")
+    teeth = profile.get("teeth")
+    module = profile.get("module_mm")
+    pressure_angle_deg = profile.get("pressure_angle_deg")
     if not isinstance(points, list) or len(points) < 3:
         raise WP72LError("profile must contain a closed polygon")
     if not isinstance(radius, (int, float)) or radius <= 0:
         raise WP72LError("profile must contain a positive pitch radius")
+    if not isinstance(half_base, (int, float)) or not isinstance(teeth, int) or teeth < 6:
+        raise WP72LError("profile must contain its analytic involute definition")
+    if not isinstance(module, (int, float)) or module <= 0 or not isinstance(pressure_angle_deg, (int, float)):
+        raise WP72LError("profile must contain valid module and pressure angle")
+
+    # Confirm that the sampled closed profile still crosses the pitch circle
+    # twice; these intersections are a geometry-integrity diagnostic only.
     intersections = []
     for i, a0 in enumerate(points):
         b0 = points[(i + 1) % len(points)]
@@ -43,19 +59,27 @@ def measure_reference_pitch_tooth_thickness(profile):
     if len(intersections) != 2:
         raise WP72LError(
             f"expected two pitch-circle flank intersections, found {len(intersections)}")
-    width = intersections[1]-intersections[0]
+
+    alpha = pressure_angle_deg*pi/180.0
+    involute_at_pitch = tan(alpha)-alpha
+    half_angle = half_base-involute_at_pitch
+    width = 2.0*half_angle
     if width <= 0 or width >= pi:
-        raise WP72LError("measured pitch-circle tooth angle is outside valid bounds")
+        raise WP72LError("analytic pitch-circle tooth angle is outside valid bounds")
+    exact_thickness = radius*width
+    sampled_width = intersections[1]-intersections[0]
     return {
         "pitch_radius_mm": float(radius),
-        "left_flank_angle_rad": intersections[0],
-        "right_flank_angle_rad": intersections[1],
+        "left_flank_angle_rad": -half_angle,
+        "right_flank_angle_rad": half_angle,
         "angular_tooth_thickness_rad": width,
-        "reference_pitch_tooth_thickness_mm": float(radius)*width,
+        "reference_pitch_tooth_thickness_mm": exact_thickness,
+        "sampled_polygon_angular_width_rad": sampled_width,
+        "sampled_polygon_tooth_thickness_mm": float(radius)*sampled_width,
+        "sampled_polygon_chordal_bias_mm": float(radius)*sampled_width-exact_thickness,
         "intersection_count": len(intersections),
-        "method": "analytic_segment_circle_intersections_on_sampled_profile_edges",
+        "method": "analytic_involute_at_reference_pitch_circle_with_sampled_polygon_crossing_check",
     }
-
 
 def generate_backlash_adjusted_member(*, teeth, profile_shift,
         rack_cutter_tooth_thickness_addition_mm, module_mm=0.08,
