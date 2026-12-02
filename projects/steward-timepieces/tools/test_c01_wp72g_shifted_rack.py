@@ -44,7 +44,7 @@ class WP72GShiftedRackTests(unittest.TestCase):
     def test_all_four_meshes_pass_analytical_contact_and_tip_root_screen(self):
         result = generate_c01_shifted_candidates()
         self.assertEqual(len(result["mesh_instances"]), 4)
-        self.assertEqual(len(result["unique_profiles"]), 4)
+        self.assertEqual(len(result["unique_profiles"]), 5)  # 60T appears with two distinct shifts
         for mesh in result["mesh_instances"]:
             with self.subTest(mesh=mesh["mesh_id"]):
                 self.assertEqual(mesh["status"], "PASS")
