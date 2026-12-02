@@ -26,12 +26,14 @@ class WP72IExactPolygonTests(unittest.TestCase):
         self.assertEqual(polygon_relation_exact(a, b)["relation"],
                          "BOUNDARY_CONTACT_OR_CROSSING")
 
-    def test_exact_predicate_resolves_near_collinear_binary_floats(self):
-        # The third point is exactly above the represented binary line;
-        # no scale-dependent epsilon is used to erase that distinction.
-        a = [(0.0, 0.0), (1.0, 1.0), (2.0, 2.0)]
-        with self.assertRaises(WP72IError):
-            polygon_relation_exact(a, [(0, 0), (1, 0), (0, 1)])
+    def test_exact_predicate_preserves_sub_epsilon_separation(self):
+        # At unit scale this gap is one binary64 ULP. It must not be
+        # rounded into boundary contact by a geometric tolerance.
+        eps = 2.0 ** -52
+        a = [(0.0, 0.0), (1.0, 0.0), (1.0, 1.0), (0.0, 1.0)]
+        b = [(1.0 + eps, 0.0), (2.0 + eps, 0.0),
+             (2.0 + eps, 1.0), (1.0 + eps, 1.0)]
+        self.assertEqual(polygon_relation_exact(a, b)["relation"], "DISJOINT")
 
     def test_rejects_non_finite_coordinate(self):
         with self.assertRaises(WP72IError):
