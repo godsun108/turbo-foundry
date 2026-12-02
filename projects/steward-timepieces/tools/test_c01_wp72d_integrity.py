@@ -52,5 +52,28 @@ class WP72DIntegrityTests(unittest.TestCase):
         self.assertEqual(result["status"],"REJECT_SAMPLED_COLLISION")
 
 
+    def test_all_four_c01_meshes_have_min_nominal_max_sweeps(self):
+        mesh_specs=[
+            ("MESH-10-60-A",10,60,2.800),
+            ("MESH-12-60",12,60,2.880),
+            ("MESH-10-40",10,40,2.000),
+            ("MESH-10-60-B",10,60,2.800),
+        ]
+        for mesh_id,za,zb,center in mesh_specs:
+            with self.subTest(mesh=mesh_id):
+                a=closed_involute_gear_profile(module_mm=.08,teeth=za,
+                    pressure_angle_deg=20,flank_samples=4,tip_arc_samples=2,root_arc_samples=3)
+                b=closed_involute_gear_profile(module_mm=.08,teeth=zb,
+                    pressure_angle_deg=20,flank_samples=4,tip_arc_samples=2,root_arc_samples=3)
+                result=phase_resolved_mesh_sweep(profile_a=a["closed_xy_mm"],
+                    profile_b=b["closed_xy_mm"],teeth_a=za,teeth_b=zb,
+                    nominal_center_distance_mm=center,
+                    center_distance_half_tolerance_mm=.005,phase_samples=8)
+                self.assertEqual(len(result["center_distance_cases"]),3)
+                self.assertEqual([c["center_case"] for c in result["center_distance_cases"]],
+                                 ["minimum","nominal","maximum"])
+                self.assertTrue(all(c["phase_samples"]==8 for c in result["center_distance_cases"]))
+
+
 if __name__ == "__main__":
     unittest.main()
