@@ -1,6 +1,6 @@
 # WP-72F — Downward Rack-Generated Tooth Profiles
 
-**Status:** implementation committed; CI verification pending.  
+**Status:** implementation committed; Foundry CI PR run #2463 completed successfully on commit `32bfc6b054f5cb34808aee494e557fd720665106`.  
 **Geometry authority:** provisional sampled 2-D profiles. No manufacturing release.
 
 ## Why WP-72F corrects WP-72E
