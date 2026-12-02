@@ -128,10 +128,15 @@ def _involute_point(base_radius, radius, half_base_angle, side=-1):
 def generate_shifted_tooth(*, teeth, profile_shift, module_mm=0.08,
         pressure_angle_deg=20.0, addendum_coefficient=1.0,
         dedendum_coefficient=1.25, tip_radius_coefficient=0.25,
+        rack_cutter_tooth_thickness_addition_mm=0.0,
         arc_samples=64, flank_samples=96, tip_arc_samples=48,
         root_arc_samples=48):
     m = _finite(module_mm, "module_mm")
     xshift = _finite(profile_shift, "profile_shift")
+    thickness_addition = _finite(rack_cutter_tooth_thickness_addition_mm,
+        "rack_cutter_tooth_thickness_addition_mm")
+    if thickness_addition < 0:
+        raise WP72GError("rack cutter tooth thickness addition must be nonnegative")
     alpha_deg = _finite(pressure_angle_deg, "pressure_angle_deg")
     ha = _finite(addendum_coefficient, "addendum_coefficient")
     hf = _finite(dedendum_coefficient, "dedendum_coefficient")
@@ -157,7 +162,8 @@ def generate_shifted_tooth(*, teeth, profile_shift, module_mm=0.08,
     cutter = rack_cutter_downward(module_mm=m,
         pressure_angle_deg=alpha_deg, addendum_coefficient=ha,
         dedendum_coefficient=hf, tip_radius_coefficient=tip_radius_coefficient,
-        arc_samples=arc_samples)
+        arc_samples=arc_samples,
+        tooth_thickness_addition_mm=thickness_addition)
     left_arc, right_arc = cutter["left_tip_fillet"], cutter["right_tip_fillet"]
     outline = cutter["outline_xy_mm"]
     left_join, right_join = left_arc["end_xy_mm"], right_arc["start_xy_mm"]
@@ -175,11 +181,11 @@ def generate_shifted_tooth(*, teeth, profile_shift, module_mm=0.08,
 
     lt, rt = (-sin(alpha), cos(alpha)), (sin(alpha), cos(alpha))
     left_flank = _line_envelope(left_join,
-        (-pi*m/4.0-y_add*tan(alpha), y_add),
+        (-pi*m/4.0-thickness_addition/2.0-y_add*tan(alpha), y_add),
         pitch_radius_mm=r, module_mm=m, profile_shift=xshift,
         samples=flank_samples)
     right_flank = _line_envelope(
-        (pi*m/4.0+y_add*tan(alpha), y_add), right_join,
+        (pi*m/4.0+thickness_addition/2.0+y_add*tan(alpha), y_add), right_join,
         pitch_radius_mm=r, module_mm=m, profile_shift=xshift,
         samples=flank_samples)
     left_root_env = _arc_envelope(left_arc, pitch_radius_mm=r,
@@ -189,7 +195,8 @@ def generate_shifted_tooth(*, teeth, profile_shift, module_mm=0.08,
 
     # Independently compare the transformed straight rack flank with the
     # Cartesian involute using the shifted base-circle phase/tooth thickness.
-    half_base = pi/(2.0*teeth)+2.0*xshift*tan(alpha)/teeth+tan(alpha)-alpha
+    half_base = (pi/(2.0*teeth)+2.0*xshift*tan(alpha)/teeth
+                 - thickness_addition/(m*teeth)+tan(alpha)-alpha)
     phase = -pi/2.0-pi/teeth  # shift is carried by the involute base-flank angle
     max_error = 0.0
     valid_start = max(y_join, y_base)
@@ -214,10 +221,10 @@ def generate_shifted_tooth(*, teeth, profile_shift, module_mm=0.08,
 
     # Material side is classified independently on both generated flanks.
     sample_y = min(0.25*ha*m, max(0.005*m, y_add*0.5))
-    lx = -pi*m/4.0-sample_y*tan(alpha)
+    lx = -pi*m/4.0-thickness_addition/2.0-sample_y*tan(alpha)
     lq, ltheta = shifted_envelope_point((lx, sample_y), lt,
         pitch_radius_mm=r, module_mm=m, profile_shift=xshift)
-    rx = pi*m/4.0+sample_y*tan(alpha)
+    rx = pi*m/4.0+thickness_addition/2.0+sample_y*tan(alpha)
     rq, rtheta = shifted_envelope_point((rx, sample_y), rt,
         pitch_radius_mm=r, module_mm=m, profile_shift=xshift)
     lm = _classify_material_side(outline, lq, ltheta, lt, r, m, xshift)
@@ -265,7 +272,9 @@ def generate_shifted_tooth(*, teeth, profile_shift, module_mm=0.08,
     return {
         "profile_id": f"C01-WP72G-Z{teeth}-X{xshift:+.3f}",
         "teeth": teeth, "module_mm": m, "pressure_angle_deg": alpha_deg,
-        "profile_shift": xshift, "pitch_radius_mm": r, "base_radius_mm": rb,
+        "profile_shift": xshift,
+        "rack_cutter_tooth_thickness_addition_mm": thickness_addition,
+        "pitch_radius_mm": r, "base_radius_mm": rb,
         "addendum_radius_mm": ra, "root_radius_mm": rf,
         "rack_fillet_join_y_mm": y_join, "base_branch_y_mm": y_base,
         "minimum_shift_for_fillet_branch": (y_base+xshift*m-y_join)/m,
