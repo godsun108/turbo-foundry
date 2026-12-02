@@ -190,7 +190,7 @@ def generate_shifted_tooth(*, teeth, profile_shift, module_mm=0.08,
     # Independently compare the transformed straight rack flank with the
     # Cartesian involute using the shifted base-circle phase/tooth thickness.
     half_base = pi/(2.0*teeth)+2.0*xshift*tan(alpha)/teeth+tan(alpha)-alpha
-    phase = -pi/2.0-pi/teeth+2.0*xshift*tan(alpha)/teeth
+    phase = -pi/2.0-pi/teeth  # shift is carried by the involute base-flank angle
     max_error = 0.0
     valid_start = max(y_join, y_base)
     for i in range(flank_samples+1):
