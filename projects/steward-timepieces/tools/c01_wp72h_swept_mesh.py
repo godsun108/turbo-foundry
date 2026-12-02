@@ -120,13 +120,30 @@ def _polygon_relation(a, b, *, distance_limit=float("inf")):
     return False, best
 
 
+
+def _polygon_centroid(poly):
+    area2 = 0.0
+    cx = cy = 0.0
+    for i, p in enumerate(poly):
+        q = poly[(i+1) % len(poly)]
+        cross = p[0]*q[1]-q[0]*p[1]
+        area2 += cross
+        cx += (p[0]+q[0])*cross
+        cy += (p[1]+q[1])*cross
+    if abs(area2) <= 1e-20:
+        raise WP72HError("tooth polygon has zero signed area")
+    return cx/(3.0*area2), cy/(3.0*area2)
+
+
 def _contacting_tooth_polygons(profile, teeth, angle, center):
     """Return three adjacent tooth solids straddling the line of centres.
 
-    WP-72G's one-tooth outline is centred on -pi/2. The gear-1 tooth centre is
-    rotated to +X; gear-2 is rotated to -X with half-pitch gap phasing.
+    WP-72G applies its phase correction in the generated profile itself:
+    the single-tooth polygon is centred on +X (angle 0), not -Y. Gear-1
+    therefore needs no additional quarter-turn. Gear-2 is rotated to -X
+    with half-pitch gap phasing.
     """
-    base = (pi/2.0) if center == 0 else (3.0*pi/2.0+pi/teeth)
+    base = 0.0 if center == 0 else (pi+pi/teeth)
     pitch = 2.0*pi/teeth
     return [
         _transform(profile, base+angle+k*pitch,
