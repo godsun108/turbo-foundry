@@ -47,10 +47,14 @@ def active_cutter_chain(outline_xy_mm, *, tolerance_mm=1e-10):
     candidates=[]
     for i,a in enumerate(p):
         b=p[(i+1)%len(p)]
-        if abs(a[1]-b[1])<=tolerance_mm and abs(a[0]-b[0])>tolerance_mm:
-            candidates.append((min(a[1],b[1]),i))
-    if len(candidates)<2:
-        raise WP72ERackRootError("cannot identify top land and backing edge")
+        dx,dy=b[0]-a[0],b[1]-a[1]
+        # WP-72A's sampled corner fillets omit exact arc endpoints, so the
+        # nominally straight top/base lands can be represented by a very
+        # slightly sloped chord. Select the lowest near-horizontal chord.
+        if abs(dx)>tolerance_mm and abs(dy)<=0.20*abs(dx):
+            candidates.append(((a[1]+b[1])/2,i))
+    if not candidates:
+        raise WP72ERackRootError("cannot identify the near-horizontal backing edge")
     _,base_edge=min(candidates)
     # Traverse the perimeter from the end of the backing edge to its start.
     chain=[p[(base_edge+1)%len(p)]]
