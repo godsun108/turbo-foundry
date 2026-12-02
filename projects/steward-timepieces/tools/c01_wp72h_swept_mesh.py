@@ -175,11 +175,14 @@ def _contacting_tooth_polygons(profile, teeth, angle, center):
 
 
 def _sweep_once(*, teeth, shifts, center_distance_mm, module_mm,
-                phase_samples, clearance_floor_mm):
+                phase_samples, clearance_floor_mm, profile_additions_mm=(0.0, 0.0)):
     z1, z2 = teeth
     x1, x2 = shifts
-    p1 = generate_shifted_tooth(teeth=z1, profile_shift=x1, module_mm=module_mm)
-    p2 = generate_shifted_tooth(teeth=z2, profile_shift=x2, module_mm=module_mm)
+    add1, add2 = profile_additions_mm
+    p1 = generate_shifted_tooth(teeth=z1, profile_shift=x1, module_mm=module_mm,
+        rack_cutter_tooth_thickness_addition_mm=add1)
+    p2 = generate_shifted_tooth(teeth=z2, profile_shift=x2, module_mm=module_mm,
+        rack_cutter_tooth_thickness_addition_mm=add2)
     if p1["status"] != "SHIFTED_PROFILE_2D_SCREEN_PASS" or p2["status"] != "SHIFTED_PROFILE_2D_SCREEN_PASS":
         raise WP72HError("input profile failed WP-72G; swept test is fail-closed")
     poly1, poly2 = p1["closed_xy_mm"], p2["closed_xy_mm"]
@@ -238,7 +241,8 @@ def _sweep_once(*, teeth, shifts, center_distance_mm, module_mm,
 
 
 def screen_mesh_swept_clearance(*, teeth, shifts, center_distance_mm,
-        module_mm=0.08, phase_samples=72, clearance_floor_mm=0.0):
+        module_mm=0.08, phase_samples=72, clearance_floor_mm=0.0,
+        profile_additions_mm=(0.0, 0.0)):
     if not isinstance(teeth, (tuple, list)) or len(teeth) != 2:
         raise WP72HError("teeth must contain two members")
     if not isinstance(shifts, (tuple, list)) or len(shifts) != 2:
@@ -253,6 +257,11 @@ def screen_mesh_swept_clearance(*, teeth, shifts, center_distance_mm,
         raise WP72HError("module/centre must be positive and clearance floor nonnegative")
     if abs(x1+x2) > 1e-10:
         raise WP72HError("WP-72H nominal-centre sweep requires zero-sum shifts")
+    if not isinstance(profile_additions_mm, (tuple, list)) or len(profile_additions_mm) != 2:
+        raise WP72HError("profile_additions_mm must contain two cutter-width additions")
+    additions = tuple(_finite(v, "profile_addition_mm") for v in profile_additions_mm)
+    if any(v < 0 for v in additions):
+        raise WP72HError("profile additions must be nonnegative")
     if isinstance(phase_samples, bool) or not isinstance(phase_samples, int) or not 12 <= phase_samples <= 720:
         raise WP72HError("phase_samples must be 12..720")
 
@@ -264,12 +273,15 @@ def screen_mesh_swept_clearance(*, teeth, shifts, center_distance_mm,
         "teeth": list(teeth), "profile_shifts": [x1, x2],
         "center_distance_mm": centre,
         "analytical_mesh_screen": analytical,
+        "rack_cutter_tooth_thickness_additions_mm": list(additions),
         "sweep": _sweep_once(teeth=teeth, shifts=(x1, x2),
             center_distance_mm=centre, module_mm=module,
-            phase_samples=phase_samples, clearance_floor_mm=floor),
+            phase_samples=phase_samples, clearance_floor_mm=floor,
+            profile_additions_mm=additions),
         "method": "sampled_2d_polygonal_tooth_body_sweep",
         "release_flags": {
             "sampled_tooth_body_interference_screen": True,
+            "backlash_adjusted_rack_profiles_used": any(v > 0 for v in additions),
             "exact_cad_boolean": False,
             "continuous_phase_proof": False,
             "3d_solid_validation": False,
