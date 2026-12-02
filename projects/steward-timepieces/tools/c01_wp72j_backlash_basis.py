@@ -4,7 +4,7 @@ Uses standard involute working-pressure-angle geometry. It is a design-basis
 calculator, not a replacement for WP-72H polygon sweeps or CAD solid checks.
 """
 from __future__ import annotations
-from math import acos, isfinite, pi, tan
+from math import acos, cos, isfinite, pi, tan
 
 
 class WP72JError(ValueError):
@@ -41,7 +41,7 @@ def operating_backlash(*, teeth, module_mm=0.08, center_distance_mm,
     z1, z2 = teeth
     a0 = m * (z1 + z2) / 2.0
     alpha = alpha_deg * pi / 180.0
-    base_sum = a0 * __import__("math").cos(alpha)
+    base_sum = a0 * cos(alpha)
     if a < base_sum:
         raise WP72JError("working centre distance is below the summed base radii")
     alpha_w = acos(max(-1.0, min(1.0, base_sum / a)))
@@ -75,8 +75,15 @@ def center_distance_for_backlash(*, teeth, target_backlash_mm,
     target = _finite(target_backlash_mm, "target_backlash_mm")
     if target < 0:
         raise WP72JError("target_backlash_mm must be nonnegative")
+    if not isinstance(teeth, (tuple, list)) or len(teeth) != 2:
+        raise WP72JError("teeth must contain two tooth counts")
+    if any(isinstance(z, bool) or not isinstance(z, int) or z < 6 for z in teeth):
+        raise WP72JError("tooth counts must be integers >= 6")
     z1, z2 = teeth
-    a0 = _finite(module_mm, "module_mm") * (z1 + z2) / 2.0
+    module = _finite(module_mm, "module_mm")
+    if module <= 0:
+        raise WP72JError("module_mm must be positive")
+    a0 = module * (z1 + z2) / 2.0
     if target == 0:
         return operating_backlash(teeth=teeth, module_mm=module_mm,
             center_distance_mm=a0, pressure_angle_deg=pressure_angle_deg,
