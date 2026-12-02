@@ -44,3 +44,4 @@ jobs:
         run: |
           cd projects/steward-timepieces/tools
           python3 -m unittest test_c01_calendar.py test_c01_calendar_model.py test_c01_month_indication.py test_c01_integrated_layout.py test_steward_platform_registry.py test_c01_chrono_train_candidate.py test_c01_wp71_geometry.py test_c01_wp72_rack.py test_c01_wp72a_geometry.py test_c01_wp72b_envelope.py test_c01_wp72c_closed_profile.py test_c01_wp72d_integrity.py test_c01_wp72e_rack_root.py test_c01_wp72f_tooth.py test_c01_wp72g_shifted_rack.py test_c01_wp72h_swept_mesh.py -v
+          python3 report_c01_wp72h.py
