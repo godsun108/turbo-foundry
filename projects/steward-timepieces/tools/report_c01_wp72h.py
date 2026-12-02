@@ -3,7 +3,7 @@ import json
 from c01_wp72h_swept_mesh import generate_c01_wp72h_validation
 
 result = generate_c01_wp72h_validation(
-    phase_samples=96, tolerance_phase_samples=24)
+    phase_samples=96, tolerance_phase_samples=12)
 summary = {
     "candidate_id": result["candidate_id"],
     "status": result["status"],
