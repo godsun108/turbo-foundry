@@ -6,6 +6,7 @@ Boolean, continuous mathematical proof, 3-D solid model, or release.
 """
 from __future__ import annotations
 
+from bisect import bisect_left, bisect_right
 from math import cos, hypot, isfinite, pi, sin
 
 from c01_wp72g_shifted_rack import (
@@ -93,33 +94,54 @@ def _point_segment_distance(p, a, b):
 
 
 def _polygon_relation(a, b, *, distance_limit=float("inf")):
-    """Return overlap and minimum boundary gap for two simple polygons."""
+    """Return overlap and minimum boundary gap using x-sorted edge pruning."""
     if _inside(a[0], b) or _inside(b[0], a):
         return True, 0.0
     ba, bb = _bounds(a), _bounds(b)
     lower = _box_gap(ba, bb)
     if lower > distance_limit:
         return False, lower
-    best = float("inf")
+
+    # Build a compact x-sorted edge index for polygon B. A global maximum
+    # edge span makes the bisected window conservative: no edge capable of
+    # approaching the current A edge can be omitted.
+    edges_b = []
+    max_dx = 0.0
+    for j, p in enumerate(b):
+        q = b[(j+1) % len(b)]
+        box = (min(p[0], q[0]), min(p[1], q[1]),
+               max(p[0], q[0]), max(p[1], q[1]))
+        max_dx = max(max_dx, box[2]-box[0])
+        edges_b.append((box[0], box, p, q))
+    edges_b.sort(key=lambda item: item[0])
+    min_xs = [item[0] for item in edges_b]
+
+    # A finite initial upper bound turns the sorted x-window into a narrow
+    # candidate set. Any true intersection remains inside that window.
+    best = min(_point_segment_distance(a[0], p, q)
+               for _, _, p, q in edges_b)
+    best = min(best, min(_point_segment_distance(b[0], a[i],
+               a[(i+1) % len(a)]) for i in range(len(a))))
+
     for i, p in enumerate(a):
         q = a[(i+1) % len(a)]
-        ap = (min(p[0], q[0]), min(p[1], q[1]),
-              max(p[0], q[0]), max(p[1], q[1]))
-        for j, r in enumerate(b):
-            s = b[(j+1) % len(b)]
-            br = (min(r[0], s[0]), min(r[1], s[1]),
-                  max(r[0], s[0]), max(r[1], s[1]))
-            if _box_gap(ap, br) > best:
+        aminx, amaxx = min(p[0], q[0]), max(p[0], q[0])
+        aminy, amaxy = min(p[1], q[1]), max(p[1], q[1])
+        first = bisect_left(min_xs, aminx-best-max_dx)
+        last = bisect_right(min_xs, amaxx+best)
+        for _, box, r, s in edges_b[first:last]:
+            if box[2] < aminx-best or box[1] > amaxy+best or box[3] < aminy-best:
                 continue
             if _segments_intersect(p, q, r, s):
                 return True, 0.0
+            edge_gap = _box_gap((aminx, aminy, amaxx, amaxy), box)
+            if edge_gap > best:
+                continue
             best = min(best, _point_segment_distance(p, r, s),
                        _point_segment_distance(q, r, s),
                        _point_segment_distance(r, p, q),
                        _point_segment_distance(s, p, q))
     return False, best
-
-
 
 def _polygon_centroid(poly):
     area2 = 0.0
