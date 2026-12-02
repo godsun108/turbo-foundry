@@ -166,20 +166,22 @@ def _point_segment_distance(p,a,b):
     return hypot(p[0]-(a[0]+t*dx),p[1]-(a[1]+t*dy))
 
 
-def _minimum_boundary_distance(a,b):
+def _minimum_boundary_distance(a,b,max_samples=160):
     best=float("inf")
-    # Vertex-to-segment distances in both directions; exact for polygon edges
-    # when the closest feature pair includes a vertex (the non-intersecting case).
-    for p in a:
-        for j,q in enumerate(b):
-            best=min(best,_point_segment_distance(p,q,b[(j+1)%len(b)]))
-            if best <= 0:
-                return 0.0
-    for p in b:
-        for j,q in enumerate(a):
-            best=min(best,_point_segment_distance(p,q,a[(j+1)%len(a)]))
-            if best <= 0:
-                return 0.0
+    # Bounded, evenly decimated vertex/edge sampling keeps the clearance
+    # estimate tractable for high-tooth-count profiles. This is not a certified
+    # global minimum; the report labels it sampled boundary clearance.
+    def sample(poly):
+        stride=max(1,len(poly)//max_samples)
+        chosen=poly[::stride]
+        return chosen[:max_samples]
+    aa,bb=sample(a),sample(b)
+    for p in aa:
+        for j,q in enumerate(bb):
+            best=min(best,_point_segment_distance(p,q,bb[(j+1)%len(bb)]))
+    for p in bb:
+        for j,q in enumerate(aa):
+            best=min(best,_point_segment_distance(p,q,aa[(j+1)%len(aa)]))
     return best
 
 
