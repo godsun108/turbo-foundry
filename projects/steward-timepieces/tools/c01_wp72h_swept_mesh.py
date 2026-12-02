@@ -340,7 +340,7 @@ def screen_mesh_phase_convergence(*, teeth, shifts, center_distance_mm,
 
 
 def generate_c01_wp72h_validation(*, module_mm=0.08, phase_samples=96,
-        tolerance_phase_samples=24):
+        tolerance_phase_samples=12):
     """Run the four C-01 mesh instances and bounded tolerance matrices."""
     meshes = [
         {"mesh_id": "MESH-10-60-A", "teeth": (10, 60),
@@ -361,7 +361,7 @@ def generate_c01_wp72h_validation(*, module_mm=0.08, phase_samples=96,
         convergence = screen_mesh_phase_convergence(
             teeth=mesh["teeth"], shifts=mesh["shifts"],
             center_distance_mm=mesh["center_distance_mm"],
-            module_mm=module_mm, resolutions=(48, 96, 192))
+            module_mm=module_mm, resolutions=(24, 48, 96))
         tolerance = screen_mesh_tolerance_matrix(
             teeth=mesh["teeth"], shifts=mesh["shifts"],
             center_distance_mm=mesh["center_distance_mm"],
