@@ -2,7 +2,7 @@ import unittest
 
 from c01_wp72h_swept_mesh import (
     WP72HError, _polygon_relation, screen_mesh_swept_clearance,
-    screen_mesh_tolerance_matrix,
+    screen_mesh_tolerance_matrix, generate_c01_wp72h_validation,
 )
 
 
@@ -18,26 +18,26 @@ class WP72HSweptMeshTests(unittest.TestCase):
         self.assertFalse(overlap)
         self.assertAlmostEqual(gap, 1.0, places=12)
 
-    def test_all_four_c01_meshes_complete_sampled_mesh_cycle(self):
-        meshes = (
-            ((10, 60), (0.55, -0.55), 2.8),
-            ((12, 60), (0.45, -0.45), 2.88),
-            ((10, 40), (0.55, -0.55), 2.0),
-            ((10, 60), (0.55, -0.55), 2.8),
-        )
-        for teeth, shifts, center in meshes:
-            with self.subTest(teeth=teeth, shifts=shifts):
-                result = screen_mesh_swept_clearance(
-                    teeth=teeth, shifts=shifts,
-                    center_distance_mm=center, phase_samples=48)
-                self.assertFalse(result["sweep"]["interference"])
-                self.assertEqual(result["sweep"]["status"],
-                    "SWEPT_CLEARANCE_SCREEN_PASS")
+    def test_all_four_meshes_pass_sweep_convergence_and_tolerance_matrix(self):
+        result = generate_c01_wp72h_validation(
+            phase_samples=96, tolerance_phase_samples=24)
+        self.assertEqual(result["status"], "PROVISIONAL_SWEPT_2D_GATE_PASS")
+        self.assertEqual(len(result["mesh_instances"]), 4)
+        for mesh in result["mesh_instances"]:
+            with self.subTest(mesh=mesh["mesh_id"]):
+                self.assertEqual(mesh["status"], "PASS")
+                self.assertFalse(mesh["nominal_sweep"]["interference"])
                 self.assertGreaterEqual(
-                    result["sweep"]["minimum_boundary_gap_mm"], 0.0)
-                self.assertFalse(result["release_flags"]["exact_cad_boolean"])
-                self.assertFalse(result["release_flags"]["continuous_phase_proof"])
-                self.assertFalse(result["release_flags"]["manufacturing_release"])
+                    mesh["nominal_sweep"]["minimum_boundary_gap_mm"], 0.0)
+                self.assertEqual(
+                    mesh["phase_convergence"]["status"],
+                    "PHASE_RESOLUTION_STABLE_SCREEN")
+                self.assertEqual(
+                    mesh["tolerance_matrix"]["status"],
+                    "TOLERANCE_MATRIX_SCREEN_PASS")
+        self.assertFalse(result["release_flags"]["exact_cad_boolean"])
+        self.assertFalse(result["release_flags"]["continuous_phase_proof"])
+        self.assertFalse(result["release_flags"]["manufacturing_release"])
 
     def test_tolerance_matrix_reports_all_center_and_shift_combinations(self):
         result = screen_mesh_tolerance_matrix(
