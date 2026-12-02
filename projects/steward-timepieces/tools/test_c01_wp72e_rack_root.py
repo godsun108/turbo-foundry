@@ -18,8 +18,9 @@ class WP72ERackRootTests(unittest.TestCase):
         chain=result["active_boundary_xy_mm"]
         self.assertGreaterEqual(len(chain),4)
         self.assertEqual(result["status"],"ACTIVE_CUTTER_BOUNDARY_EXTRACTED")
-        self.assertGreater(min(p[1] for p in chain),
-                           min(p[1] for p in self.cutter["filleted_outline_xy_mm"])-1e-12)
+        bottom=min(p[1] for p in self.cutter["filleted_outline_xy_mm"])
+        self.assertFalse(any(abs(a[1]-bottom)<1e-10 and abs(b[1]-bottom)<1e-10
+                             for a,b in zip(chain,chain[1:])))
 
     def test_root_envelope_trace_has_small_kinematic_residual(self):
         result=rack_generated_root_trace(
