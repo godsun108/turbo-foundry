@@ -34,20 +34,23 @@ def generate_c01_wp72o_refinement(*, module_mm=0.08, phase_samples=24):
             safe = result.get("observed_safe_offsets_um", [])
             unsafe = [row["center_offset_um"] for row in result.get("samples", [])
                       if row.get("interference")]
+            step = offsets[1] - offsets[0]
+            low_unsafe = max(unsafe) if unsafe else None
+            high_safe = min(safe) if safe else None
+            adjacent = (low_unsafe is not None and high_safe is not None
+                        and 0 < high_safe - low_unsafe <= step + 1e-9)
             result["refinement_grid"] = {
                 "sample_count": len(offsets),
-                "step_um": round(offsets[1] - offsets[0], 6),
+                "step_um": round(step, 6),
                 "low_um": offsets[0],
                 "high_um": offsets[-1],
             }
             result["observed_boundary_bracket_um"] = (
-                [max(unsafe), min(safe)]
-                if unsafe and safe and max(unsafe) < min(safe)
-                else None
+                [low_unsafe, high_safe] if adjacent else None
             )
             result["boundary_note"] = (
                 "Adjacent sampled safe/unsafe bracket only; not a continuous limit."
-                if result["observed_boundary_bracket_um"] is not None
+                if adjacent
                 else "No adjacent safe/unsafe bracket established within this grid."
             )
             cases.append(result)
