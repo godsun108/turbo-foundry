@@ -8,7 +8,7 @@ validation.
 """
 from __future__ import annotations
 
-from math import hypot, pi
+from math import hypot, isfinite, pi
 
 from c01_wp72g_shifted_rack import generate_shifted_tooth
 from c01_wp72h_swept_mesh import _sweep_once
@@ -27,6 +27,11 @@ def certify_phase_interval_separation(*, teeth, shifts, center_distance_mm,
         max_phase_samples=768):
     """Return PASS only when a conservative motion bound proves positive gap."""
     z1, z2 = teeth
+    if (not isinstance(profile_additions_mm, (tuple, list))
+            or len(profile_additions_mm) != 2
+            or any(isinstance(v, bool) or not isinstance(v, (int, float))
+                   or not isfinite(v) or v < 0 for v in profile_additions_mm)):
+        return {"status":"REJECT_PROFILE_GATE","certified_positive_gap_mm":None}
     p1 = generate_shifted_tooth(
         teeth=z1, profile_shift=shifts[0], module_mm=module_mm,
         rack_cutter_tooth_thickness_addition_mm=profile_additions_mm[0])
