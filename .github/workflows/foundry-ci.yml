@@ -43,7 +43,7 @@ jobs:
       - name: Test C-01 calendar and integrated layout regression
         run: |
           cd projects/steward-timepieces/tools
-          python3 -m unittest test_c01_calendar.py test_c01_calendar_model.py test_c01_month_indication.py test_c01_integrated_layout.py test_steward_platform_registry.py test_c01_chrono_train_candidate.py test_c01_wp71_geometry.py test_c01_wp72_rack.py test_c01_wp72a_geometry.py test_c01_wp72b_envelope.py test_c01_wp72c_closed_profile.py test_c01_wp72d_integrity.py test_c01_wp72e_rack_root.py test_c01_wp72f_tooth.py test_c01_wp72g_shifted_rack.py test_c01_wp72h_swept_mesh.py test_c01_wp72i_exact_polygon.py test_c01_wp72j_backlash_basis.py test_c01_wp72k_backlash_allocation.py test_c01_wp72l_backlash_profiles.py test_c01_wp72m_adjusted_swept_mesh.py test_c01_wp72n_center_distance_envelope.py -v
+          python3 -m unittest test_c01_calendar.py test_c01_calendar_model.py test_c01_month_indication.py test_c01_integrated_layout.py test_steward_platform_registry.py test_c01_chrono_train_candidate.py test_c01_wp71_geometry.py test_c01_wp72_rack.py test_c01_wp72a_geometry.py test_c01_wp72b_envelope.py test_c01_wp72c_closed_profile.py test_c01_wp72d_integrity.py test_c01_wp72e_rack_root.py test_c01_wp72f_tooth.py test_c01_wp72g_shifted_rack.py test_c01_wp72h_swept_mesh.py test_c01_wp72i_exact_polygon.py test_c01_wp72j_backlash_basis.py test_c01_wp72k_backlash_allocation.py test_c01_wp72l_backlash_profiles.py test_c01_wp72m_adjusted_swept_mesh.py test_c01_wp72n_center_distance_envelope.py test_c01_wp72o_center_distance_refinement.py -v
           python3 report_c01_wp72i.py
           python3 report_c01_wp72h.py
           python3 report_c01_wp72j.py
@@ -51,5 +51,6 @@ jobs:
           python3 report_c01_wp72l.py
           python3 report_c01_wp72m.py
           python3 report_c01_wp72n.py
+          python3 report_c01_wp72o.py
       - name: Inventory optional C-01 CAD kernel availability
         run: python3 projects/steward-timepieces/tools/probe_c01_cad_kernel.py
