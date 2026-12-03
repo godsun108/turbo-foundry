@@ -3,7 +3,9 @@
 A sampled minimum boundary gap is reduced by a worst-case vertex-motion
 bound over half a phase interval. A strictly positive remainder certifies
 separation for every phase between samples for the supplied rigid 2-D
-polygon profiles. This is not an exact CAD Boolean or a 3-D/manufacturing
+polygon profiles. The certificate covers only the three adjacent tooth
+polygons on each wheel straddling the line of centres, not the complete
+gear circumference. This is not an exact CAD Boolean or a 3-D/manufacturing
 validation.
 """
 from __future__ import annotations
@@ -141,17 +143,18 @@ def generate_c01_wp72p_phase_bound(*, module_mm=0.08,
     passed=bool(statuses) and all(s=="CONTINUOUS_PHASE_INTERVAL_BOUND_PASS" for s in statuses)
     return {
         "candidate_id":"C01-WP72P-CONSERVATIVE-CONTINUOUS-PHASE-BOUND-001",
-        "status":"ALL_CASES_CONSERVATIVELY_BOUNDED" if passed else "SOME_CASES_REJECTED_OR_UNRESOLVED",
+        "status":"ALL_LOCAL_PATCHES_CONSERVATIVELY_BOUNDED" if passed else "SOME_LOCAL_PATCHES_REJECTED_OR_UNRESOLVED",
         "module_mm":module_mm,
         "mesh_instances":mesh_results,
         "method":{
             "bound":"sampled minimum polygon boundary gap minus maximum rigid-vertex displacement to the nearest phase sample",
             "relative_angular_rate":"gear 2 rotates at z1/z2 times gear 1 angular displacement",
-            "certificate_scope":"supplied backlash-adjusted 2-D polygon profiles over the complete mesh phase cycle",
+            "certificate_scope":"three adjacent tooth polygons on each wheel straddling the line of centres over one pinion tooth-pitch mesh cycle",
         },
         "release_flags":{
-            "continuous_phase_2d_separation_bound":passed,
+            "continuous_phase_2d_local_patch_separation_bound":passed,
             "exact_cad_boolean":False,
+            "full_gear_circumference":False,
             "three_dimensional_validation":False,
             "bearing_arbor_deflection_and_tolerance_stack":False,
             "lubrication_and_contact_stress_validation":False,
