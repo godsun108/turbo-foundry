@@ -102,9 +102,6 @@ def _polygon_relation(a, b, *, distance_limit=float("inf")):
     if lower > distance_limit:
         return False, lower
 
-    # Build a compact x-sorted edge index for polygon B. A global maximum
-    # edge span makes the bisected window conservative: no edge capable of
-    # approaching the current A edge can be omitted.
     edges_b = []
     max_dx = 0.0
     for j, p in enumerate(b):
@@ -116,8 +113,6 @@ def _polygon_relation(a, b, *, distance_limit=float("inf")):
     edges_b.sort(key=lambda item: item[0])
     min_xs = [item[0] for item in edges_b]
 
-    # A finite initial upper bound turns the sorted x-window into a narrow
-    # candidate set. Any true intersection remains inside that window.
     best = min(_point_segment_distance(a[0], p, q)
                for _, _, p, q in edges_b)
     best = min(best, min(_point_segment_distance(b[0], a[i],
@@ -143,6 +138,7 @@ def _polygon_relation(a, b, *, distance_limit=float("inf")):
                        _point_segment_distance(s, p, q))
     return False, best
 
+
 def _polygon_centroid(poly):
     area2 = 0.0
     cx = cy = 0.0
@@ -158,13 +154,7 @@ def _polygon_centroid(poly):
 
 
 def _contacting_tooth_polygons(profile, teeth, angle, center):
-    """Return three adjacent tooth solids straddling the line of centres.
-
-    WP-72G applies its phase correction in the generated profile itself:
-    the single-tooth polygon is centred on +X (angle 0), not -Y. Gear-1
-    therefore needs no additional quarter-turn. Gear-2 is rotated to -X
-    with half-pitch gap phasing.
-    """
+    """Return three adjacent tooth solids straddling the line of centres."""
     base = 0.0 if center == 0 else (pi+pi/teeth)
     pitch = 2.0*pi/teeth
     return [
@@ -262,8 +252,8 @@ def screen_mesh_swept_clearance(*, teeth, shifts, center_distance_mm,
     additions = tuple(_finite(v, "profile_addition_mm") for v in profile_additions_mm)
     if any(v < 0 for v in additions):
         raise WP72HError("profile additions must be nonnegative")
-    if isinstance(phase_samples, bool) or not isinstance(phase_samples, int) or not 12 <= phase_samples <= 720:
-        raise WP72HError("phase_samples must be 12..720")
+    if isinstance(phase_samples, bool) or not isinstance(phase_samples, int) or not 12 <= phase_samples <= 768:
+        raise WP72HError("phase_samples must be 12..768")
 
     analytical = screen_shifted_mesh(teeth=teeth, shifts=shifts,
         center_distance_mm=centre, module_mm=module)
@@ -319,7 +309,6 @@ def screen_mesh_tolerance_matrix(*, teeth, shifts, center_distance_mm,
         "status": "TOLERANCE_MATRIX_SCREEN_PASS" if passed else "TOLERANCE_MATRIX_REJECT",
         "scope": "bounded deterministic sensitivity screen; not a production tolerance stack",
     }
-
 
 
 def screen_mesh_phase_convergence(*, teeth, shifts, center_distance_mm,
