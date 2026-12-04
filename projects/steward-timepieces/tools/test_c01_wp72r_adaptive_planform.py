@@ -19,7 +19,8 @@ class WP72RAdaptivePlanformTests(unittest.TestCase):
         self.assertAlmostEqual(grid[-1], pitch, places=12)
         self.assertEqual(grid, sorted(set(grid)))
         for index in range(13):
-            self.assertIn(round(pitch * index / 12, 14), grid)
+            expected = pitch if index == 12 else round(pitch * index / 12, 14)
+            self.assertIn(expected, grid)
 
     def test_refinement_grid_rejects_even_local_point_count(self):
         with self.assertRaises(ValueError):
