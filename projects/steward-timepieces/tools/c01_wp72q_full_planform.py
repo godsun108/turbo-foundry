@@ -44,7 +44,8 @@ def _full_gear_teeth(profile, teeth, angle, center):
 
 
 def screen_full_gear_planform(*, teeth, shifts, center_distance_mm,
-        module_mm, profile_additions_mm, phase_samples=48):
+        module_mm, profile_additions_mm, phase_samples=48,
+        phase_angles_rad=None):
     """Screen complete tooth circumferences and root disks over sampled phase."""
     if not isinstance(teeth, (tuple, list)) or len(teeth) != 2:
         raise WP72QError("teeth must contain two tooth counts")
@@ -90,11 +91,31 @@ def screen_full_gear_planform(*, teeth, shifts, center_distance_mm,
     total_pairs = 0
     root_checks = 0
     tooth_pairs = 0
-    phase_step = (2.0 * pi / z1) / phase_samples
     pitch1, pitch2 = 2.0 * pi / z1, 2.0 * pi / z2
+    if phase_angles_rad is None:
+        phases = [pitch1 * step / phase_samples
+                  for step in range(phase_samples + 1)]
+        grid_kind = "uniform_full_cycle"
+    else:
+        if not isinstance(phase_angles_rad, (tuple, list)) or len(phase_angles_rad) < 2:
+            raise WP72QError("phase_angles_rad must contain at least two values")
+        phases = []
+        for value in phase_angles_rad:
+            if isinstance(value, bool) or not isinstance(value, (int, float)):
+                raise WP72QError("phase angles must be finite numeric values")
+            value = float(value)
+            if not __import__("math").isfinite(value) or value < 0.0 or value > pitch1:
+                raise WP72QError("phase angles must be finite and within one pinion pitch")
+            phases.append(value)
+        if any(phases[i] >= phases[i + 1] for i in range(len(phases) - 1)):
+            raise WP72QError("phase angles must be strictly increasing")
+        grid_kind = "explicit_adaptive_full_cycle"
+    phase_steps = [phases[i + 1] - phases[i] for i in range(len(phases) - 1)]
+    phase_step = min(phase_steps)
+    phase_gap_profile = []
 
-    for step in range(phase_samples + 1):
-        phi = pitch1 * step / phase_samples
+    for step, phi in enumerate(phases):
+        phase_min_gap = root_root_gap
         gear1 = _full_gear_teeth(p1, z1, phi, (0.0, 0.0))
         gear2_base = pi + pi / z2 - phi * z1 / z2
         gear2 = _full_gear_teeth(p2, z2, gear2_base, (c, 0.0))
@@ -113,6 +134,8 @@ def screen_full_gear_planform(*, teeth, shifts, center_distance_mm,
                     "root_checks": root_checks, "tooth_pairs": tooth_pairs,
                     "phase_samples": phase_samples,
                 }
+            if gap < phase_min_gap:
+                phase_min_gap = gap
             if gap < min_gap:
                 min_gap, min_feature, min_phase = gap, "gear1_tooth_vs_gear2_root_disk", phi
 
@@ -127,6 +150,8 @@ def screen_full_gear_planform(*, teeth, shifts, center_distance_mm,
                     "root_checks": root_checks, "tooth_pairs": tooth_pairs,
                     "phase_samples": phase_samples,
                 }
+            if gap < phase_min_gap:
+                phase_min_gap = gap
             if gap < min_gap:
                 min_gap, min_feature, min_phase = gap, "gear2_tooth_vs_gear1_root_disk", phi
 
@@ -148,8 +173,14 @@ def screen_full_gear_planform(*, teeth, shifts, center_distance_mm,
                         "root_checks": root_checks, "tooth_pairs": tooth_pairs,
                         "phase_samples": phase_samples,
                     }
+                if gap < phase_min_gap:
+                    phase_min_gap = gap
                 if gap < min_gap:
                     min_gap, min_feature, min_phase = gap, "tooth_tooth", phi
+        phase_gap_profile.append({
+            "phase_rad": phi,
+            "minimum_gap_mm": phase_min_gap,
+        })
 
     return {
         "status": "FULL_GEAR_PLANFORM_SAMPLED_SCREEN_PASS",
@@ -158,8 +189,11 @@ def screen_full_gear_planform(*, teeth, shifts, center_distance_mm,
         "minimum_gap_feature_pair": min_feature,
         "minimum_gap_phase_rad": min_phase,
         "root_disk_to_root_disk_gap_mm": root_root_gap,
-        "phase_samples": phase_samples,
-        "phase_step_deg": phase_step * 180.0 / pi,
+        "phase_samples": len(phases) - 1,
+        "phase_pose_count": len(phases),
+        "phase_grid_kind": grid_kind,
+        "minimum_phase_spacing_deg": phase_step * 180.0 / pi,
+        "phase_gap_profile_mm": phase_gap_profile,
         "tooth_count_pair": [z1, z2],
         "full_tooth_polygons_per_phase": z1 + z2,
         "root_circle_checks": root_checks,
