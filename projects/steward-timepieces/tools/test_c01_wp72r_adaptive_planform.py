@@ -13,11 +13,13 @@ class WP72RAdaptivePlanformTests(unittest.TestCase):
             teeth=(10, 60), center_phase_rad=0.001,
             half_width_rad=0.02, base_samples=12,
             points_per_window=9,
+            retained_phase_angles_rad=[0.123456],
         )
         pitch = 2.0 * 3.141592653589793 / 10
         self.assertEqual(grid[0], 0.0)
         self.assertAlmostEqual(grid[-1], pitch, places=12)
         self.assertEqual(grid, sorted(set(grid)))
+        self.assertIn(0.123456, grid)
         for index in range(13):
             expected = pitch if index == 12 else round(pitch * index / 12, 14)
             self.assertIn(expected, grid)
