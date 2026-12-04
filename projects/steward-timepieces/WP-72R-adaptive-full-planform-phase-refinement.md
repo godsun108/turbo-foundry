@@ -1,6 +1,6 @@
 # WP-72R — Adaptive Full-Planform Phase Refinement
 
-Status: implemented; CI evaluation pending.
+Status: implemented on the feature branch; full Foundry CI validation pending.
 
 ## Objective
 
