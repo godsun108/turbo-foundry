@@ -41,8 +41,17 @@ class TestWP75GoingTrain(unittest.TestCase):
         edge = data["edges"][0]
         edge["status"] = "ratio_candidate"
         edge["ratio"] = {"numerator": 1, "denominator": 6}
-        edge["tooth_counts"] = [10, 60]
+        edge["tooth_counts"] = [10]
         with self.assertRaisesRegex(GoingTrainError, "requires"):
+            validate_graph(data)
+
+    def test_ratio_must_match_driver_and_driven_teeth(self):
+        data = deepcopy(self.baseline)
+        edge = data["edges"][0]
+        edge["status"] = "ratio_candidate"
+        edge["ratio"] = {"numerator": 1, "denominator": 5}
+        edge["tooth_counts"] = [10, 60]
+        with self.assertRaisesRegex(GoingTrainError, "does not match"):
             validate_graph(data)
 
     def test_release_claim_is_rejected(self):
