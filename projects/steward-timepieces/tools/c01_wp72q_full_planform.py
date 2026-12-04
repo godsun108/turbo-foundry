@@ -51,17 +51,28 @@ def screen_full_gear_planform(*, teeth, shifts, center_distance_mm,
         raise WP72QError("teeth must contain two tooth counts")
     if any(isinstance(z, bool) or not isinstance(z, int) or z < 6 for z in teeth):
         raise WP72QError("tooth counts must be integers >= 6")
+    if not isinstance(shifts, (tuple, list)) or len(shifts) != 2:
+        raise WP72QError("shifts must contain two profile-shift values")
+    if any(isinstance(v, bool) or not isinstance(v, (int, float)) or not isfinite(v)
+            for v in shifts):
+        raise WP72QError("profile shifts must be finite numeric values")
     if not isinstance(profile_additions_mm, (tuple, list)) or len(profile_additions_mm) != 2:
         raise WP72QError("profile additions must contain two values")
-    if any(isinstance(v, bool) or not isinstance(v, (int, float)) or v < 0 for v in profile_additions_mm):
+    if any(isinstance(v, bool) or not isinstance(v, (int, float))
+            or not isfinite(v) or v < 0 for v in profile_additions_mm):
         raise WP72QError("profile additions must be finite nonnegative values")
     if isinstance(phase_samples, bool) or not isinstance(phase_samples, int) or not 12 <= phase_samples <= 768:
         raise WP72QError("phase_samples must be 12..768")
+    if (isinstance(center_distance_mm, bool)
+            or not isinstance(center_distance_mm, (int, float))
+            or not isfinite(center_distance_mm) or center_distance_mm <= 0):
+        raise WP72QError("centre distance must be finite and positive")
+    if (isinstance(module_mm, bool) or not isinstance(module_mm, (int, float))
+            or not isfinite(module_mm) or module_mm <= 0):
+        raise WP72QError("module must be finite and positive")
     z1, z2 = teeth
     c = float(center_distance_mm)
     m = float(module_mm)
-    if c <= 0 or m <= 0:
-        raise WP72QError("centre distance and module must be positive")
 
     profiles = [
         generate_shifted_tooth(
@@ -109,6 +120,8 @@ def screen_full_gear_planform(*, teeth, shifts, center_distance_mm,
             phases.append(value)
         if any(phases[i] >= phases[i + 1] for i in range(len(phases) - 1)):
             raise WP72QError("phase angles must be strictly increasing")
+        if abs(phases[0]) > 1e-12 or abs(phases[-1] - pitch1) > 1e-12:
+            raise WP72QError("explicit phase grid must include both full-cycle endpoints")
         grid_kind = "explicit_adaptive_full_cycle"
     phase_steps = [phases[i + 1] - phases[i] for i in range(len(phases) - 1)]
     phase_step = min(phase_steps)
