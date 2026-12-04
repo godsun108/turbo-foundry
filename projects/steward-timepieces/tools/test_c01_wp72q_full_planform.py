@@ -29,16 +29,17 @@ class WP72QFullPlanformTests(unittest.TestCase):
     def test_explicit_full_cycle_phase_grid_reports_each_pose(self):
         from math import pi
         pitch = 2.0 * pi / 10
+        phases = [pitch * index / 48 for index in range(49)]
         result = screen_full_gear_planform(
             teeth=(10, 60), shifts=(0.55, -0.55),
             center_distance_mm=2.8, module_mm=0.08,
             profile_additions_mm=(0.002, 0.002),
-            phase_samples=12,
-            phase_angles_rad=[0.0, pitch / 2.0, pitch],
+            phase_samples=48,
+            phase_angles_rad=phases,
         )
         self.assertEqual(result["phase_grid_kind"], "explicit_adaptive_full_cycle")
-        self.assertEqual(result["phase_pose_count"], 3)
-        self.assertEqual(len(result["phase_gap_profile_mm"]), 3)
+        self.assertEqual(result["phase_pose_count"], 49)
+        self.assertEqual(len(result["phase_gap_profile_mm"]), 49)
 
     def test_invalid_phase_resolution_rejected(self):
         with self.assertRaises(ValueError):
