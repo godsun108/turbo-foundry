@@ -17,7 +17,8 @@ class WP72RError(ValueError):
 
 
 def build_refinement_phase_grid(*, teeth, center_phase_rad, half_width_rad,
-        base_samples=48, points_per_window=17):
+        base_samples=48, points_per_window=17,
+        retained_phase_angles_rad=None):
     """Preserve the full-cycle coarse grid and add a wrapped local phase grid."""
     if not isinstance(teeth, (tuple, list)) or len(teeth) != 2:
         raise WP72RError("teeth must contain two tooth counts")
@@ -48,6 +49,14 @@ def build_refinement_phase_grid(*, teeth, center_phase_rad, half_width_rad,
         if wrapped < 1e-14 or pitch - wrapped < 1e-14:
             wrapped = 0.0
         phases.add(round(wrapped, 14))
+    if retained_phase_angles_rad is not None:
+        if not isinstance(retained_phase_angles_rad, (tuple, list)):
+            raise WP72RError("retained phase angles must be a sequence")
+        for value in retained_phase_angles_rad:
+            if (isinstance(value, bool) or not isinstance(value, (int, float))
+                    or not isfinite(value) or value < 0.0 or value > pitch):
+                raise WP72RError("retained phase angles must be finite and within one pinion pitch")
+            phases.add(float(value))
     phases.add(0.0)
     phases.add(pitch)
     return sorted(phases)
@@ -105,6 +114,10 @@ def refine_full_planform_case(*, mesh_id, teeth, shifts, center_distance_mm,
     coarse_step = pitch / base_samples
     center = coarse["minimum_gap_phase_rad"]
     half_width = coarse_step
+    retained_phase_angles = [
+        pitch if index == base_samples else pitch * index / base_samples
+        for index in range(base_samples + 1)
+    ]
     history = [{
         "level": 0,
         "phase_pose_count": coarse["phase_pose_count"],
@@ -125,7 +138,9 @@ def refine_full_planform_case(*, mesh_id, teeth, shifts, center_distance_mm,
             teeth=teeth, center_phase_rad=center,
             half_width_rad=half_width, base_samples=base_samples,
             points_per_window=points_per_window,
+            retained_phase_angles_rad=retained_phase_angles,
         )
+        retained_phase_angles = phase_grid
         result = screen_full_gear_planform(
             teeth=teeth, shifts=shifts, center_distance_mm=center_distance_mm,
             module_mm=module_mm, profile_additions_mm=additions,
