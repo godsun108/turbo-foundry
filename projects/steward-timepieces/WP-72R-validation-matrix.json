@@ -1,0 +1,32 @@
+{
+  "schema_version": "1.0",
+  "candidate_id": "C01-WP72R-ADAPTIVE-FULL-PLANFORM-PHASE-REFINEMENT-001",
+  "source_work_package": "WP-72Q",
+  "module_mm": 0.08,
+  "source_mesh_instances": [
+    {"mesh_id": "MESH-10-60-A", "teeth": [10, 60], "profile_shifts": [0.55, -0.55], "center_distance_mm": 2.8},
+    {"mesh_id": "MESH-12-60", "teeth": [12, 60], "profile_shifts": [0.45, -0.45], "center_distance_mm": 2.88},
+    {"mesh_id": "MESH-10-40", "teeth": [10, 40], "profile_shifts": [0.55, -0.55], "center_distance_mm": 2.0},
+    {"mesh_id": "MESH-10-60-B", "teeth": [10, 60], "profile_shifts": [0.55, -0.55], "center_distance_mm": 2.8}
+  ],
+  "target_reference_pitch_backlash_um": [1, 2, 3, 4],
+  "case_count": 16,
+  "coarse_full_cycle_phase_intervals": 48,
+  "local_refinement_levels": 3,
+  "local_points_per_window": 17,
+  "initial_local_half_window": "one coarse phase interval on either side of the sampled global minimum",
+  "subsequent_half_window_rule": "previous local grid spacing",
+  "local_spacing_contraction_factor": 8,
+  "retain_all_previous_phase_samples": true,
+  "include_full_cycle_endpoints": true,
+  "empirical_gap_convergence_tolerance_um": 0.01,
+  "continuous_phase_proof": false,
+  "exact_cad_validation": false,
+  "three_dimensional_validation": false,
+  "manufacturing_release": false,
+  "notes": [
+    "MESH-10-60-B is preserved as the duplicate source instance; it is not silently redefined.",
+    "A stable sampled minimum is empirical convergence only, not a continuous-phase collision certificate.",
+    "All cases use the actual WP-72L backlash-adjusted rack-generated tooth profiles."
+  ]
+}
