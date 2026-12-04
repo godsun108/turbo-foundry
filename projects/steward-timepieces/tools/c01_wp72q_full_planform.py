@@ -161,7 +161,7 @@ def screen_full_gear_planform(*, teeth, shifts, center_distance_mm,
             for j, poly2 in enumerate(gear2):
                 total_pairs += 1
                 box_gap = _box_gap(boxes1[i], boxes2[j])
-                if box_gap > min_gap:
+                if box_gap > phase_min_gap:
                     continue
                 tooth_pairs += 1
                 overlap, gap = _polygon_relation(poly1, poly2)
