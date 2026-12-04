@@ -115,7 +115,8 @@ def refine_full_planform_case(*, mesh_id, teeth, shifts, center_distance_mm,
     center = coarse["minimum_gap_phase_rad"]
     half_width = coarse_step
     retained_phase_angles = [
-        pitch if index == base_samples else pitch * index / base_samples
+        pitch if index == base_samples
+        else round(pitch * index / base_samples, 14)
         for index in range(base_samples + 1)
     ]
     history = [{
