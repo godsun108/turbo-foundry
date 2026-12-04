@@ -1,0 +1,166 @@
+{
+  "schema_version": "1.0",
+  "document_id": "C01-WP-74",
+  "revision": "0.1",
+  "status": "functional_baseline_geometry_open",
+  "coordinate_convention": {
+    "origin": "nominal_movement_dial_center",
+    "positive_x": "toward_3_oclock",
+    "positive_y": "toward_12_oclock",
+    "xy_unit": "mm",
+    "z_unit": "mm",
+    "axial_datum_id": null,
+    "physical_scale_established": false
+  },
+  "components": [
+    {
+      "id": "P0-BARREL",
+      "role": "energy_storage_and_output",
+      "geometry_status": "TBD",
+      "xy_center_mm": null,
+      "z_min_mm": null,
+      "z_max_mm": null,
+      "material": null,
+      "source_ref": null
+    },
+    {
+      "id": "P0-GOING-TRAIN",
+      "role": "energy_and_motion_transmission",
+      "geometry_status": "TBD",
+      "xy_center_mm": null,
+      "z_min_mm": null,
+      "z_max_mm": null,
+      "material": null,
+      "source_ref": null
+    },
+    {
+      "id": "P0-ESCAPEMENT",
+      "role": "release_and_impulse",
+      "geometry_status": "TBD",
+      "xy_center_mm": null,
+      "z_min_mm": null,
+      "z_max_mm": null,
+      "material": null,
+      "source_ref": null
+    },
+    {
+      "id": "P0-BALANCE",
+      "role": "oscillator",
+      "geometry_status": "TBD",
+      "xy_center_mm": null,
+      "z_min_mm": null,
+      "z_max_mm": null,
+      "material": null,
+      "source_ref": null
+    },
+    {
+      "id": "P0-MAINPLATE",
+      "role": "primary_structural_datum_and_bearing_support",
+      "geometry_status": "TBD",
+      "xy_center_mm": null,
+      "z_min_mm": null,
+      "z_max_mm": null,
+      "material": null,
+      "source_ref": null
+    },
+    {
+      "id": "P0-BRIDGES",
+      "role": "upper_structural_and_arbor_support",
+      "geometry_status": "TBD",
+      "xy_center_mm": null,
+      "z_min_mm": null,
+      "z_max_mm": null,
+      "material": null,
+      "source_ref": null
+    },
+    {
+      "id": "P0-BEARINGS",
+      "role": "pivot_and_jewel_support_interfaces",
+      "geometry_status": "TBD",
+      "xy_center_mm": null,
+      "z_min_mm": null,
+      "z_max_mm": null,
+      "material": null,
+      "source_ref": null
+    }
+  ],
+  "interfaces": [
+    {
+      "id": "IF-P0-001",
+      "from": "P0-BARREL",
+      "to": "P0-GOING-TRAIN",
+      "function": "transmit_energy_and_rotation",
+      "transmitted_quantity": "torque_and_rotation",
+      "status": "candidate",
+      "geometry_status": "TBD",
+      "datum_ref": null,
+      "source_ref": null,
+      "verification": "kinematic_and_energy_path_review"
+    },
+    {
+      "id": "IF-P0-002",
+      "from": "P0-GOING-TRAIN",
+      "to": "P0-ESCAPEMENT",
+      "function": "deliver_timed_drive",
+      "transmitted_quantity": "rotation_and_torque",
+      "status": "candidate",
+      "geometry_status": "TBD",
+      "datum_ref": null,
+      "source_ref": null,
+      "verification": "kinematic_mesh_and_energy_review"
+    },
+    {
+      "id": "IF-P0-003",
+      "from": "P0-ESCAPEMENT",
+      "to": "P0-BALANCE",
+      "function": "deliver_impulse_and_timing_interaction",
+      "transmitted_quantity": "impulse_and_oscillation",
+      "status": "candidate",
+      "geometry_status": "TBD",
+      "datum_ref": null,
+      "source_ref": null,
+      "verification": "escapement_geometry_and_instrumented_test"
+    },
+    {
+      "id": "IF-P0-004",
+      "from": "P0-MAINPLATE",
+      "to": "P0-BEARINGS",
+      "function": "locate_and_support_pivots",
+      "transmitted_quantity": "position_and_reaction_load",
+      "status": "candidate",
+      "geometry_status": "TBD",
+      "datum_ref": null,
+      "source_ref": null,
+      "verification": "bearing_fit_and_tolerance_review"
+    },
+    {
+      "id": "IF-P0-005",
+      "from": "P0-BRIDGES",
+      "to": "P0-BEARINGS",
+      "function": "locate_and_support_upper_pivots",
+      "transmitted_quantity": "position_and_reaction_load",
+      "status": "candidate",
+      "geometry_status": "TBD",
+      "datum_ref": null,
+      "source_ref": null,
+      "verification": "bridge_alignment_and_tolerance_review"
+    }
+  ],
+  "open_decisions": [
+    "P0 winding configuration",
+    "barrel and mainspring source and geometry",
+    "complete going-train topology and ratios",
+    "tooth system and physical gear geometry",
+    "escapement architecture and geometry",
+    "balance and hairspring source and geometry",
+    "movement envelope and approved axial datum",
+    "plate, bridge, bearing and jewel architecture"
+  ],
+  "release_flags": {
+    "dimensioned_geometry_released": false,
+    "cad_assembly_validated": false,
+    "three_dimensional_clearance_validated": false,
+    "prototype_drawings_released": false,
+    "manufacturing_release": false
+  }
+}
