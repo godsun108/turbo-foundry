@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "document_id": "C01-WP-76",
+  "revision": "0.1",
+  "status": "unselected_candidate_study",
+  "source_authorities": ["C01-WP-09", "C01-WP-10", "C01-WP-13", "C01-WP-20", "C01-WP-69", "C01-WP-74", "C01-WP-75"],
+  "kinematic_anchors": [
+    {"id":"CENTER_MINUTE","speed_rpm":{"numerator":1,"denominator":60},"basis":"conventional_minute_hand_target"},
+    {"id":"FOURTH_WHEEL_SECONDS","speed_rpm":{"numerator":1,"denominator":1},"basis":"conventional_fourth_wheel_seconds_target"},
+    {"id":"BALANCE_OSCILLATIONS","frequency_hz":{"numerator":4,"denominator":1},"basis":"WP-09_project_target_not_measured"},
+    {"id":"BALANCE_BEATS","frequency_hz":{"numerator":8,"denominator":1},"basis":"WP-09_derived_target_convention"},
+    {"id":"ESCAPE_WHEEL","speed_rpm":null,"basis":"requires_selected_escapement_event_convention"},
+    {"id":"BARREL_OUTPUT","speed_rpm":null,"basis":"requires_measured_barrel_behavior"}
+  ],
+  "candidates": [
+    {"id":"WP76-A","name":"Conventional center-minute / fourth-wheel seconds","status":"candidate_not_selected","functional_path":["BARREL","CENTER_WHEEL","THIRD_WHEEL","FOURTH_WHEEL","ESCAPE_WHEEL","PALLET_FORK","BALANCE"],"seconds_takeoff":"fourth_wheel","added_seconds_transfer_meshes":null},
+    {"id":"WP76-B","name":"Conventional core with relocated seconds take-off","status":"candidate_not_selected","functional_path":["BARREL","CENTER_WHEEL","THIRD_WHEEL","FOURTH_WHEEL","SECONDS_TRANSFER","ESCAPE_WHEEL","PALLET_FORK","BALANCE"],"seconds_takeoff":"separate_transfer_arbor","added_seconds_transfer_meshes":null},
+    {"id":"WP76-C","name":"Alternative arbor/package topology","status":"candidate_not_selected","functional_path":["BARREL","CENTER_OR_COMPOUND_TRAIN","INTERMEDIATE_ARBOR_SET","SECONDS_OUTPUT","ESCAPE_WHEEL","PALLET_FORK","BALANCE"],"seconds_takeoff":"package_dependent","added_seconds_transfer_meshes":null}
+  ],
+  "comparison_criteria": [
+    {"id":"KIN","status":"not_evaluable"},{"id":"LOSS","status":"not_evaluable"},{"id":"ENERGY","status":"not_evaluable"},{"id":"ESC","status":"not_evaluable"},{"id":"GEOM","status":"not_evaluable"},{"id":"PKG","status":"not_evaluable"},{"id":"SUPPORT","status":"not_evaluable"},{"id":"DISPLAY","status":"not_evaluable"},{"id":"SERVICE","status":"not_evaluable"},{"id":"MFG","status":"not_evaluable"}
+  ],
+  "selection":{"selected_candidate":null,"ranking":null,"weighted_score":null,"selection_authorized":false},
+  "release_flags":{"candidate_set_recorded":true,"exact_ratio_schedule_closed":false,"barrel_data_measured":false,"escapement_convention_selected":false,"energy_feasibility_verified":false,"physical_package_validated":false,"architecture_selected":false,"manufacturing_release":false}
+}
