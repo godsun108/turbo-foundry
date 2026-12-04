@@ -38,13 +38,18 @@ def build_refinement_phase_grid(*, teeth, center_phase_rad, half_width_rad,
     pitch = 2.0 * pi / z1
     center = float(center_phase_rad) % pitch
     half_width = min(float(half_width_rad), pitch)
-    phases = {round(pitch * i / base_samples, 14)
-              for i in range(base_samples + 1)}
+    phases = {
+        pitch if i == base_samples else round(pitch * i / base_samples, 14)
+        for i in range(base_samples + 1)
+    }
     for index in range(points_per_window):
         raw = center - half_width + 2.0 * half_width * index / (points_per_window - 1)
-        phases.add(round(raw % pitch, 14))
+        wrapped = raw % pitch
+        if wrapped < 1e-14 or pitch - wrapped < 1e-14:
+            wrapped = 0.0
+        phases.add(round(wrapped, 14))
     phases.add(0.0)
-    phases.add(round(pitch, 14))
+    phases.add(pitch)
     return sorted(phases)
 
 
