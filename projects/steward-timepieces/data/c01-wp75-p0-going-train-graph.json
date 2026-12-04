@@ -1,0 +1,163 @@
+{
+  "schema_version": "1.0",
+  "document_id": "C01-WP-75",
+  "revision": "0.1",
+  "status": "functional_topology_only",
+  "source_authorities": [
+    "C01-WP-09",
+    "C01-WP-10",
+    "C01-WP-13",
+    "C01-WP-20",
+    "C01-WP-69",
+    "C01-WP-71",
+    "C01-WP-72R",
+    "C01-WP-74"
+  ],
+  "oscillator_target": {
+    "frequency_hz": 4,
+    "full_oscillation_period_s": 0.25,
+    "beat_frequency_hz": 8,
+    "beat_interval_s": 0.125,
+    "status": "project_target_derived_values_not_measured"
+  },
+  "nodes": [
+    {"id": "P0-MAINSPRING-BARREL", "role": "energy_storage_and_barrel_output"},
+    {"id": "P0-CENTER-TRAIN", "role": "center_wheel_and_initial_going_train_function"},
+    {"id": "P0-INTERMEDIATE-TRAIN", "role": "intermediate_going_train_transmission"},
+    {"id": "P0-SECONDS-OUTPUT", "role": "fourth_wheel_or_seconds_output_function"},
+    {"id": "P0-ESCAPE-WHEEL", "role": "escapement_wheel"},
+    {"id": "P0-PALLET-FORK", "role": "escapement_release_locking_and_impulse"},
+    {"id": "P0-BALANCE-OSCILLATOR", "role": "balance_and_hairspring_timebase"},
+    {"id": "P1-HOUR-MINUTE-DISPLAY", "role": "hour_and_minute_display_branch"},
+    {"id": "P1-CALENDAR", "role": "weekday_date_month_calendar_branch"},
+    {"id": "P1-CHRONOGRAPH", "role": "coupled_chronograph_branch"}
+  ],
+  "edges": [
+    {
+      "id": "P0-PATH-01",
+      "from": "P0-MAINSPRING-BARREL",
+      "to": "P0-CENTER-TRAIN",
+      "function": "deliver_barrel_energy_and_rotation",
+      "relationship": "mechanical_drive",
+      "status": "functional_open",
+      "ratio": null,
+      "tooth_counts": null,
+      "center_distance_mm": null,
+      "source_ref": "WP-10 functional energy architecture"
+    },
+    {
+      "id": "P0-PATH-02",
+      "from": "P0-CENTER-TRAIN",
+      "to": "P0-INTERMEDIATE-TRAIN",
+      "function": "transmit_and_transform_rotation",
+      "relationship": "mechanical_drive",
+      "status": "functional_open",
+      "ratio": null,
+      "tooth_counts": null,
+      "center_distance_mm": null,
+      "source_ref": "WP-10 functional energy architecture"
+    },
+    {
+      "id": "P0-PATH-03",
+      "from": "P0-INTERMEDIATE-TRAIN",
+      "to": "P0-SECONDS-OUTPUT",
+      "function": "provide_seconds_output_and_train_takeoff",
+      "relationship": "mechanical_drive",
+      "status": "functional_open",
+      "ratio": null,
+      "tooth_counts": null,
+      "center_distance_mm": null,
+      "source_ref": "WP-10 functional energy architecture"
+    },
+    {
+      "id": "P0-PATH-04",
+      "from": "P0-SECONDS-OUTPUT",
+      "to": "P0-ESCAPE-WHEEL",
+      "function": "deliver_drive_to_escapement",
+      "relationship": "mechanical_drive",
+      "status": "functional_open",
+      "ratio": null,
+      "tooth_counts": null,
+      "center_distance_mm": null,
+      "source_ref": "WP-09 and WP-10 functional energy path"
+    },
+    {
+      "id": "P0-PATH-05",
+      "from": "P0-ESCAPE-WHEEL",
+      "to": "P0-PALLET-FORK",
+      "function": "locking_release_and_impulse_interaction",
+      "relationship": "escapement_interaction",
+      "status": "functional_open",
+      "ratio": null,
+      "tooth_counts": null,
+      "center_distance_mm": null,
+      "source_ref": "WP-09 functional architecture"
+    },
+    {
+      "id": "P0-PATH-06",
+      "from": "P0-PALLET-FORK",
+      "to": "P0-BALANCE-OSCILLATOR",
+      "function": "deliver_timed_impulse_and_receive_regulating_interaction",
+      "relationship": "oscillator_interaction",
+      "status": "functional_open",
+      "ratio": null,
+      "tooth_counts": null,
+      "center_distance_mm": null,
+      "source_ref": "WP-09 functional architecture"
+    },
+    {
+      "id": "P1-BRANCH-01",
+      "from": "P0-SECONDS-OUTPUT",
+      "to": "P1-HOUR-MINUTE-DISPLAY",
+      "function": "display_takeoff_candidate_not_selected",
+      "relationship": "indication_branch",
+      "status": "takeoff_unassigned",
+      "ratio": null,
+      "tooth_counts": null,
+      "center_distance_mm": null,
+      "source_ref": "WP-10 and WP-13"
+    },
+    {
+      "id": "P1-BRANCH-02",
+      "from": "P0-INTERMEDIATE-TRAIN",
+      "to": "P1-CALENDAR",
+      "function": "calendar_drive_takeoff_candidate_not_selected",
+      "relationship": "complication_branch",
+      "status": "takeoff_unassigned",
+      "ratio": null,
+      "tooth_counts": null,
+      "center_distance_mm": null,
+      "source_ref": "WP-10 and WP-13"
+    },
+    {
+      "id": "P1-BRANCH-03",
+      "from": "P0-SECONDS-OUTPUT",
+      "to": "P1-CHRONOGRAPH",
+      "function": "chronograph_coupling_takeoff_candidate_not_selected",
+      "relationship": "complication_branch",
+      "status": "takeoff_unassigned",
+      "ratio": null,
+      "tooth_counts": null,
+      "center_distance_mm": null,
+      "source_ref": "WP-69 and WP-13; source arbor not approved"
+    }
+  ],
+  "explicit_exclusions": [
+    "WP-69 assumed 1 rpm source is not an approved P0 speed",
+    "WP-69 chronograph ratios are not P0 going-train ratios",
+    "WP-71/72R chronograph mesh geometry is not P0 geometry",
+    "No escape-wheel tooth count or one-tooth-per-beat convention is selected",
+    "No physical arbor coordinates, center distances, module, or axial layers are released",
+    "No torque, efficiency, amplitude, rate, reserve, or manufacturing claim is made"
+  ],
+  "release_flags": {
+    "functional_topology_recorded": true,
+    "kinematic_ratios_closed": false,
+    "barrel_torque_angle_measured": false,
+    "escapement_architecture_selected": false,
+    "physical_geometry_released": false,
+    "cad_assembly_validated": false,
+    "three_dimensional_clearance_validated": false,
+    "manufacturing_release": false
+  }
+}

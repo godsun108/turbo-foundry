@@ -1,7 +1,7 @@
 # STEWARD C-01 — WP-20 Integrated Parametric Movement Layout
 
 **Document ID:** C01-WP-20  
-**Revision:** 0.1  
+**Revision:** 0.6  
 **Status:** Integrated functional layout baseline; physical geometry remains open  
 **Branch:** `steward/c-01-movement-foundation`  
 **Predecessors:** WP-14 through WP-19 and the existing dial, datum and packaging studies  
@@ -30,7 +30,7 @@ The functional indication baseline includes:
 
 The design frequency target carried from prior work is 4 Hz / 28,800 vph. The 60–70 hour reserve remains an aspiration, not a demonstrated result. Neither value is converted into geometry by WP-20.
 
-The user's month-window preference remains a separate scope decision. No month display or month mechanism is silently added to the C-01 component baseline.
+**Scope update (Rev 0.2):** the C-01 component/display baseline now includes a twelve-position month indication with preferred month-name window. WP-68 controls common-envelope dial-side and movement integration; WP-13 month indication design basis and WP-14 calendar trade study govern mechanism alternatives. The executable functional register has now been extended with separate `month_indexing`, `month_display` and `month_corrector` roles, plus candidate-event, indication, external-control and correction interfaces. It also publishes a DISP-01 through DISP-08 display inventory, the WP-68 D/E/F common-envelope dial candidate set, and the WP-14 Calendar A/B/C architecture work allocation. The model includes a normalized qualitative indication-zone map for D/E/F and an executable six-combination D/E/F × Calendar A/B comparison. Each combination carries the same ten evidence criteria and is explicitly not evaluable until the common envelope and source-controlled component geometry are available. No numeric scores, rankings, winners, or selections are generated. Candidate status remains explicitly unselected in the executable baseline. The physical month-boundary source remains unresolved; no annual-program or manual-drive architecture is selected. See WP-68 Rev 0.2 for the controlling integration study.
 
 ## 3. Integrated subsystem register
 
@@ -185,6 +185,10 @@ No values are assumed in place of these inputs.
 | Revision | Date | Change | Status |
 |---|---|---|---|
 | 0.1 | 2026-11-26 | Initial integrated component/interface baseline and evidence-gated candidate geometry evaluator | Preliminary; review required |
+| 0.2 | 2026-11-29 | Aligns display scope with WP-68 month indication; executable register extension remains open | Preliminary; review required |
+| 0.3 | 2026-11-29 | Adds month indexing, display and correction roles and eight-indication inventory to executable baseline | Preliminary; review required |
+| 0.4 | 2026-11-29 | Encodes WP-68 D/E/F dial candidates and WP-14 Calendar A/B/C work allocation | Preliminary; review required |
+| 0.5 | 2026-11-29 | Adds normalized D/E/F indication zones and role coverage | Preliminary; review required |\n| 0.6 | 2026-11-29 | Adds six-combination common-envelope matrix and ten evidence-gated comparison criteria; no ranking or physical selection | Preliminary; review required |
 
 ## 11. Current decision status
 
@@ -194,7 +198,7 @@ No values are assumed in place of these inputs.
 - Horizontal/lateral, vertical/coaxial and hybrid packaging: **open**.
 - Chronograph take-off and clutch: **open**.
 - Gear train and arbor coordinates: **open**.
-- Calendar and month-window scope: **open**.
+- Month indication is in display scope; mechanism and physical layout remain open.
 - Case/movement envelope and axial datum: **open**.
 - Dimensioned CAD and physical fit: **not established**.
 

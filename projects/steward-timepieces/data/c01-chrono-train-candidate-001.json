@@ -1,0 +1,64 @@
+{
+  "candidate_id": "C01-CHRONO-TRAIN-CANDIDATE-001",
+  "status": "illustrative_kinematic_candidate",
+  "design_boundary": "kinematic ratio closure only; no gear geometry, torque, power, packaging or physical selection",
+  "source": {
+    "arbor_id": "C01-CHRONO-SOURCE-ARBOR",
+    "rpm": "1",
+    "assumption_id": "ASSUMPTION-SOURCE-1RPM",
+    "source_revision": "WP69-0.1",
+    "note": "1 rpm is an explicit placeholder for ratio closure, not an approved fourth-wheel speed or measured source."
+  },
+  "display_conventions": {
+    "central_chronograph_seconds": {"period_seconds_per_revolution": 60, "required_rpm": "1"},
+    "elapsed_minute_register": {"range_minutes": 30, "period_seconds_per_revolution": 1800, "required_rpm": "1/30", "mode": "continuous_candidate"},
+    "elapsed_hour_register": {"range_hours": 12, "period_seconds_per_revolution": 43200, "required_rpm": "1/720", "mode": "continuous_candidate"}
+  },
+  "gears": [
+    {"gear_id": "G-SEC-10", "arbor_id": "C01-CHRONO-SECONDS-ARBOR", "teeth": 10, "role": "minute branch driver"},
+    {"gear_id": "G-MIN-60A", "arbor_id": "C01-MINUTE-INTERMEDIATE-ARBOR", "teeth": 60, "role": "minute branch first driven wheel"},
+    {"gear_id": "G-MIN-12", "arbor_id": "C01-MINUTE-INTERMEDIATE-ARBOR", "teeth": 12, "role": "compound minute branch pinion"},
+    {"gear_id": "G-MIN-60B", "arbor_id": "C01-MINUTE-REGISTER-ARBOR", "teeth": 60, "role": "30-minute register wheel"},
+    {"gear_id": "G-HR-10A", "arbor_id": "C01-MINUTE-REGISTER-ARBOR", "teeth": 10, "role": "hour branch driver"},
+    {"gear_id": "G-HR-40", "arbor_id": "C01-HOUR-INTERMEDIATE-ARBOR", "teeth": 40, "role": "hour branch first driven wheel"},
+    {"gear_id": "G-HR-10B", "arbor_id": "C01-HOUR-INTERMEDIATE-ARBOR", "teeth": 10, "role": "compound hour branch pinion"},
+    {"gear_id": "G-HR-60", "arbor_id": "C01-HOUR-REGISTER-ARBOR", "teeth": 60, "role": "12-hour register wheel"}
+  ],
+  "branches": [
+    {
+      "branch_id": "CENTRAL-CHRONO-SECONDS",
+      "input_arbor_id": "C01-CHRONO-SOURCE-ARBOR",
+      "output_arbor_id": "C01-CHRONO-SECONDS-ARBOR",
+      "target_period_seconds": "60",
+      "stages": [{"stage_type": "direct_coupling", "input_arbor_id": "C01-CHRONO-SOURCE-ARBOR", "output_arbor_id": "C01-CHRONO-SECONDS-ARBOR", "ratio": "1", "evidence_id": "ASSUMPTION-DIRECT-1-TO-1", "source_revision": "WP69-0.1"}],
+      "note": "Direct 1:1 drive/coupling concept; clutch and arbor geometry remain open."
+    },
+    {
+      "branch_id": "ELAPSED-MINUTES-30",
+      "input_arbor_id": "C01-CHRONO-SECONDS-ARBOR",
+      "output_arbor_id": "C01-MINUTE-REGISTER-ARBOR",
+      "target_period_seconds": "1800",
+      "stages": [
+        {"driver_gear_id": "G-SEC-10", "driven_gear_id": "G-MIN-60A", "mesh_type": "external"},
+        {"driver_gear_id": "G-MIN-12", "driven_gear_id": "G-MIN-60B", "mesh_type": "external"}
+      ]
+    },
+    {
+      "branch_id": "ELAPSED-HOURS-12",
+      "input_arbor_id": "C01-MINUTE-REGISTER-ARBOR",
+      "output_arbor_id": "C01-HOUR-REGISTER-ARBOR",
+      "target_period_seconds": "43200",
+      "stages": [
+        {"driver_gear_id": "G-HR-10A", "driven_gear_id": "G-HR-40", "mesh_type": "external"},
+        {"driver_gear_id": "G-HR-10B", "driven_gear_id": "G-HR-60", "mesh_type": "external"}
+      ]
+    }
+  ],
+  "release_flags": {
+    "architecture_selected": false,
+    "geometry_verified": false,
+    "physical_fit_verified": false,
+    "torque_power_verified": false,
+    "manufacturing_release": false
+  }
+}

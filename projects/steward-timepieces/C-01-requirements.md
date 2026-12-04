@@ -1,6 +1,6 @@
 # STEWARD C-01 — Preliminary System Requirements
 
-**Revision:** 0.1  
+**Revision:** 0.2  
 **Status:** Draft for engineering review  
 **Classification:** Design intent, not a released specification
 
@@ -22,10 +22,12 @@ A mechanically driven automatic wristwatch movement combining a practical day/da
 | FUNC-008 | Automatic winding | Must | Winding efficiency test |
 | FUNC-009 | Manual winding | Desired | Functional test |
 | FUNC-010 | Hacking seconds | Desired | Functional test |
+| FUNC-011 | Twelve-position mechanical month indication, preferred month-name window | Must | Twelve-state indexing, rollover and correction test |
 | CAL-001 | Day and date correction without damaging calendar train | Must | Misuse/setting test |
 | CAL-002 | Clear setting instructions and restricted-setting guidance | Must | Service/document review |
+| CAL-003 | Month indication advances once per verified month-boundary event and can be independently corrected in a mechanically safe state | Must | Month cycle, correction-interlock and synchronization test |
 
-Calendar architecture must define month-end behavior. A conventional 1–31 date mechanism will require manual correction for months shorter than 31 days; do not describe it as an annual or perpetual calendar.
+Calendar architecture must define month-end behavior. A conventional 1–31 date mechanism will require manual correction for months shorter than 31 days; do not describe it as an annual or perpetual calendar. Month indication is in C-01 scope under WP-13. Automatic month-length programming, leap-year handling and perpetual-calendar behavior are separate scope decisions and are not implied by the month display.
 
 ## 3. Performance objectives
 
@@ -70,7 +72,8 @@ A test matrix must include chronograph off/on comparisons and repeated start-sto
 - Column wheel versus cam switching.
 - Vertical clutch versus horizontal coupling.
 - Automatic winding system and rotor bearing.
-- Day/date drive and correction mechanism.
+- Day/date/month drive and correction mechanism.
+- Twelve-position month display and verified month-boundary drive (WP-13).
 - Shared versus independent calendar correction.
 - Gear-train layout and barrel strategy.
 

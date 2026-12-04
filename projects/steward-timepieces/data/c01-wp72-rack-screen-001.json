@@ -1,0 +1,69 @@
+{
+  "candidate_id": "C01-WP72-RACK-SCREEN-001",
+  "status": "provisional_not_selected",
+  "predecessor": "C01-WP71-ANALYTICAL-SCREEN-001",
+  "assumptions": {
+    "module_mm": 0.08,
+    "pressure_angle_deg": 20,
+    "addendum_coefficient": 1,
+    "dedendum_coefficient": 1.25,
+    "cutter_tip_radius_coefficient": 0.25,
+    "center_distance_tolerance_plus_minus_mm": 0.005,
+    "backlash_allowance_mm": 0.01,
+    "profile_shift_sweep": [
+      0.2,
+      0.35,
+      0.45,
+      0.55
+    ]
+  },
+  "mesh_instances": [
+    {
+      "mesh_id": "MESH-10-60-A",
+      "teeth": [
+        10,
+        60
+      ],
+      "center_distance_mm": 2.8
+    },
+    {
+      "mesh_id": "MESH-12-60",
+      "teeth": [
+        12,
+        60
+      ],
+      "center_distance_mm": 2.88
+    },
+    {
+      "mesh_id": "MESH-10-40",
+      "teeth": [
+        10,
+        40
+      ],
+      "center_distance_mm": 2
+    },
+    {
+      "mesh_id": "MESH-10-60-B",
+      "teeth": [
+        10,
+        60
+      ],
+      "center_distance_mm": 2.8
+    }
+  ],
+  "analysis_scope": {
+    "rack_outline": "parametric trapezoidal polygon; cutter corner arc not enveloped",
+    "undercut": "classical rack limiting-condition approximation",
+    "mesh_cycle": "line-of-action sample at min/nominal/max center distance",
+    "backlash": "explicit allowance input only; not derived from tolerance stack",
+    "tooth_body_interference": "not proven; swept CAD solids required"
+  },
+  "release_flags": {
+    "rack_envelope_complete": false,
+    "root_fillet_verified": false,
+    "full_tooth_body_interference_verified": false,
+    "backlash_tolerance_stack_verified": false,
+    "strength_verified": false,
+    "manufacturing_release": false
+  }
+}

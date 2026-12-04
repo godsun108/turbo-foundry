@@ -14,8 +14,75 @@ class IntegratedLayoutTests(unittest.TestCase):
         self.assertIn("chrono_12h", ids)
         self.assertIn("weekday_display", ids)
         self.assertIn("date_display", ids)
+        self.assertIn("month_indexing", ids)
+        self.assertIn("month_display", ids)
+        self.assertIn("month_corrector", ids)
         self.assertIn("automatic_rotor", ids)
         self.assertTrue(all(item["xy_mm"] is None for item in baseline["components"]))
+
+    def test_month_display_inventory_and_interfaces_are_explicit(self):
+        baseline = build_baseline()
+        inventory = {item["id"]: item for item in baseline["display_inventory"]}
+        self.assertEqual(set(inventory), {f"DISP-{i:02d}" for i in range(1, 9)})
+        self.assertEqual(inventory["DISP-08"]["component"], "month_display")
+        self.assertEqual(inventory["DISP-08"]["priority"], "must")
+        edges = {(edge["from"], edge["to"], edge["type"])
+                 for edge in baseline["interfaces"]}
+        self.assertIn(("calendar_drive", "month_indexing", "candidate_event"), edges)
+        self.assertIn(("month_indexing", "month_display", "indication"), edges)
+        self.assertIn(("case_interface", "month_corrector", "control"), edges)
+        self.assertIn(("month_corrector", "month_indexing", "correction"), edges)
+        self.assertEqual(set(baseline["common_envelope_display_candidates"]), {"D", "E", "F"})
+        self.assertTrue(all(item["status"] == "candidate_not_selected"
+                            for item in baseline["common_envelope_display_candidates"].values()))
+        required_zone_roles = {"hour_minute_hands", "chrono_seconds", "chrono_30m",
+                               "chrono_12h", "running_seconds", "weekday_display",
+                               "date_display", "month_display"}
+        for zones in baseline["common_envelope_display_zones"].values():
+            self.assertTrue(required_zone_roles.issubset(zones))
+            self.assertEqual(zones["status"], "normalized_concept_only")
+        self.assertEqual(baseline["common_envelope_display_zones"]["E"]["month_display"],
+                         "upper_calendar_band")
+        calendars = baseline["calendar_architecture_candidates"]
+        self.assertEqual(calendars["A"]["role"], "reference")
+        self.assertEqual(calendars["B"]["role"], "development_challenger")
+        self.assertEqual(calendars["C"]["role"], "bounded_feasibility")
+        self.assertTrue(all(item["status"] == "candidate_not_selected"
+                            for item in calendars.values()))
+        components = {item["id"]: item for item in baseline["components"]}
+        for ident in ("month_indexing", "month_display", "month_corrector"):
+            self.assertIsNone(components[ident]["xy_mm"])
+            self.assertIsNone(components[ident]["z_interval_mm"])
+
+
+    def test_six_common_envelope_combinations_are_evidence_gated(self):
+        baseline = build_baseline()
+        matrix = baseline["common_envelope_comparison"]
+        combinations = matrix["combinations"]
+        expected = {f"{display}-{calendar}"
+                    for display in ("D", "E", "F")
+                    for calendar in ("A", "B")}
+        self.assertEqual(matrix["combination_count"], 6)
+        self.assertEqual({item["id"] for item in combinations}, expected)
+        self.assertEqual(matrix["criterion_count"], 10)
+        self.assertEqual(matrix["scoring"],
+                         "prohibited_until_controlled_geometry_and_evidence_exist")
+        expected_criteria = {f"CR-{i:02d}" for i in range(1, 11)}
+        for item in combinations:
+            self.assertEqual(item["candidate_status"], "candidate_not_selected")
+            self.assertEqual(item["evaluation_status"],
+                             "not_evaluable_without_controlled_envelope")
+            self.assertEqual({criterion["id"] for criterion in item["criteria"]},
+                             expected_criteria)
+            self.assertTrue(all(criterion["status"] == "not_evaluable"
+                                and criterion["result"] is None
+                                and criterion["evidence_reference"] is None
+                                for criterion in item["criteria"]))
+            self.assertNotIn("score", item)
+            self.assertNotIn("rank", item)
+            self.assertNotIn("winner", item)
+            self.assertEqual(item["decision"],
+                             "no ranking or selection permitted until required evidence is reviewed")
 
     def test_baseline_interfaces_resolve(self):
         baseline = build_baseline()
@@ -31,6 +98,7 @@ class IntegratedLayoutTests(unittest.TestCase):
         })
         self.assertEqual(result["geometry_status"], "not_evaluable")
         self.assertEqual(result["completeness_status"], "complete_register")
+        self.assertEqual(result["geometry_input_status"], "incomplete")
         self.assertEqual(result["overall_fit_status"], "not_certified")
 
     def test_partial_geometry_only_evaluates_supplied_subset(self):

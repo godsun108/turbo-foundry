@@ -1,17 +1,17 @@
 # STEWARD C-01 — WP-12 Integrated Calendar
 
 **Document ID:** C01-WP-12  
-**Revision:** 0.1  
-**Status:** Preliminary engineering definition and verification plan  
+**Revision:** 0.2  
+**Status:** Preliminary engineering definition; month indication scope updated by WP-13  
 **Branch:** `steward/c-01-movement-foundation`  
 **Interfaces:** WP-08 Automatic Winding; WP-09 Balance and Escapement; WP-10 Gear Train and Energy Transmission; WP-11 Chronograph Mechanism  
-**Scope baseline:** weekday and day-of-month; month indication is an open scope decision and is not silently added to C-01
+**Scope baseline:** weekday, day-of-month and month indication; see WP-13 for the month mechanism design basis
 
 ## 1. Purpose
 
-Define the calendar subsystem for STEWARD C-01, with a mechanically advanced weekday indication and a day-of-month indication from 1 through 31. Establish the mechanism architecture, correction philosophy, integration interfaces, calculations, verification requirements, and unresolved decisions.
+Define the calendar subsystem for STEWARD C-01, with mechanically advanced weekday, day-of-month (1–31), and twelve-position month indications. Establish the mechanism architecture, correction philosophy, integration interfaces, calculations, verification requirements, and unresolved decisions.
 
-C-01's current repository baseline is chronograph + day + date. The repository assigns month display and moon phase to the separate LUNAR concept. The user's previously expressed interest in a month window is recorded here as an explicit scope decision requiring review; this document does not authorize a month display, month cam, additional wheel train, or change to the C-01 baseline.
+C-01 includes a twelve-position mechanical month indication with a preferred month-name window. WP-13 is the controlling design basis for this added scope. This does not include an annual or perpetual calendar, automatic month-length programming, or leap-year handling.
 
 ## 2. Requirements baseline
 
@@ -24,7 +24,8 @@ C-01's current repository baseline is chronograph + day + date. The repository a
 | CAL-005 | Calendar does not compromise timekeeping | Required | WP-09 rate/amplitude comparison |
 | CAL-006 | Calendar load remains inside approved energy budget | Required | WP-10 measurement |
 | CAL-007 | Correction cannot damage calendar near changeover | Required | Interlock / misuse test |
-| CAL-008 | Month indication | Open scope decision | Formal C-01/LUNAR scope decision |
+| CAL-008 | Twelve-position month indication | Required by WP-13 | Twelve-state cycle and display test |
+| CAL-009 | Verified month-boundary drive and independent month correction | Required function; physical mechanism open | Month rollover, correction and interlock test |
 
 The weekday display uses seven discrete states. The date display uses a 31-position indication. Neither display alone identifies month length or leap-year state.
 
@@ -88,12 +89,11 @@ A date quickset can damage a calendar mechanism if used while its changeover wor
 
 If the selected mechanism cannot safely support independent correction during all phases, define a mechanical inhibit or a clear operating restriction and validate it.
 
-## 6. Month display scope control
+## 6. Month display scope control — superseded by WP-13
 
-The user's month-window preference is retained as an open design request. The existing C-01 README currently states that month display and moon phase belong to LUNAR, while C-01 is chronograph + day + date.
+WP-13 formally adds a twelve-position mechanical month indication to C-01. Its preferred display is a month-name window. WP-13 controls the mechanism architecture trade study, monthly drive event, correction, energy and packaging requirements.
 
-Before adding month indication, conduct a formal scope review covering:
-- whether the month window is a C-01 requirement or a future LUNAR feature;
+The following remain open engineering decisions under WP-13:
 - display location and legibility;
 - month indexing source and 12-position mechanism;
 - correction and annual rollover behavior;
@@ -101,14 +101,11 @@ Before adding month indication, conduct a formal scope review covering:
 - additional torque, power reserve, thickness, parts, and service burden;
 - interaction with the chronograph and weekday/date displays.
 
-A simple 12-position month display would require a defined monthly indexing mechanism and correction strategy. It would not, by itself, solve 28/29/30/31-day date programming. No month wheel, annual cam, perpetual calendar, or leap-year function is included in the current baseline.
+A twelve-position month indication does not by itself solve 28/29/30/31-day date programming. Automatic month-length programming and leap-year handling remain separate decisions. No annual or perpetual calendar is authorized by the month-display requirement.
 
 ## 7. Kinematic and logical model
 
-The logical calendar state is represented by:
-- date (D), valid from 1 through supplied month length (L);
-- weekday index (W), valid from 0 through 6;
-- month length (L), supplied as 28, 29, 30, or 31 days.
+The logical calendar state is represented by date (D), weekday index (W), month index (M, 0–11), and an explicitly supplied month length (L). The month-index model is implemented in `tools/c01_month_indication.py`; it accepts the month-boundary program input and does not infer leap years.
 
 Daily advance:
 - If (D < L), next date is (D+1).
@@ -133,7 +130,7 @@ Measure:
 
 Use the same measurement boundary and controlled test conditions as WP-10. Compare calendar idle and changeover measurements over matched intervals; capture transient peaks separately. Compare amplitude and rate against WP-09 limits and test the chronograph both stopped and running where practical.
 
-The model in `tools/c01_calendar.py` reports an incremental energy/load delta from supplied measurements. It does not estimate calendar energy from unverified geometry.
+The models in `tools/c01_calendar.py` and `tools/c01_month_indication.py` report logical state and supplied-measurement bookkeeping only. They do not estimate calendar energy from unverified geometry. Month-index event energy must be measured under WP-10.
 
 ## 9. Chronograph interaction and packaging
 
@@ -205,8 +202,9 @@ Numerical tolerances and pass/fail thresholds remain TBD until dial readability,
 | Date display | 1–31 mechanical indication |
 | Month length | Manual correction after shorter months in baseline |
 | Independent date/weekday correction | Desired; detailed architecture open |
-| Month window | User preference recorded; C-01 scope decision required |
-| Month cam / annual calendar | Not in baseline |
+| Month indication | Required under WP-13; twelve positions, preferred month-name window |
+| Month-boundary source | Open; WP-13 architecture trade study required |
+| Month cam / annual calendar | Not approved; separate decision |
 | Perpetual calendar / leap-year program | Not in baseline |
 | Calendar drive point | Open pending WP-10 integration |
 | Changeover time | Open pending drive and dial requirements |
