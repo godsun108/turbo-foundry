@@ -92,6 +92,8 @@ def validate_graph(data: dict) -> list[str]:
                 raise GoingTrainError(f"ratio edge {edge_id} requires two tooth counts")
             if any(isinstance(v, bool) or not isinstance(v, int) or v < 6 for v in tooth_counts):
                 raise GoingTrainError(f"ratio edge {edge_id} has invalid tooth counts")
+            if numerator * tooth_counts[1] != denominator * tooth_counts[0]:
+                raise GoingTrainError(f"ratio edge {edge_id} does not match driver/driven tooth counts")
 
     if len(edge_ids) != len(set(edge_ids)):
         raise GoingTrainError("edge ids must be unique")
