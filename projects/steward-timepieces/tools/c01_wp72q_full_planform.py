@@ -7,7 +7,7 @@ continuous-phase proof, or 3-D axial/hub validation.
 """
 from __future__ import annotations
 
-from math import hypot, pi
+from math import hypot, isfinite, pi
 
 from c01_wp72g_shifted_rack import generate_shifted_tooth
 from c01_wp72h_swept_mesh import (
@@ -104,7 +104,7 @@ def screen_full_gear_planform(*, teeth, shifts, center_distance_mm,
             if isinstance(value, bool) or not isinstance(value, (int, float)):
                 raise WP72QError("phase angles must be finite numeric values")
             value = float(value)
-            if not __import__("math").isfinite(value) or value < 0.0 or value > pitch1:
+            if not isfinite(value) or value < 0.0 or value > pitch1:
                 raise WP72QError("phase angles must be finite and within one pinion pitch")
             phases.append(value)
         if any(phases[i] >= phases[i + 1] for i in range(len(phases) - 1)):
