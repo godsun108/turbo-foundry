@@ -22,21 +22,24 @@ BASE = {
         "m0_physical_realization_approved": False
     },
     "scope_conflicts": [{
-        "id": "SCOPE-MONTH-001", "status": "HOLD_DECISION_REQUIRED",
-        "decision": None, "authorized_by": None
+        "id": "SCOPE-MONTH-001",
+        "status": "DECIDED_EXCLUDED_FROM_C01",
+        "decision": "No month window or twelve-position month indication in C-01; month indication remains assigned to separate LUNAR design.",
+        "authorized_by": "User/design authority direction",
+        "approval_evidence": "Explicit instruction: No month window on C-01."
     }],
     "release_flags": {
         key: False for key in (
             "component_axis_crosswalk_complete", "arbor_support_crosswalk_complete",
             "cad_bore_handoff_complete", "physical_coordinates_approved",
-            "m0_realization_approved", "axial_stack_approved", "month_scope_decided",
+            "m0_realization_approved", "axial_stack_approved",
             "dimensioned_assembly_validated", "manufacturing_release"
         )
-    }
+    } | {"month_scope_decided": True}
 }
 
 class WP77RegisterTests(unittest.TestCase):
-    def test_baseline_register_validates(self):
+    def test_recorded_month_exclusion_validates(self):
         self.assertEqual(len(validate_register(BASE)), 6)
 
     def test_missing_authority_rejected(self):
@@ -45,9 +48,9 @@ class WP77RegisterTests(unittest.TestCase):
         with self.assertRaises(RegisterReconciliationError):
             validate_register(data)
 
-    def test_month_scope_cannot_be_silently_decided(self):
+    def test_month_scope_cannot_be_silently_reversed(self):
         data = copy.deepcopy(BASE)
-        data["scope_conflicts"][0]["decision"] = "included"
+        data["scope_conflicts"][0]["decision"] = "month window included in C-01"
         with self.assertRaises(RegisterReconciliationError):
             validate_register(data)
 
@@ -57,7 +60,7 @@ class WP77RegisterTests(unittest.TestCase):
         with self.assertRaises(RegisterReconciliationError):
             validate_register(data)
 
-    def test_release_flags_must_remain_false(self):
+    def test_manufacturing_release_must_remain_false(self):
         data = copy.deepcopy(BASE)
         data["release_flags"]["manufacturing_release"] = True
         with self.assertRaises(RegisterReconciliationError):
