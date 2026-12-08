@@ -1,0 +1,78 @@
+{
+  "schema_version": "1.0",
+  "document_id": "C01-WP-78",
+  "revision": "0.1",
+  "status": "scope_decided_geometry_open",
+  "decision": {
+    "c01_month_window": false,
+    "c01_month_indication": false,
+    "c01_month_indexing": false,
+    "c01_month_corrector": false,
+    "month_indication_owner": "LUNAR"
+  },
+  "display_inventory": [
+    "hours_minutes",
+    "running_seconds_desired",
+    "chrono_seconds",
+    "chrono_30m",
+    "chrono_12h",
+    "weekday_7_state",
+    "date_1_to_31"
+  ],
+  "calendar_contract": {
+    "weekday_states": 7,
+    "date_positions": 31,
+    "shorter_month_handling": "manual_date_correction",
+    "weekday_advances_daily": true,
+    "date_correction_changes_weekday": false,
+    "month_length_input_is_test_context_only": true
+  },
+  "active_interfaces": [
+    {
+      "id": "CAL-IF-01",
+      "from": "calendar_drive",
+      "to": "weekday_display",
+      "type": "indication"
+    },
+    {
+      "id": "CAL-IF-02",
+      "from": "calendar_drive",
+      "to": "date_display",
+      "type": "indication"
+    },
+    {
+      "id": "CAL-IF-03",
+      "from": "setting_control",
+      "to": "weekday_date_correction",
+      "type": "control"
+    },
+    {
+      "id": "CAL-IF-04",
+      "from": "calendar_works",
+      "to": "weekday_date_dial_apertures",
+      "type": "packaging"
+    }
+  ],
+  "forbidden_active_component_ids": [
+    "month_indexing",
+    "month_display",
+    "month_corrector"
+  ],
+  "forbidden_interface_tokens": [
+    "month_indexing",
+    "month_display",
+    "month_corrector",
+    "month_window"
+  ],
+  "physical_geometry": {
+    "xy_mm": null,
+    "z_stack_mm": null,
+    "calendar_torque": null,
+    "correction_force": null,
+    "release_approved": false
+  },
+  "legacy_month_model": {
+    "path": "projects/steward-timepieces/tools/c01_month_indication.py",
+    "status": "retained_legacy_not_c01_or_cad_authority"
+  }
+}
