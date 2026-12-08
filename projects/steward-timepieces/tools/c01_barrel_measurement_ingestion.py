@@ -143,9 +143,18 @@ def ingest_torque_angle_csv(
     for branch_key, samples in sorted(grouped.items()):
         campaign_id, specimen_id, trial_id, direction, state_id, boundary_id = branch_key
         samples.sort(key=lambda sample: sample["sample_index"])
-        curve = [{"angle_rad": s["angle_rad"], "torque_nm": s["torque_nm"]}
-                 for s in samples]
-        window_key = f"{trial_id}|{direction}|{state_id}"
+        # The WP-27 work integral uses an ascending angular coordinate. Preserve
+        # acquisition order in sample_index metadata, but sort the measured
+        # quasi-static branch by its actual angle for integration. This handles
+        # a decreasing-angle UNLOADING acquisition without changing values.
+        curve = sorted(
+            [{"angle_rad": s["angle_rad"], "torque_nm": s["torque_nm"]}
+             for s in samples],
+            key=lambda point: point["angle_rad"],
+        )
+        window_key = (
+            f"{campaign_id}|{specimen_id}|{trial_id}|{direction}|{state_id}|{boundary_id}"
+        )
         window = operating_windows.get(window_key)
         if not isinstance(window, dict):
             raise IngestionError(f"missing approved operating window for {window_key}")
@@ -171,6 +180,8 @@ def ingest_torque_angle_csv(
             "operating_window_approval_reference": approval_ref,
             "uncertainty_reference": uncertainty_ref,
             "uncertainty_calculated_by_adapter": False,
+            "integration_order": "ascending_measured_angle_for_positive_work_integral",
+            "acquisition_sample_index_order_preserved_in_source": True,
             "branch_is_loading_unloading_separate": True,
         })
 
