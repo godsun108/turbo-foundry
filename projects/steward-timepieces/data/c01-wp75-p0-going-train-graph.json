@@ -21,16 +21,47 @@
     "status": "project_target_derived_values_not_measured"
   },
   "nodes": [
-    {"id": "P0-MAINSPRING-BARREL", "role": "energy_storage_and_barrel_output"},
-    {"id": "P0-CENTER-TRAIN", "role": "center_wheel_and_initial_going_train_function"},
-    {"id": "P0-INTERMEDIATE-TRAIN", "role": "intermediate_going_train_transmission"},
-    {"id": "P0-SECONDS-OUTPUT", "role": "fourth_wheel_or_seconds_output_function"},
-    {"id": "P0-ESCAPE-WHEEL", "role": "escapement_wheel"},
-    {"id": "P0-PALLET-FORK", "role": "escapement_release_locking_and_impulse"},
-    {"id": "P0-BALANCE-OSCILLATOR", "role": "balance_and_hairspring_timebase"},
-    {"id": "P1-HOUR-MINUTE-DISPLAY", "role": "hour_and_minute_display_branch"},
-    {"id": "P1-CALENDAR", "role": "weekday_date_month_calendar_branch"},
-    {"id": "P1-CHRONOGRAPH", "role": "coupled_chronograph_branch"}
+    {
+      "id": "P0-MAINSPRING-BARREL",
+      "role": "energy_storage_and_barrel_output"
+    },
+    {
+      "id": "P0-CENTER-TRAIN",
+      "role": "center_wheel_and_initial_going_train_function"
+    },
+    {
+      "id": "P0-INTERMEDIATE-TRAIN",
+      "role": "intermediate_going_train_transmission"
+    },
+    {
+      "id": "P0-SECONDS-OUTPUT",
+      "role": "fourth_wheel_or_seconds_output_function"
+    },
+    {
+      "id": "P0-ESCAPE-WHEEL",
+      "role": "escapement_wheel"
+    },
+    {
+      "id": "P0-PALLET-FORK",
+      "role": "escapement_release_locking_and_impulse"
+    },
+    {
+      "id": "P0-BALANCE-OSCILLATOR",
+      "role": "balance_and_hairspring_timebase"
+    },
+    {
+      "id": "P1-HOUR-MINUTE-DISPLAY",
+      "role": "hour_and_minute_display_branch"
+    },
+    {
+      "id": "P1-CALENDAR",
+      "role": "weekday_date_calendar_branch",
+      "source_ref": "WP-78/WP-79 weekday/date-only scope; WP-10/WP-13 calendar drive interface"
+    },
+    {
+      "id": "P1-CHRONOGRAPH",
+      "role": "coupled_chronograph_branch"
+    }
   ],
   "edges": [
     {
