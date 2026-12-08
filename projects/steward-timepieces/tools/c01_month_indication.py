@@ -1,4 +1,6 @@
-"""STEWARD C-01 twelve-position month indication functional model.
+"""Legacy twelve-position month-indication research model; not part of C-01.
+
+Retained for historical research only. C-01 has no month indication; do not use this module as a C-01 interface, requirement, or CAD input.
 
 This is a calendar-state model, not a physical cam, gear, or torque model.
 The month boundary is an explicit input supplied by the selected mechanism;
