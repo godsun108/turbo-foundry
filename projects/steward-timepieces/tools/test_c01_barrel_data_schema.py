@@ -76,6 +76,16 @@ class WP96SchemaTests(unittest.TestCase):
         with self.assertRaises(SchemaError):
             validate_record(record(timestamp_utc="2026-12-08T12:00:00"))
 
+    def test_timestamp_requires_utc_normalization(self):
+        with self.assertRaises(SchemaError):
+            validate_record(record(timestamp_utc="2026-12-08T07:00:00-05:00"))
+
+    def test_duplicate_raw_file_names_rejected(self):
+        m = manifest()
+        m["raw_files"].append(dict(m["raw_files"][0]))
+        with self.assertRaises(SchemaError):
+            validate_manifest(m)
+
     def test_nan_rejected(self):
         with self.assertRaises(SchemaError):
             validate_record(record(torque_nm="NaN"))
