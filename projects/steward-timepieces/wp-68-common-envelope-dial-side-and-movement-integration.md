@@ -1,12 +1,14 @@
 # STEWARD C-01 — WP-68 Common-Envelope Dial-Side and Movement Integration Study
 
 **Document ID:** C01-WP-68  
-**Revision:** 0.5  
-**Status:** Controlled concept study; no physical layout or architecture frozen  
+**Revision:** 0.6  
+**Status:** Historical concept study; month-related display and CAD content superseded by WP-78  
 **Date:** 2026-11-29  
 **Applies to:** C-01 integrated movement, dial-side display, square-package study  
 **Predecessors:** WP-11, WP-12, WP-13, WP-14 (movement architecture), WP-19, WP-20, WP-21, WP-SQ-01, WP-SQ-02, WP-25, WP-28, WP-13 month-indication basis, WP-14 calendar trade study  
 **Related source studies:** `dial-side-display-arrangement-study-01.md`, `mechanical-layout-and-packaging-study-01.md`
+
+> **WP-78 scope control (2026-12-08):** C-01 has no month window or month indication. All month-related display reservations, calendar candidate overlays, month correction interfaces, month-related scoring criteria, and month geometry assumptions in this historical study are superseded and are not valid C-01 CAD inputs. The active C-01 display baseline is weekday/date only. Retain this document's non-month chronograph and package concepts as historical study material; use the WP-78 weekday/date-only register and tests for current C-01 handoff. Month indication remains separate under LUNAR.
 
 ## 1. Purpose and authority
 
