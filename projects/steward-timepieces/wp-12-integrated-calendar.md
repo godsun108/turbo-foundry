@@ -11,7 +11,7 @@
 
 Define the C-01 weekday and day-of-month (1–31) calendar subsystem. Establish the mechanism architecture, correction philosophy, integration interfaces, calculations, verification requirements, and unresolved decisions. Month indication is explicitly outside C-01 scope under WP-78 and is reserved for the separate LUNAR design.
 
-C-01 includes a twelve-position mechanical month indication with a preferred month-name window. WP-13 is the controlling design basis for this added scope. This does not include an annual or perpetual calendar, automatic month-length programming, or leap-year handling.
+C-01 does not include a month indication or month-name window. WP-13/WP-14 month-indication material is not an active C-01 calendar requirement; the separate LUNAR design owns any future month display work. C-01 remains weekday/date only.
 
 ## 2. Requirements baseline
 
