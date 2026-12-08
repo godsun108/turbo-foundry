@@ -188,7 +188,8 @@ No values are assumed in place of these inputs.
 | 0.2 | 2026-11-29 | Aligns display scope with WP-68 month indication; executable register extension remains open | Preliminary; review required |
 | 0.3 | 2026-11-29 | Adds month indexing, display and correction roles and eight-indication inventory to executable baseline | Preliminary; review required |
 | 0.4 | 2026-11-29 | Encodes WP-68 D/E/F dial candidates and WP-14 Calendar A/B/C work allocation | Preliminary; review required |
-| 0.5 | 2026-11-29 | Adds normalized D/E/F indication zones and role coverage | Preliminary; review required |\n| 0.6 | 2026-11-29 | Adds six-combination common-envelope matrix and ten evidence-gated comparison criteria; no ranking or physical selection | Superseded for active C-01 month scope |
+| 0.5 | 2026-11-29 | Adds normalized D/E/F indication zones and role coverage | Superseded for active C-01 month scope |
+| 0.6 | 2026-11-29 | Adds six-combination common-envelope matrix and ten evidence-gated comparison criteria; no ranking or physical selection | Superseded for active C-01 month scope |
 | 0.7 | 2026-12-08 | Removes month indication from active C-01 register and handoff; weekday/date only per WP-78 | Preliminary; review required |
 
 ## 11. Current decision status
