@@ -81,3 +81,9 @@ jobs:
           . .venv-cad/bin/activate
           cd projects/steward-timepieces/tools
           python c01_wp72_ocp_profile_acceptance.py
+      - name: Upload validated C-01 profile STEP model
+        uses: actions/upload-artifact@v4
+        with:
+          name: c01-wp72l-profile-faces-step
+          path: projects/steward-timepieces/tools/artifacts/c01_wp72l_profiles.step
+          if-no-files-found: error
