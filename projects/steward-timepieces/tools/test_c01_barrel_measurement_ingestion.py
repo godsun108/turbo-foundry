@@ -108,9 +108,36 @@ class WP97IngestionTests(unittest.TestCase):
 
     def test_out_of_range_window_rejected_by_wp27(self):
         with self.assertRaises(IngestionError):
-            self.call(operating_windows={"trial-01|LOADING|state-01": {
+            self.call(operating_windows={"SYN-CAMPAIGN|SYN-SPECIMEN|trial-01|LOADING|state-01|barrel-arbor-plane": {
                 "start_angle_rad": -1, "end_angle_rad": 2,
                 "approval_reference": "synthetic-review"}})
+
+    def test_unloading_curve_is_integrated_by_ascending_angle(self):
+        native, normalized, manifest, angle_id, torque_id = fixture()
+        rows = list(csv.DictReader(io.StringIO(normalized.decode("utf-8"))))
+        for row in rows:
+            row["direction"] = "UNLOADING"
+            if row["channel_id"] == angle_id:
+                row["angle_rad"] = str(2.0 - float(row["angle_rad"]))
+        output = io.StringIO()
+        writer = csv.DictWriter(output, fieldnames=CSV_FIELDS, lineterminator="\\n")
+        writer.writeheader()
+        writer.writerows(rows)
+        unloading_csv = output.getvalue().encode("utf-8")
+        result = self.call(
+            normalized_csv_bytes=unloading_csv,
+            operating_windows={
+                "SYN-CAMPAIGN|SYN-SPECIMEN|trial-01|UNLOADING|state-01|barrel-arbor-plane": {
+                    "start_angle_rad": 0.0, "end_angle_rad": 2.0,
+                    "approval_reference": "synthetic-unloading-review",
+                }
+            },
+        )
+        branch = result["branches"][0]
+        self.assertEqual(branch["direction"], "UNLOADING")
+        self.assertAlmostEqual(branch["wp27_approved_window"]["usable_spring_energy_j"], 0.25)
+        self.assertEqual(branch["integration_order"],
+                         "ascending_measured_angle_for_positive_work_integral")
 
     def test_missing_paired_channel_rejected(self):
         native, normalized, manifest, angle_id, torque_id = fixture()
