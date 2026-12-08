@@ -62,16 +62,16 @@ Page 8, figures 2.1 and 2.2, documents the clockwise balance-side unlock and imp
 
 ## 4. Omega 2500A — source-backed partial event ledger
 
-The sequence below records only the four directional events shown in Omega figures 2.1–2.4. It is a partial functional ledger, not a complete mechanical cycle simulation.
+The sequence below is a **generic Co-Axial functional reference**, not an Omega 2500A-specific motion trace. The four directional illustrations commonly reproduced as figures 5a–5d in George Daniels' *All in Good Time* describe the general Co-Axial action. They are not figures 2.1–2.4 in the Omega 2500A technical guide. The Omega 2500A guide establishes the component architecture and C/D rigid coupling, but the cited pages 8–9 are lubrication instructions, not the four dynamic event diagrams. This source boundary is mandatory: do not present the generic event sequence as an Omega-calibre-specific measured or manufacturer-validated sequence.
 
 | Order | Figure | Balance direction | Component/contact | Event | Source-backed description | Wheel advancement |
 |---|---|---|---|---|---|---|
-| O-01 | 2.1, p.8 | Clockwise | Roller K / entry rest stone F / escape-wheel tooth a | unlock | Clockwise rotation of roller K unlocks tooth a from entry rest stone F | Not quantified |
-| O-02 | 2.2, p.8 | Clockwise | Escape-wheel tooth b / roller impulse stone J | impulse | Tooth b delivers clockwise impulse to roller K through impulse stone J | Not quantified |
-| O-03 | 2.3, p.9 | Counter-clockwise | Roller K / exit rest stone H / tooth c | unlock | Counter-clockwise balance rotation unlocks tooth c from exit rest stone H | Not quantified |
-| O-04 | 2.4, p.9 | Counter-clockwise | Escape-pinion tooth d / lever impulse stone G | impulse | Tooth d of pinion C delivers counter-clockwise impulse through lever impulse stone G | Not quantified |
+| G-COAX-01 | Daniels 5a | Clockwise | Roller K / entry rest stone F / escape-wheel tooth a | unlock | Clockwise rotation of roller K unlocks tooth a from entry rest stone F | Not quantified |
+| G-COAX-02 | Daniels 5b | Clockwise | Escape-wheel tooth b / roller impulse stone J | impulse | Tooth b delivers clockwise impulse to roller K through impulse stone J | Not quantified |
+| G-COAX-03 | Daniels 5c | Counter-clockwise | Roller K / exit rest stone H / tooth c | unlock | Counter-clockwise balance rotation unlocks tooth c from exit rest stone H | Not quantified |
+| G-COAX-04 | Daniels 5d | Counter-clockwise | Escape-pinion tooth d / lever impulse stone G | impulse | Tooth d of pinion C delivers counter-clockwise impulse through lever impulse stone G | Not quantified |
 
-### 4.1 What the four figures establish
+### 4.1 What the generic Co-Axial figures establish
 
 - Two different balance directions use two different impulse paths.
 - Entry-side unlocking is associated with rest stone F.
@@ -80,7 +80,7 @@ The sequence below records only the four directional events shown in Omega figur
 - The counter-clockwise impulse path uses pinion C and lever impulse stone G.
 - C and D are rigidly coupled, so both contact paths act on the same rotating Co-Axial assembly.
 
-### 4.2 What the figures do not establish
+### 4.2 What the generic figures do not establish
 
 The four figures do not, by themselves, establish:
 - exact angular position of assembly B at each event;
@@ -210,7 +210,7 @@ No duplicate validator, event schema, or speed solver is introduced.
 - The eight-tooth fact is attributed to escape wheel D, not to pinion C.
 - The eight-leaf fact is attributed to intermediate escape wheel part 30.039, not to C.
 - The 1.999 mm pinion diameter for part 30.040 is not converted into a tooth count.
-- Omega figures 2.1–2.4 are represented as four partial source-backed events.
+- Generic Co-Axial figures 5a–5d are represented as four partial principle-reference events, not as an Omega 2500A-specific motion trace.
 - No unsupported lock, drop, wheel advancement or full-cycle event is inserted.
 - ETA 2824-2 remains a named Swiss-lever reference with component identities, but no fabricated dynamic trace.
 - No wheel speed is calculated.
@@ -230,7 +230,7 @@ No duplicate validator, event schema, or speed solver is introduced.
 
 ## 11. Sources
 
-- Omega, *Technical Guide TG-19-C-001-FDE, Calibre 2500A*, 6 July 2004, pages 7–11, especially section 1.1 and figures 2.1–2.4. https://boley.de/downloads/1ece3e416fd4423892bf2573756b92d1/OMEGA-2500.pdf
+- Omega, *Technical Guide TG-19-C-001-FDE, Calibre 2500A*, 6 July 2004, especially section 1.1, printed page 7, for the component description and C/D solidary relationship; printed pages 8–9 are lubrication procedures, not the four event diagrams. https://myretrowatches.co.uk/wp-content/uploads/2024/01/Omega-calibre-2500A.pdf\n- George Daniels, *All in Good Time: Reflections of a Watchmaker* (2013), Co-Axial escapement event diagrams 5a–5d, principle-reference only; not Omega 2500A-specific validation.
 - Omega, *Technical Guide TG-19-C-001-E-H, Calibre 2500*, revision H, 29 September 2011, printed page 4. https://www.cousinsuk.com/PDF/categories/4435_Omega%202500A%2C2500B%2C2500C%2C2500D.pdf
 - ETA, *Technical Communication CT 2824-2 FDE 481688 20*, 12 June 2015. https://myretrowatches.co.uk/wp-content/uploads/2023/03/ETA-2824-2.pdf
 - Open Timegrapher, ETA 2824-2 reference page, secondary source for 20-tooth claim. https://opentimegrapher.org/calibres/eta/2824-2/
@@ -241,3 +241,4 @@ No duplicate validator, event schema, or speed solver is introduced.
 WP-86 corrects the Omega 2500A rigid-body model: C and D are solidary parts of one double Co-Axial wheel assembly B and share one angular velocity. It records the four directional unlock/impulse events explicitly shown in the manufacturer guide, while withholding all unsupported angular advances, full-cycle counts and wheel speeds. ETA 2824-2 remains an identified Swiss-lever reference candidate without an invented dynamic event trace.
 
 **C-01 remains chronograph + weekday + date only. No month indication. No CAD release, procurement, fabrication, assembly, merge or deployment is authorized.**
+\n\n## 13. Source-boundary correction\n\nThe earlier draft incorrectly attributed four directional Co-Axial event illustrations to Omega Technical Guide pages 8–9. Those pages contain lubrication instructions. The four directional unlock/impulse illustrations are instead the generic Co-Axial principle sequence reproduced in George Daniels' *All in Good Time*, figures 5a–5d. They remain useful for understanding the general alternating impulse paths, but they are not an Omega 2500A-specific motion trace. WP-86 is revised accordingly. An Omega-specific full-cycle ledger remains unpopulated pending a calibre-specific dynamic source or controlled measurement.\n
