@@ -94,13 +94,13 @@ A valid register link is not proof of dimensional compatibility. A nominal gear-
 
 ## 7. Validation and acceptance
 
-The WP-77 machine-readable crosswalk is `data/c01-wp77-engineering-register-reconciliation.json`. The validator checks schema identity, source-authority coverage, unique crosswalk identifiers, explicit unresolved geometry, month-scope HOLD, and false release flags.
+The WP-77 machine-readable crosswalk is `data/c01-wp77-engineering-register-reconciliation.json`. The validator checks schema identity, source-authority coverage, unique crosswalk identifiers, explicit unresolved geometry, the recorded C-01 month exclusion decision, and false geometry/manufacturing release flags.
 
 Acceptance requires:
 - all source IDs resolve to their owning registers;
 - no physical value is invented or copied from a synthetic test fixture;
 - every populated geometry field has provenance and datum traceability;
-- the month-scope conflict remains visibly held until an authorized decision is recorded;
+- the approved month exclusion is reflected in this reconciliation record, with owning-source revisions still tracked as downstream work;
 - CAD handoffs are generated only from approved, complete source records;
 - independent review confirms that the crosswalk has not become a competing design authority.
 
@@ -108,4 +108,4 @@ Acceptance requires:
 
 WP-77 authorizes no architecture selection, dimension freeze, procurement, supplier contact, external spend, fabrication, manufacturing release, PR merge, or deployment. It is an integration and traceability control only.
 
-**Success criterion:** one auditable path from functional component identity to structural support and CAD handoff, with unresolved scope and geometry clearly held rather than guessed.
+**Success criterion:** one auditable path from functional component identity to structural support and CAD handoff, with the month scope decided and unresolved physical geometry clearly held rather than guessed.
