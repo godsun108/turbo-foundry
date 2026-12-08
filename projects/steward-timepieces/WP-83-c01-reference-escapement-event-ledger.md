@@ -4,7 +4,7 @@
 **Revision:** 0.1  
 **Status:** Partial source-backed functional ledger; wheel-rate closure deliberately withheld  
 **Predecessors:** WP-09, WP-25, WP-28, WP-80, WP-81, WP-82, WP-SQ-10, WP-SMEP-003  
-**Reference cases:** Swiss lever (generic peer-reviewed mechanism study); Omega Calibre 2500A Co-Axial (specific documented implementation)
+**Reference cases:** Swiss lever (generic peer-reviewed mechanism study); Omega Calibre 2500A component architecture; generic Co-Axial event principle (Daniels), not an Omega-specific dynamic trace
 
 ## 1. Purpose and limits
 
@@ -62,7 +62,7 @@ Omega Technical Guide TG-19-C-001-FDE (Calibre 2500A, 6 July 2004) identifies:
 - K — balance roller;
 - L — ruby impulse pin.
 
-The guide identifies the calibre as a 4 Hz / 28,800 A/h movement. It describes two distinct directional impulse paths:
+The guide identifies the calibre as a 4 Hz / 28,800 A/h movement and describes the Co-Axial assembly. Its general functional description distinguishes two directional impulse paths; the generic four-stage illustrations are sourced separately to George Daniels and are not an Omega 2500A-specific dynamic trace:
 - clockwise: balance roller K unlocks entry rest pallet F; an escape-wheel tooth delivers impulse to balance roller K through impulse stone J;
 - counter-clockwise: balance roller K unlocks exit rest pallet H; a tooth of escape pinion C delivers impulse to balance roller K through lever impulse stone G.
 
@@ -90,7 +90,7 @@ Omega Working Instruction No. 54 (3 August 2017) further confirms that Co-Axial 
 
 ### 3.4 Kinematic disposition
 
-The Omega guide provides a component-level distinction between the escape wheel D and escape pinion C, and distinct impulse paths on opposite balance directions. It does not, in the reviewed passages, establish the complete per-cycle angular displacement of each wheel, its exact tooth count in a form suitable for the C-01 input register, or the number of advancement events per revolution for each independently rotating wheel.
+The Omega guide establishes the component architecture and states that pinion C is solidary with escape wheel D within double Co-Axial wheel B. C and D therefore share one rigid-body angular velocity; their two contact paths remain separately identified. The guide does not establish a complete Omega 2500A-specific dynamic trace or unwrapped angular displacement. The four generic Co-Axial unlock/impulse illustrations are principle references, not a model-specific Omega event ledger.
 
 The service instruction's check that all eight escape-wheel teeth reach the specified entry-side locking position is an inspection instruction; it is not by itself a complete per-cycle event count or a statement of pinion C's tooth count. Do not turn it into a numerical speed input.
 
@@ -150,4 +150,4 @@ The following values must remain null/TBD until source geometry or controlled me
 WP-83 establishes partial, source-backed functional event sequences for two references. It does not close wheel advancement counts or wheel speeds and does not select the C-01 escapement.
 
 **C-01 remains chronograph + weekday + date only. No month indication. No geometry release, procurement, fabrication, assembly, merge or deployment is authorized.**
-\n\n## 9. WP-86 correction — rigid-body relationship\n\nOmega Technical Guide TG-19-C-001-FDE, page 7, explicitly describes escape pinion C as solidary with escape wheel D within double Co-Axial wheel B. C and D therefore share angular velocity and unwrapped angular displacement as parts of one rigid assembly. Their separate contact paths remain distinct in the functional event ledger. WP-86 supersedes any earlier wording that implied C and D rotate independently or must be assigned separate RPM values. No numerical speed is inferred.\n
+\n\n## 9. WP-86 correction — rigid-body relationship\n\nOmega Technical Guide TG-19-C-001-FDE, page 7, explicitly describes escape pinion C as solidary with escape wheel D within double Co-Axial wheel B. C and D therefore share angular velocity and unwrapped angular displacement as parts of one rigid assembly. Their separate contact paths remain distinct in the functional event ledger. WP-86 supersedes any earlier wording that implied C and D rotate independently or must be assigned separate RPM values. No numerical speed is inferred.\n\n\n## 10. WP-86/WP-87 source and rigid-body corrections\n\nOmega Technical Guide TG-19-C-001-FDE, printed page 7, explicitly describes double Co-Axial wheel B as composed of pinion C solidary with escape wheel D. C and D must be modeled as one rigid rotating assembly with shared angular velocity, not as independent arbors. Their contact events remain distinct.\n\nThe four directional Co-Axial unlock/impulse illustrations are generic principle illustrations in George Daniels' *All in Good Time*, figures 5a–5d. They are not Omega Technical Guide figures 2.1–2.4. Omega guide pages 8–9 are lubrication instructions. Accordingly, the event rows in this document are generic Co-Axial functional references only and must not be represented as an Omega 2500A-specific measured or manufacturer-validated trace. WP-86 and WP-87 govern this source boundary.\n
