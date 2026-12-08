@@ -50,7 +50,7 @@ class WP96SchemaTests(unittest.TestCase):
         self.assertTrue(result["manifest_valid"])
         self.assertFalse(result["hardware_test_authorized"])
 
-    def test_manifest_rejects_stale_calibration_status_value(self):
+    def test_manifest_preserves_expired_calibration_for_record_level_rejection(self):
         bad = manifest()
         bad["channels"][0]["calibration_status"] = "expired"
         self.assertEqual(validate_manifest(bad)["manifest_valid"], True)
