@@ -47,11 +47,15 @@ class WP79WeekdayDateContractTests(unittest.TestCase):
         expected = {28: 3, 29: 2, 30: 1, 31: 0}
         for month_length, steps in expected.items():
             self.assertEqual(month_end_correction_steps(month_length), steps)
-            state = CalendarState(5, month_length)
+            # The daily changeover first advances the date to the first
+            # out-of-month position (29/30/31/1). Manual correction then
+            # advances only the date wheel to 1; it never changes weekday.
+            state = daily_changeover(CalendarState(5, month_length))
+            weekday_after_daily_changeover = state.weekday_index
             for _ in range(steps):
                 state = correct_date(state, 1, True)
             self.assertEqual(state.date, 1)
-            self.assertEqual(state.weekday_index, 5)
+            self.assertEqual(state.weekday_index, weekday_after_daily_changeover)
 
     def test_correction_requires_explicit_test_permission(self):
         state = CalendarState(1, 9)
