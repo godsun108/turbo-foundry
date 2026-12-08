@@ -1,0 +1,137 @@
+{
+  "schema_version": "1.0",
+  "document_id": "C01-WP-77",
+  "revision": "0.1",
+  "status": "reconciliation_specification_geometry_unreleased",
+  "source_authorities": [
+    {
+      "document_id": "C01-WP-20",
+      "domain": "functional_components_and_interfaces",
+      "role": "source_of_truth",
+      "geometry_authority": false
+    },
+    {
+      "document_id": "C01-WP-21",
+      "domain": "datums_structural_members_axes",
+      "role": "source_of_truth",
+      "geometry_authority": false
+    },
+    {
+      "document_id": "C01-WP-22",
+      "domain": "plate_bridge_bore_keepout_cad_contract",
+      "role": "source_of_truth",
+      "geometry_authority": false
+    },
+    {
+      "document_id": "C01-WP-23",
+      "domain": "arbor_coordinates_and_mesh_checks",
+      "role": "source_of_truth",
+      "geometry_authority": false
+    },
+    {
+      "document_id": "C01-WP-24",
+      "domain": "support_and_bearing_handoff",
+      "role": "source_of_truth",
+      "geometry_authority": false
+    },
+    {
+      "document_id": "C01-WP-36",
+      "domain": "chronograph_component_geometry_contract",
+      "role": "source_of_truth",
+      "geometry_authority": false
+    },
+    {
+      "document_id": "C01-WP-40",
+      "domain": "chronograph_physical_layout_screen",
+      "role": "source_of_truth",
+      "geometry_authority": false
+    },
+    {
+      "document_id": "C01-WP-73",
+      "domain": "prototype_staging_and_make_buy_strategy",
+      "role": "source_of_truth",
+      "geometry_authority": false
+    },
+    {
+      "document_id": "C01-WP-74",
+      "domain": "p0_functional_interface_baseline",
+      "role": "source_of_truth",
+      "geometry_authority": false
+    },
+    {
+      "document_id": "C01-WP-75",
+      "domain": "p0_going_train_functional_path",
+      "role": "source_of_truth",
+      "geometry_authority": false
+    },
+    {
+      "document_id": "C01-WP-76",
+      "domain": "p0_going_train_candidate_synthesis",
+      "role": "source_of_truth",
+      "geometry_authority": false
+    }
+  ],
+  "traceability_chain": [
+    "wp20_component_id",
+    "wp21_axis_or_datum_id",
+    "wp23_arbor_id",
+    "wp24_support_id",
+    "wp21_structural_member_id",
+    "wp22_cad_bore_id"
+  ],
+  "crosswalk_records": [],
+  "geometry_policy": {
+    "units": "mm_when_controlled",
+    "unknown_value": null,
+    "require_evidence": true,
+    "require_source_revision": true,
+    "require_datum_for_axial_values": true,
+    "synthetic_test_fixtures_are_not_design_inputs": true,
+    "coordinate_scale_approved": false,
+    "m0_physical_realization_approved": false
+  },
+  "scope_conflicts": [
+    {
+      "id": "SCOPE-MONTH-001",
+      "subject": "twelve_position_month_indication",
+      "status": "HOLD_DECISION_REQUIRED",
+      "conflicting_sources": [
+        {
+          "document_id": "C01-WP-20",
+          "revision": "0.6",
+          "position": "included_in_functional_display_baseline"
+        },
+        {
+          "document_id": "C01-WP-21",
+          "revision": "0.1",
+          "position": "outside_current_c01_baseline"
+        },
+        {
+          "document_id": "C01-DADR-001",
+          "revision": "0.1",
+          "position": "outside_c01_assigned_to_lunar_D008"
+        },
+        {
+          "document_id": "C01-WP-73",
+          "revision": "0.1",
+          "position": "included_in_stated_c01_baseline"
+        }
+      ],
+      "decision": null,
+      "authorized_by": null,
+      "approval_evidence": null,
+      "downstream_revisions_required": true
+    }
+  ],
+  "release_flags": {
+    "component_axis_crosswalk_complete": false,
+    "arbor_support_crosswalk_complete": false,
+    "cad_bore_handoff_complete": false,
+    "physical_coordinates_approved": false,
+    "m0_realization_approved": false,
+    "axial_stack_approved": false,
+    "month_scope_decided": false,
+    "dimensioned_assembly_validated": false,
+    "manufacturing_release": false
+  }
+}
