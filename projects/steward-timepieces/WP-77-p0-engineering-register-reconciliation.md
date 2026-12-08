@@ -1,11 +1,11 @@
 # WP-77 — P0 Engineering Register Reconciliation and CAD Handoff
 
 **Document ID:** C01-WP-77  
-**Revision:** 0.1  
-**Status:** Reconciliation specification; no physical geometry or design authority decisions approved  
+**Revision:** 0.2  
+**Status:** Month-scope decision recorded; physical geometry remains unreleased  
 **Program:** STEWARD C-01  
 **Predecessors:** WP-20 through WP-24, WP-36, WP-40, WP-73 through WP-76, Design Authority Decision Register 01  
-**Next gate:** source-backed component/axis/arbor/support/bore crosswalk and explicit disposition of scope conflicts
+**Next gate:** source-backed component/axis/arbor/support/bore crosswalk and controlled downstream propagation of the approved month-scope decision
 
 ## 1. Purpose
 
@@ -61,21 +61,22 @@ WP-77 defines a crosswalk, not a replacement master database. The source registe
 
 A source identifier is copied only as a reference. WP-77 must not silently rename, reinterpret, or mutate its source record.
 
-## 5. Month-indication scope conflict — HOLD
+## 5. Month-indication scope decision — RESOLVED
 
-The reviewed records disagree:
-- WP-20 Rev 0.6 includes twelve-position month indication in its functional/display baseline.
-- WP-21 Rev 0.1 says month indication is outside the current C-01 baseline.
-- Design Authority Register D-008 treats month display as outside C-01 and assigned to LUNAR.
-- WP-73 Rev 0.1 includes weekday, date and twelve-position month indication in its stated C-01 baseline.
+**Design-authority decision:** C-01 has no month window and no twelve-position month indication. The month indication is excluded from the C-01 display and complication baseline and remains assigned to the separate LUNAR design.
 
-This is an unresolved design-authority conflict. WP-77 records it as **HOLD / decision required**. It does not select either scope, edit the source documents, or infer approval from the newest document.
+This decision was explicitly provided by the user/design authority on 2026-12-08. It resolves the scope question for C-01; it does not approve or imply any physical geometry.
 
-Required disposition: the authorized design authority must explicitly confirm one of:
-- month indication remains in C-01; or
-- month indication is removed from C-01 and remains in LUNAR.
+The reviewed source records that require controlled downstream reconciliation are:
+- WP-20 Rev 0.6, which includes twelve-position month indication in its functional/display baseline;
+- WP-21 Rev 0.1, which says month indication is outside the current C-01 baseline;
+- Design Authority Register D-008, which assigns month display outside C-01 to LUNAR;
+- WP-73 Rev 0.1, which includes month indication in its stated C-01 baseline.
 
-After approval, the owning documents and all affected requirements, interfaces, calendar energy/load assumptions, dial/window packaging, CAD handoffs and verification plans must be reconciled through controlled revisions. No month mechanism geometry is to be generated before this decision.
+The design decision is recorded here without silently rewriting those owning source documents. Their month references must be reconciled through controlled revisions before dependent requirements, interfaces, calendar energy/load assumptions, dial/window packaging, CAD handoffs and verification plans are treated as fully aligned.
+
+No month window, month hand, month wheel, month mechanism geometry, or associated C-01 packaging allowance is to be generated. The weekday/date baseline remains in scope. No LUNAR geometry is authorized by this decision.
+
 
 ## 6. Physical geometry release rules
 
