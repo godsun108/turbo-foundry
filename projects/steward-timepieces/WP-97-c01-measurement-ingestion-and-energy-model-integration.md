@@ -40,9 +40,9 @@ campaign_id + specimen_id + trial_id + direction + state_id + boundary_id + samp
 
 Angle and torque rows must have identical UTC timestamps at each pair key. A missing partner, duplicate channel row, extra channel, non-synchronized timestamp, or invalid evidence status rejects ingestion.
 
-Branches are never concatenated across direction, state, specimen, trial or boundary. The branch window key is:
+Branches are never concatenated across direction, state, specimen, trial or boundary. The branch window key includes all identity and interface dimensions:
 
-trial_id|direction|state_id
+campaign_id|specimen_id|trial_id|direction|state_id|boundary_id
 
 If a campaign includes more than one specimen or boundary, each is retained as a separate result branch. A caller must provide a separately reviewed endpoint record for every branch key.
 
@@ -55,6 +55,8 @@ An uncertainty_reference is mandatory and travels with each derived branch. WP-9
 WP-27 rejects duplicate/non-monotonic angles and endpoints outside the measured curve. No extrapolation is allowed.
 
 ## 5. WP-27 handoff
+
+For the positive work integral, WP-97 orders the paired quasi-static points by measured angle ascending before calling WP-27. The original acquisition sequence remains traceable through the source records and sample indices. This supports an unloading acquisition whose measured angle decreases with time without reversing or fabricating the measurements. Duplicate angles remain rejected by WP-27.
 
 The adapter calls the existing WP-27 functions:
 - integrate_torque_angle for the full measured monotonic branch;
