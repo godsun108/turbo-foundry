@@ -56,6 +56,8 @@ def _utc_timestamp(value: Any, name: str) -> datetime:
         raise SchemaError(f"{name} must be ISO-8601") from exc
     if parsed.tzinfo is None or parsed.utcoffset() is None:
         raise SchemaError(f"{name} must include an explicit UTC offset")
+    if parsed.utcoffset().total_seconds() != 0:
+        raise SchemaError(f"{name} must be normalized to UTC (Z or +00:00)")
     return parsed
 
 def sha256_text(content: str) -> str:
@@ -94,13 +96,17 @@ def validate_manifest(manifest: dict[str, Any]) -> dict[str, Any]:
     raw_files = manifest.get("raw_files")
     if not isinstance(raw_files, list) or not raw_files:
         raise SchemaError("raw_files must be a non-empty list")
+    raw_names = []
     for index, item in enumerate(raw_files):
         if not isinstance(item, dict):
             raise SchemaError(f"raw_files[{index}] must be an object")
         name = _required_text(item.get("file_name"), f"raw_files[{index}].file_name")
+        raw_names.append(name)
         digest = _required_text(item.get("sha256"), f"raw_files[{index}].sha256")
         if len(digest) != 64 or any(c not in "0123456789abcdefABCDEF" for c in digest):
             raise SchemaError(f"raw_files[{index}].sha256 must be a 64-character hex digest")
+    if len(raw_names) != len(set(raw_names)):
+        raise SchemaError("raw file names must be unique")
     return {
         "schema_version": SCHEMA_VERSION,
         "campaign_id": manifest["campaign_id"],
@@ -173,7 +179,7 @@ def validate_records(rows: Iterable[dict[str, Any]], *, manifest: dict[str, Any]
         if key in unique:
             raise SchemaError(f"duplicate trial/channel/sample identity at row {row_number}")
         unique.add(key)
-        series = (record["campaign_id"], record["trial_id"], record["channel_id"])
+        series = (record["campaign_id"], record["specimen_id"], record["trial_id"], record["channel_id"])
         current = (record["timestamp_utc"], record["sample_index"])
         previous = previous_by_series.get(series)
         if previous is not None and (current[0] <= previous[0] or current[1] <= previous[1]):
