@@ -58,7 +58,7 @@ jobs:
       - name: Test C-01 barrel energy, measurement schema, and source-train validation
         run: |
           cd projects/steward-timepieces/tools
-          python3 -m unittest test_c01_barrel_data_schema.py test_c01_barrel_power.py test_c01_source_train_test_system.py -v
+          python3 -m unittest test_c01_barrel_data_schema.py test_c01_barrel_power.py test_c01_source_train_test_system.py test_c01_barrel_measurement_ingestion.py -v
       - name: Inventory optional C-01 CAD kernel availability
         run: python3 projects/steward-timepieces/tools/probe_c01_cad_kernel.py
 
