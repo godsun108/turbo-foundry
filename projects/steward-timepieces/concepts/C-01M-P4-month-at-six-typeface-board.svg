@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="760" viewBox="0 0 1500 760" role="img" aria-labelledby="title desc">
+<title id="title">STEWARD C-01M P4 Month-at-Six concept</title>
+<desc id="desc">Three typography directions for a C-01M dial with weekday and date above, three chronograph registers rearranged into an upper pair and lower center, and a dedicated month window directly below the 12-hour totalizer at six o'clock.</desc>
+<rect width="1500" height="760" fill="#f2efe7"/>
+<g font-family="Arial, Helvetica, sans-serif" text-anchor="middle" fill="#25241f">
+ <text x="750" y="48" font-size="25" letter-spacing="6">STEWARD  /  C-01M</text>
+ <text x="750" y="79" font-size="14" letter-spacing="3">P4  ·  MONTH-AT-SIX</text>
+ <text x="750" y="105" font-size="11" fill="#77736b">EXPLORATORY DIAL ARRANGEMENT  ·  NOT TO SCALE  ·  NO TYPEFACE SELECTED</text>
+ <text x="270" y="158" font-size="19" font-weight="bold">A  /  EB GARAMOND</text>
+ <text x="750" y="158" font-size="19" font-weight="bold">B  /  INTER</text>
+ <text x="1230" y="158" font-size="19" font-weight="bold">C  /  IBM PLEX SANS</text>
+ <text x="270" y="180" font-size="10" fill="#77736b">HERITAGE / EXPRESSIVE</text>
+ <text x="750" y="180" font-size="10" fill="#77736b">CONTEMPORARY / NEUTRAL</text>
+ <text x="1230" y="180" font-size="10" fill="#77736b">INSTRUMENT / TECHNICAL</text>
+</g>
+<defs><g id="p4dial">
+ <rect x="0" y="0" width="360" height="440" rx="28" fill="#e2ddcf" stroke="#56534b" stroke-width="2.5"/>
+ <rect x="10" y="10" width="340" height="420" rx="22" fill="#f8f5ed" stroke="#827d72" stroke-width="1.2"/>
+ <text x="180" y="38" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" letter-spacing="4" fill="#33312c">STEWARD</text>
+ <rect x="75" y="54" width="210" height="34" rx="3" fill="#d6d0c2" stroke="#656158"/>
+ <g fill="none" stroke="#68645b" stroke-width="1.7"><circle cx="105" cy="160" r="34"/><circle cx="255" cy="160" r="34"/><circle cx="180" cy="278" r="32"/></g>
+ <g fill="#403e38" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="9"><text x="105" y="164">RUN</text><text x="255" y="164">30 MIN</text><text x="180" y="282">12 H</text></g>
+ <circle cx="180" cy="215" r="4" fill="#383630"/>
+ <path d="M180 215L148 183 M180 215L216 232" stroke="#383630" stroke-width="2.6" stroke-linecap="round"/>
+ <path d="M180 215L180 166" stroke="#9a3330" stroke-width="1.7" stroke-linecap="round"/>
+ <rect x="105" y="337" width="150" height="34" rx="3" fill="#d6d0c2" stroke="#656158"/>
+ <path d="M90 389H270" stroke="#c9c3b7" stroke-width="1"/>
+ <text x="180" y="405" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="8" letter-spacing="2" fill="#77736b">MONTH INDICATION</text>
+</g></defs>
+<g transform="translate(90 215)"><use href="#p4dial"/><text x="180" y="76" text-anchor="middle" font-family="'EB Garamond', Georgia, serif" font-size="15" fill="#24231f">WEDNESDAY · 28</text><text x="180" y="359" text-anchor="middle" font-family="'EB Garamond', Georgia, serif" font-size="17" fill="#24231f">SEPTEMBER</text></g>
+<g transform="translate(570 215)"><use href="#p4dial"/><text x="180" y="76" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="15" fill="#24231f">WEDNESDAY · 28</text><text x="180" y="359" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="17" fill="#24231f">SEPTEMBER</text></g>
+<g transform="translate(1050 215)"><use href="#p4dial"/><text x="180" y="76" text-anchor="middle" font-family="'IBM Plex Sans', Arial, sans-serif" font-size="15" fill="#24231f">WEDNESDAY · 28</text><text x="180" y="359" text-anchor="middle" font-family="'IBM Plex Sans', Arial, sans-serif" font-size="17" fill="#24231f">SEPTEMBER</text></g>
+<g font-family="Arial, Helvetica, sans-serif" text-anchor="middle" fill="#625e56">
+ <text x="750" y="690" font-size="12">Month aperture sits below the 12-hour chronograph totalizer, on the six-o'clock axis.</text>
+ <text x="750" y="713" font-size="10">Register positions are rearranged for this concept; movement compatibility, hand clearance, text fit, and service access are unverified.</text>
+ <text x="750" y="735" font-size="10">SVG font-family declarations are not embedded font files; renderer fallback may change actual appearance.</text>
+</g></svg>
