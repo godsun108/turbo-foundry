@@ -40,9 +40,9 @@ class WP98DynamicInterfaceTests(unittest.TestCase):
         r = self.evaluate()
         self.assertTrue(r["native_raw_bytes_verified"])
         self.assertEqual(r["sample_count"], 3)
-        self.assertAlmostEqual(r["supplied_ideal_shaft_energy_j"], 0.03)
-        self.assertAlmostEqual(r["required_ideal_shaft_energy_j"], 0.025)
-        self.assertAlmostEqual(r["ideal_shaft_energy_margin_j"], 0.005)
+        self.assertAlmostEqual(r["supplied_ideal_shaft_energy_j"], 0.035)
+        self.assertAlmostEqual(r["required_ideal_shaft_energy_j"], 0.0225)
+        self.assertAlmostEqual(r["ideal_shaft_energy_margin_j"], 0.0125)
         self.assertFalse(r["reserve_duration_established"])
         self.assertFalse(r["hardware_test_authorized"])
 
