@@ -12,8 +12,7 @@ REQUIRED_FALSE_FLAGS = {
     "component_axis_crosswalk_complete", "arbor_support_crosswalk_complete",
     "cad_bore_handoff_complete", "physical_coordinates_approved",
     "m0_realization_approved", "axial_stack_approved",
-    "month_scope_decided", "dimensioned_assembly_validated",
-    "manufacturing_release",
+    "dimensioned_assembly_validated", "manufacturing_release",
 }
 
 class RegisterReconciliationError(ValueError):
@@ -51,20 +50,23 @@ def validate_register(data: dict) -> list[str]:
     conflicts = data.get("scope_conflicts")
     if not isinstance(conflicts, list) or not any(
         x.get("id") == "SCOPE-MONTH-001" and
-        x.get("status") == "HOLD_DECISION_REQUIRED" and
-        x.get("decision") is None and x.get("authorized_by") is None
+        x.get("status") == "DECIDED_EXCLUDED_FROM_C01" and
+        x.get("decision") == "No month window or twelve-position month indication in C-01; month indication remains assigned to separate LUNAR design." and
+        bool(x.get("authorized_by")) and bool(x.get("approval_evidence"))
         for x in conflicts if isinstance(x, dict)
     ):
-        raise RegisterReconciliationError("month-scope conflict must remain on hold")
+        raise RegisterReconciliationError("C-01 month exclusion decision must be explicit and evidenced")
     flags = data.get("release_flags")
     if not isinstance(flags, dict) or any(flags.get(k) is not False for k in REQUIRED_FALSE_FLAGS):
-        raise RegisterReconciliationError("all geometry and release gates must remain false")
+        raise RegisterReconciliationError("geometry and manufacturing release gates must remain false")
+    if flags.get("month_scope_decided") is not True:
+        raise RegisterReconciliationError("recorded month-scope decision flag must be true")
     return [
         "schema_and_document_identity_valid",
         "source_authority_coverage_complete",
         "traceability_chain_preserved",
         "unresolved_geometry_remains_null",
-        "month_scope_conflict_held",
+        "month_scope_excluded_from_c01_with_authority",
         "no_geometry_or_manufacturing_release_claimed",
     ]
 
