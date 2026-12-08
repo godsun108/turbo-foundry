@@ -57,3 +57,22 @@ jobs:
           python3 report_c01_wp72r.py
       - name: Inventory optional C-01 CAD kernel availability
         run: python3 projects/steward-timepieces/tools/probe_c01_cad_kernel.py
+
+  c01-cad-kernel:
+    name: C-01 OpenCascade kernel acceptance
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install isolated OpenCascade Python bindings
+        run: |
+          python -m venv .venv-cad
+          . .venv-cad/bin/activate
+          python -m pip install --upgrade pip
+          python -m pip install cadquery-ocp
+      - name: Verify Boolean operations and STEP round trip
+        run: |
+          . .venv-cad/bin/activate
+          python projects/steward-timepieces/tools/c01_ocp_kernel_acceptance.py
