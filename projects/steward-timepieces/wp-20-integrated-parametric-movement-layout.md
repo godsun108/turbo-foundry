@@ -1,7 +1,7 @@
 # STEWARD C-01 — WP-20 Integrated Parametric Movement Layout
 
 **Document ID:** C01-WP-20  
-**Revision:** 0.6  
+**Revision:** 0.7  
 **Status:** Integrated functional layout baseline; physical geometry remains open  
 **Branch:** `steward/c-01-movement-foundation`  
 **Predecessors:** WP-14 through WP-19 and the existing dial, datum and packaging studies  
@@ -30,7 +30,7 @@ The functional indication baseline includes:
 
 The design frequency target carried from prior work is 4 Hz / 28,800 vph. The 60–70 hour reserve remains an aspiration, not a demonstrated result. Neither value is converted into geometry by WP-20.
 
-**Scope update (Rev 0.2):** the C-01 component/display baseline now includes a twelve-position month indication with preferred month-name window. WP-68 controls common-envelope dial-side and movement integration; WP-13 month indication design basis and WP-14 calendar trade study govern mechanism alternatives. The executable functional register has now been extended with separate `month_indexing`, `month_display` and `month_corrector` roles, plus candidate-event, indication, external-control and correction interfaces. It also publishes a DISP-01 through DISP-08 display inventory, the WP-68 D/E/F common-envelope dial candidate set, and the WP-14 Calendar A/B/C architecture work allocation. The model includes a normalized qualitative indication-zone map for D/E/F and an executable six-combination D/E/F × Calendar A/B comparison. Each combination carries the same ten evidence criteria and is explicitly not evaluable until the common envelope and source-controlled component geometry are available. No numeric scores, rankings, winners, or selections are generated. Candidate status remains explicitly unselected in the executable baseline. The physical month-boundary source remains unresolved; no annual-program or manual-drive architecture is selected. See WP-68 Rev 0.2 for the controlling integration study.
+**Scope correction (Rev 0.7 / WP-78):** C-01's functional display baseline is hours/minutes, continuous running seconds, central chronograph seconds, 30-minute and 12-hour chronograph totalizers, weekday, and day-of-month (1–31). C-01 has no month window, month indication, month-indexing mechanism, month corrector, or month-related CAD reservation. The month indication remains assigned to the separate LUNAR design. Earlier WP-20 Rev 0.2–0.6 month-related extensions are superseded for active C-01 engineering and are retained only in revision history. The active executable register and regression tests enforce weekday/date-only scope.
 
 ## 3. Integrated subsystem register
 
@@ -44,7 +44,7 @@ The design frequency target carried from prior work is 4 Hz / 28,800 vph. The 60
 | Chronograph drive | Source take-off, reduction train, clutch | Source axis, clutch orientation and mesh geometry |
 | Chronograph control | Start/stop/reset, brake, reset hammers/hearts | Lever sweep, spring reservations, pusher interface |
 | Chronograph indications | Central seconds, 30-minute, 12-hour counters | Counter axes, indexing architecture, hand/scale envelopes |
-| Calendar | Drive, weekday and date displays | Disc diameters, jumpers, changeover and corrector paths |
+| Calendar | Drive, weekday and date displays | Weekday/date disc geometry, jumpers, daily changeover and correction paths |
 | Structure | Main plate and bridges | Datum, bearing locations, stiffness, screws and assembly order |
 | Case interface | Stem, supports, pushers and caseback envelope | Case geometry, stem height, pusher axes, casing clearances |
 
@@ -174,7 +174,7 @@ The next physical layout cannot be responsibly dimensioned until the following a
 4. Actual source arbor speed and measured torque margin for the chronograph.
 5. Selected gear system, module, tooth counts, profile and manufacturing constraints.
 6. Clutch and control architecture, including lever/hammer swept envelopes.
-7. Calendar disc diameters, indexing loads and corrector arrangement.
+7. Weekday/date display disc geometry, indexing loads and correction arrangement.
 8. Balance/escapement and automatic winding component geometry.
 9. Bearing, pivot, bridge, screw, tolerance and service-access requirements.
 
@@ -188,7 +188,9 @@ No values are assumed in place of these inputs.
 | 0.2 | 2026-11-29 | Aligns display scope with WP-68 month indication; executable register extension remains open | Preliminary; review required |
 | 0.3 | 2026-11-29 | Adds month indexing, display and correction roles and eight-indication inventory to executable baseline | Preliminary; review required |
 | 0.4 | 2026-11-29 | Encodes WP-68 D/E/F dial candidates and WP-14 Calendar A/B/C work allocation | Preliminary; review required |
-| 0.5 | 2026-11-29 | Adds normalized D/E/F indication zones and role coverage | Preliminary; review required |\n| 0.6 | 2026-11-29 | Adds six-combination common-envelope matrix and ten evidence-gated comparison criteria; no ranking or physical selection | Preliminary; review required |
+| 0.5 | 2026-11-29 | Adds normalized D/E/F indication zones and role coverage | Superseded for active C-01 month scope |
+| 0.6 | 2026-11-29 | Adds six-combination common-envelope matrix and ten evidence-gated comparison criteria; no ranking or physical selection | Superseded for active C-01 month scope |
+| 0.7 | 2026-12-08 | Removes month indication from active C-01 register and handoff; weekday/date only per WP-78 | Preliminary; review required |
 
 ## 11. Current decision status
 
@@ -198,7 +200,7 @@ No values are assumed in place of these inputs.
 - Horizontal/lateral, vertical/coaxial and hybrid packaging: **open**.
 - Chronograph take-off and clutch: **open**.
 - Gear train and arbor coordinates: **open**.
-- Month indication is in display scope; mechanism and physical layout remain open.
+- Month indication and month window are excluded from C-01; LUNAR is separate.
 - Case/movement envelope and axial datum: **open**.
 - Dimensioned CAD and physical fit: **not established**.
 

@@ -1,7 +1,7 @@
 # WP-73 — Prototype-First C-01 Caliber and Component Strategy
 
 **Document ID:** C01-WP-73  
-**Revision:** 0.1  
+**Revision:** 0.2  
 **Status:** Proposed engineering work package; architecture and component choices not selected  
 **Program:** STEWARD C-01  
 **Branch:** `steward/smep-001-integration-escapement-explorer-v1`  
@@ -12,7 +12,7 @@
 
 Convert the existing C-01 engineering foundation into a staged, prototype-first development program. Reduce time to the first physical STEWARD movement without duplicating existing subsystem work or weakening C-01's automatic chronograph-first identity.
 
-WP-73 does not create a second movement architecture. WP-13 remains the complete C-01 integration authority; WP-20 remains the integrated functional-layout register; subsystem work packages remain authoritative for their respective engineering domains.
+WP-73 does not create a second movement architecture. WP-20 remains the integrated functional-layout register; WP-07/WP-12 remain the weekday/date calendar authorities; subsystem work packages remain authoritative for their respective engineering domains. Month indication is outside C-01 scope under WP-78 and remains assigned to LUNAR.
 
 The strategy separates early proof of the movement core from later integration of automatic winding, chronograph, and calendar loads. This permits physical learning to begin before every complication is complete.
 
@@ -23,7 +23,7 @@ C-01 remains an automatic mechanical chronograph with:
 - separate continuous running seconds;
 - central chronograph seconds;
 - 30-minute and 12-hour chronograph totalizers;
-- weekday, date, and twelve-position month indication.
+- weekday and day-of-month (1–31); no month window or month indication.
 
 The proposed 4 Hz frequency, 60–70 hour power reserve, and -4/+6 seconds-per-day rate goal remain targets or aspirations as recorded in the controlling documents; WP-73 does not promote them to verified results.
 
@@ -51,12 +51,12 @@ A manually wound test configuration may be evaluated as a schedule-saving way to
 
 ### P1 — C-01 integrated prototype
 
-Purpose: integrate the C-01 automatic-winding system, chronograph, calendar, month indication, and final package interfaces around the proven movement core.
+Purpose: integrate the C-01 automatic-winding system, chronograph, weekday/date calendar, and final package interfaces around the proven movement core.
 
 P1 shall evaluate:
 - automatic winding and stored-energy replenishment;
 - chronograph start, stop, reset, and all required indications;
-- weekday/date/month transitions and correction safety;
+- weekday/date transitions and correction safety;
 - simultaneous complication loads and rate/amplitude changes;
 - complete movement packaging, tolerance stack, assembly sequence, and serviceability.
 
@@ -94,7 +94,7 @@ Run the following workstreams in parallel, with integration gates where their in
 - **Energy:** obtain or measure representative mainspring/barrel torque-angle data; establish a common-boundary energy budget and reserve test method.
 - **Automatic winding:** define rotor, support, transmission, direction selection, slipping protection, and barrel interface without blocking isolated P0 core testing.
 - **Chronograph:** advance the WP-69 candidate only after source-arbor identity, display convention, geometry, coupling, control, reset, and load assumptions are resolved.
-- **Calendar:** continue weekday/date/month mechanism architecture and correction-safety work under WP-12/WP-13/WP-14.
+- **Calendar:** continue weekday/date mechanism architecture and correction-safety work under WP-07/WP-12; month indication is excluded from C-01 and remains a separate LUNAR design.
 - **Package and structure:** establish controlled datums and a common envelope before asserting physical fit.
 - **Verification and manufacturing:** define prototype drawings, inspection points, assembly sequence, test fixtures, and traceable acceptance records.
 
@@ -111,7 +111,7 @@ Each workstream shall publish its inputs, outputs, interface dependencies, evide
 7. Prototype bill of materials with evidence and estimate sources.
 8. Assembly, lubrication, adjustment, and inspection plan.
 9. Instrumented P0 verification protocol.
-10. P1 integration plan covering automatic winding, chronograph, calendar, and month indication.
+10. P1 integration plan covering automatic winding, chronograph, and weekday/date calendar.
 
 ## 7. Evidence gates
 
