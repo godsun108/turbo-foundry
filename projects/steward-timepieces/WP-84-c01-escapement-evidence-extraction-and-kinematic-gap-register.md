@@ -42,9 +42,9 @@ Relevant pages:
 | Guide identity | Component | Evidence | Kinematic status |
 |---|---|---|---|
 | A | Intermediate wheel | Functional description in WP-82/WP-83 source extraction | Exact tooth count and event role not closed |
-| B | Double coaxial wheel assembly | Functional description identifies a compound/coaxial assembly | Do not model as one equivalent wheel |
-| C | Escape pinion within B | Functional description identifies the pinion-side impulse path | Tooth/leaf count not established by the reviewed guide text |
-| D | Escape wheel within B | Functional description identifies the escape-wheel-side impulse path | Eight-tooth evidence recorded below |
+| B | Double coaxial wheel assembly | Omega states pinion C is solidary with escape wheel D | One rigid-body rotation; separate contact paths |
+| C | Escape pinion within B | Functional description; solidary with D | Shared angular velocity with D; own tooth/leaf count unresolved |
+| D | Escape wheel within B | Functional description; solidary with C | Shared angular velocity with C; eight-tooth evidence recorded below |
 | E | Pallet fork | Functional description and parts list identify pallet fork, spare part 2500 40.010 | Geometry and contact sequence not dimensionally extracted |
 | F, G, H | Ruby pallet stones | Functional description identifies three distinct stones | Individual surface geometry and motion not extracted |
 | J | Ruby impulse stone | Functional description identifies escape-wheel-side impulse recipient | Contact geometry not extracted |
@@ -88,7 +88,7 @@ WP-83's source-backed functional description remains:
 - one balance direction: entry-side release followed by impulse through escape wheel D to impulse stone J / balance roller K;
 - opposite balance direction: exit-side release followed by impulse from pinion C through lever impulse stone G.
 
-The two impulse paths must remain distinct in the event register. The presence of a compound coaxial assembly does not establish equal angular displacement, equal event count, or equal speed for C and D.
+The two impulse paths must remain distinct in the event register, but C and D are solidary parts of B and share the same angular velocity and angular displacement (with a fixed, as-yet-unmeasured phase offset). Their tooth pitches, contact functions and contact-event identities differ; they are not independently rotating wheels.
 
 ### 3.5 Service and measurement implications
 
@@ -188,4 +188,4 @@ WP-25 may then represent the actual arbor/gear topology and compound relationshi
 WP-84 improves the Omega 2500A evidence register and establishes an explicit eight-tooth fact for escape wheel D. It does not close the pinion C tooth count, the per-wheel event convention, the Swiss-lever reference geometry, or any wheel speed. No escapement is selected.
 
 **C-01 remains chronograph + weekday + date only. No month indication. No CAD release, procurement, fabrication, assembly, merge or deployment is authorized.**
-\n\n## 11. WP-86 correction — rigid-body relationship\n\nOmega Technical Guide TG-19-C-001-FDE, page 7, explicitly states that escape pinion C is solidary with escape wheel D within double Co-Axial wheel B. They therefore share angular velocity and unwrapped angular displacement. Their distinct impulse/contact paths must still be tracked separately. WP-86 supersedes any earlier language that implied independent rotation or separate RPM calculations for C and D. No numerical speed is inferred.\n
+\n\n## 11. WP-86 correction — rigid-body relationship\n\nOmega Technical Guide TG-19-C-001-FDE, page 7, explicitly states that escape pinion C is solidary with escape wheel D within double Co-Axial wheel B. They therefore share angular velocity and unwrapped angular displacement. Their distinct impulse/contact paths must still be tracked separately. WP-86 supersedes any earlier language that implied independent rotation or separate RPM calculations for C and D. No numerical speed is inferred.\n\n\n## 12. WP-86/WP-87 source and rigid-body corrections\n\nOmega Technical Guide TG-19-C-001-FDE, printed page 7, explicitly states that double Co-Axial wheel B comprises pinion C solidary with escape wheel D. C and D are therefore one rigid rotating assembly and must not be assigned separate arbors or separate RPM values. Retain separate C-side and D-side contact identities.\n\nThe generic clockwise/counter-clockwise Co-Axial event figures belong to George Daniels' *All in Good Time*, figures 5a–5d, not Omega guide pages 8–9. Those Omega pages contain lubrication instructions. The generic sequence is not an Omega 2500A-specific dynamic trace. WP-86 and WP-87 supersede any earlier attribution to Omega-specific figures or any model of C and D as independently rotating wheels.\n
