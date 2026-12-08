@@ -41,7 +41,7 @@ The software calendar models may accept a supplied month length to test shorter-
 
 ## 3. Functional interface contract
 
-The active C-01 integrated-layout graph contains only these calendar relationships:
+The active executable C-01 integrated-layout graph currently contains only the two calendar indication edges below. Correction and dial-aperture contracts are required closure obligations, not claims that their physical interfaces are already modeled or selected:
 
 | Interface | From → To | Required closure evidence |
 |---|---|---|
