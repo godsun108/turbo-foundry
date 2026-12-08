@@ -37,9 +37,6 @@ COMPONENTS = [
     ("calendar_drive", "calendar drive and indexing works", "calendar"),
     ("weekday_display", "weekday disc/window and jumper interface", "calendar"),
     ("date_display", "day-of-month disc/window and jumper interface", "calendar"),
-    ("month_indexing", "twelve-state month indexing mechanism; physical event source unresolved", "calendar"),
-    ("month_display", "twelve-position month disc/ring and month-name window", "calendar"),
-    ("month_corrector", "independent month correction control and safe-state interface", "calendar_control"),
     ("main_plate", "main plate structural and bearing datum", "structure"),
     ("bridges", "bridge and cock structural envelopes", "structure"),
     ("case_interface", "stem, casing supports, pushers and caseback envelope", "case"),
@@ -69,10 +66,6 @@ INTERFACES = [
     ("center_wheel", "calendar_drive", "candidate_energy", "calendar take-off TBD"),
     ("calendar_drive", "weekday_display", "indication", "weekday indexing interface TBD"),
     ("calendar_drive", "date_display", "indication", "date indexing interface TBD"),
-    ("calendar_drive", "month_indexing", "candidate_event", "candidate month-boundary input only; verified physical source and phase unresolved"),
-    ("month_indexing", "month_display", "indication", "one accepted index event advances one of twelve month states; physical geometry TBD"),
-    ("case_interface", "month_corrector", "control", "external correction input; control location/travel/force TBD"),
-    ("month_corrector", "month_indexing", "correction", "independent correction; safe mechanical permission state and interlock TBD"),
 ]
 
 DISPLAY_ALTERNATIVES = {
@@ -92,15 +85,15 @@ DISPLAY_ALTERNATIVES = {
 
 COMMON_ENVELOPE_DISPLAY_CANDIDATES = {
     "D": {
-        "description": "Inherited square-display topology with a reserved month-name zone; month aperture remains unlocated.",
+        "description": "Inherited square-display topology with paired weekday/date indication; aperture remains unlocated.",
         "status": "candidate_not_selected",
     },
     "E": {
-        "description": "Upper calendar band for weekday, date and month; aperture and subdial clearances unverified.",
+        "description": "Upper calendar band for weekday and date; aperture and subdial clearances unverified.",
         "status": "candidate_not_selected",
     },
     "F": {
-        "description": "Split calendar perimeter with month-window location deferred to common-envelope review.",
+        "description": "Split weekday/date calendar perimeter; exact window location deferred to common-envelope review.",
         "status": "candidate_not_selected",
     },
 }
@@ -114,7 +107,6 @@ COMMON_ENVELOPE_DISPLAY_ZONES = {
         "running_seconds": "lower_left",
         "weekday_display": "upper_right_calendar_cluster",
         "date_display": "upper_right_calendar_cluster",
-        "month_display": "upper_perimeter_reserved",
         "status": "normalized_concept_only",
     },
     "E": {
@@ -125,7 +117,6 @@ COMMON_ENVELOPE_DISPLAY_ZONES = {
         "running_seconds": "lower_left",
         "weekday_display": "upper_calendar_band",
         "date_display": "upper_calendar_band",
-        "month_display": "upper_calendar_band",
         "status": "normalized_concept_only",
     },
     "F": {
@@ -136,26 +127,7 @@ COMMON_ENVELOPE_DISPLAY_ZONES = {
         "running_seconds": "lower_left",
         "weekday_display": "upper_right_calendar_cluster",
         "date_display": "upper_right_calendar_cluster",
-        "month_display": "perimeter_zone_deferred",
         "status": "normalized_concept_only",
-    },
-}
-
-CALENDAR_ARCHITECTURE_CANDIDATES = {
-    "A": {
-        "description": "Twelve-position month indicator with manually commanded monthly advance; low-complexity reference.",
-        "role": "reference",
-        "status": "candidate_not_selected",
-    },
-    "B": {
-        "description": "Annual-calendar program controlling month lengths and month advance; preferred development challenger.",
-        "role": "development_challenger",
-        "status": "candidate_not_selected",
-    },
-    "C": {
-        "description": "Perpetual-calendar program; bounded feasibility only, not a baseline development path.",
-        "role": "bounded_feasibility",
-        "status": "candidate_not_selected",
     },
 }
 
@@ -167,7 +139,7 @@ COMMON_ENVELOPE_COMPARISON_CRITERIA = [
     },
     {
         "id": "CR-02",
-        "name": "Weekday, date and month legibility",
+        "name": "Weekday and date legibility",
         "required_evidence": "Controlled aperture/character requirements; viewing assessment; indexing and display review",
     },
     {
@@ -182,8 +154,8 @@ COMMON_ENVELOPE_COMPARISON_CRITERIA = [
     },
     {
         "id": "CR-05",
-        "name": "Calendar event correctness and month-boundary source",
-        "required_evidence": "Explicit month transition source; state/event model; month-end and correction tests",
+        "name": "Weekday/date progression and shorter-month correction",
+        "required_evidence": "Seven-state weekday cycle, 31-position date cycle, manual shorter-month correction procedure and correction tests",
     },
     {
         "id": "CR-06",
@@ -214,14 +186,12 @@ COMMON_ENVELOPE_COMPARISON_CRITERIA = [
 
 
 def build_common_envelope_comparison() -> dict[str, Any]:
-    """Return the six D/E/F × Calendar A/B comparisons without false scoring."""
+    """Return D/E/F weekday-date display comparisons without false scoring."""
     combinations = []
     for display_id in ("D", "E", "F"):
-        for calendar_id in ("A", "B"):
-            combinations.append({
-                "id": f"{display_id}-{calendar_id}",
+        combinations.append({
+                "id": display_id,
                 "display_candidate": display_id,
-                "calendar_candidate": calendar_id,
                 "candidate_status": "candidate_not_selected",
                 "evaluation_status": "not_evaluable_without_controlled_envelope",
                 "criteria": [
@@ -245,8 +215,8 @@ def build_common_envelope_comparison() -> dict[str, Any]:
             })
     return {
         "schema": "steward.c01.common-envelope-comparison.v1",
-        "status": "evidence-gated comparison matrix; no candidate evaluated or selected",
-        "combination_count": len(combinations),
+        "status": "evidence-gated weekday/date display comparison; no candidate evaluated or selected",
+        "candidate_count": len(combinations),
         "criterion_count": len(COMMON_ENVELOPE_COMPARISON_CRITERIA),
         "scoring": "prohibited_until_controlled_geometry_and_evidence_exist",
         "combinations": combinations,
@@ -297,7 +267,6 @@ def build_baseline() -> dict[str, Any]:
         "display_alternatives": DISPLAY_ALTERNATIVES,
         "common_envelope_display_candidates": COMMON_ENVELOPE_DISPLAY_CANDIDATES,
         "common_envelope_display_zones": COMMON_ENVELOPE_DISPLAY_ZONES,
-        "calendar_architecture_candidates": CALENDAR_ARCHITECTURE_CANDIDATES,
         "common_envelope_comparison": build_common_envelope_comparison(),
         "packaging_families": PACKAGING_FAMILIES,
         "display_inventory": [
@@ -308,7 +277,6 @@ def build_baseline() -> dict[str, Any]:
             {"id": "DISP-05", "component": "running_seconds", "function": "continuous running seconds", "priority": "desired"},
             {"id": "DISP-06", "component": "weekday_display", "function": "weekday", "priority": "must"},
             {"id": "DISP-07", "component": "date_display", "function": "day of month 1-31", "priority": "must"},
-            {"id": "DISP-08", "component": "month_display", "function": "twelve-position month name", "priority": "must"},
         ],
         "open_decisions": [
             "chronograph take-off: fourth-wheel/seconds arbor or dedicated drive",
@@ -316,10 +284,6 @@ def build_baseline() -> dict[str, Any]:
             "control: column wheel or cam/lever",
             "30-minute and 12-hour totalizers: continuous or jumping",
             "legacy dial arrangement A/B/C remains a source-study alternative; WP-68 common-envelope layouts D/E/F are the current comparison set",
-            "month indexing architecture: manual monthly correction reference versus annual-program challenger; no selection",
-            "month boundary event source and phase: unresolved; a generic 31-day date-wheel rollover is not sufficient",
-            "month display form: disc versus ring; aperture and label geometry TBD",
-            "month correction control and safe-setting interlock: TBD",
             "case/movement envelope, axial datum and plate/bridge split",
         ],
     }
