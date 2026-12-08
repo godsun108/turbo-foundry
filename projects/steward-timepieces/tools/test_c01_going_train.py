@@ -3,8 +3,8 @@ import unittest
 from fractions import Fraction
 
 from c01_going_train import (
-    compare_escapement_frequency, evaluate_outputs, evaluate_path,
-    target_speed_rpm, validate_train,
+    compare_escapement_frequency, compare_wheel_advancement_rate,
+    evaluate_outputs, evaluate_path, target_speed_rpm, validate_train,
 )
 
 
@@ -86,6 +86,31 @@ class GoingTrainTests(unittest.TestCase):
     def test_conditional_escapement_relationship(self):
         result = compare_escapement_frequency(4, 2, 15, 15)
         self.assertEqual(result["conditional_escape_wheel_speed_rpm"], "32")
+
+    def test_general_wheel_advancement_rate_is_exact(self):
+        result = compare_wheel_advancement_rate("4", 2, 15)
+        self.assertEqual(result["wheel_advancement_events_per_second"], "8")
+        self.assertEqual(result["conditional_wheel_speed_rpm"], "32")
+
+    def test_general_event_model_does_not_assume_tooth_count(self):
+        result = compare_wheel_advancement_rate("4", 2, 20)
+        self.assertEqual(result["conditional_wheel_speed_rpm"], "24")
+        self.assertNotIn("escape_wheel_teeth", result)
+
+    def test_general_event_model_supports_rational_frequency(self):
+        result = compare_wheel_advancement_rate("7/2", 2, 14)
+        self.assertEqual(result["conditional_wheel_speed_rpm"], "30")
+
+    def test_general_event_model_rejects_invalid_counts(self):
+        for events_per_cycle, events_per_revolution in (
+            (0, 10), (2, 0), (1.5, 10), (2, True), (-1, 10)
+        ):
+            with self.subTest(events_per_cycle=events_per_cycle,
+                              events_per_revolution=events_per_revolution):
+                with self.assertRaises(ValueError):
+                    compare_wheel_advancement_rate(
+                        4, events_per_cycle, events_per_revolution
+                    )
 
     def test_escape_wheel_speed_requires_event_definition(self):
         with self.assertRaises(ValueError):
