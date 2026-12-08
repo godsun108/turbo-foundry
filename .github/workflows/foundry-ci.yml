@@ -76,3 +76,8 @@ jobs:
         run: |
           . .venv-cad/bin/activate
           python projects/steward-timepieces/tools/c01_ocp_kernel_acceptance.py
+      - name: Convert actual WP-72L profiles into valid OpenCascade faces
+        run: |
+          . .venv-cad/bin/activate
+          cd projects/steward-timepieces/tools
+          python c01_wp72_ocp_profile_acceptance.py
