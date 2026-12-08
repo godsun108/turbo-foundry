@@ -61,7 +61,7 @@ class WP97IngestionTests(unittest.TestCase):
             "raw_file_name": "synthetic-native.bin", "manifest": manifest,
             "angle_channel_id": angle_id, "torque_channel_id": torque_id,
             "operating_windows": {
-                "trial-01|LOADING|state-01": {
+                "SYN-CAMPAIGN|SYN-SPECIMEN|trial-01|LOADING|state-01|barrel-arbor-plane": {
                     "start_angle_rad": 0.0, "end_angle_rad": 2.0,
                     "approval_reference": "synthetic-review-record",
                 }
@@ -87,7 +87,7 @@ class WP97IngestionTests(unittest.TestCase):
 
     def test_missing_window_approval_reference_rejected(self):
         with self.assertRaises(IngestionError):
-            self.call(operating_windows={"trial-01|LOADING|state-01": {
+            self.call(operating_windows={"SYN-CAMPAIGN|SYN-SPECIMEN|trial-01|LOADING|state-01|barrel-arbor-plane": {
                 "start_angle_rad": 0, "end_angle_rad": 2}})
 
     def test_expired_calibration_rejected_for_measured_data(self):
