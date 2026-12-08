@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0",
   "document_id": "C01-WP-77",
-  "revision": "0.1",
-  "status": "reconciliation_specification_geometry_unreleased",
+  "revision": "0.2",
+  "status": "month_scope_decided_geometry_unreleased",
   "source_authorities": [
     {
       "document_id": "C01-WP-20",
@@ -94,7 +94,7 @@
     {
       "id": "SCOPE-MONTH-001",
       "subject": "twelve_position_month_indication",
-      "status": "HOLD_DECISION_REQUIRED",
+      "status": "DECIDED_EXCLUDED_FROM_C01",
       "conflicting_sources": [
         {
           "document_id": "C01-WP-20",
@@ -117,9 +117,9 @@
           "position": "included_in_stated_c01_baseline"
         }
       ],
-      "decision": null,
-      "authorized_by": null,
-      "approval_evidence": null,
+      "decision": "No month window or twelve-position month indication in C-01; month indication remains assigned to separate LUNAR design.",
+      "authorized_by": "User/design authority direction in conversation, 2026-12-08",
+      "approval_evidence": "Explicit instruction: No month window on C-01.",
       "downstream_revisions_required": true
     }
   ],
@@ -130,7 +130,7 @@
     "physical_coordinates_approved": false,
     "m0_realization_approved": false,
     "axial_stack_approved": false,
-    "month_scope_decided": false,
+    "month_scope_decided": true,
     "dimensioned_assembly_validated": false,
     "manufacturing_release": false
   }
