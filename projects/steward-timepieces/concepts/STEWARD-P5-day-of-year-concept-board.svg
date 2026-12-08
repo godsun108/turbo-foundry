@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="760" viewBox="0 0 1500 760" role="img" aria-labelledby="title desc">
+<title id="title">STEWARD ordinal calendar P5 concept board</title>
+<desc id="desc">Three speculative mechanical watch dial presentations for day-of-year: a three-digit aperture, a pointer around a 1-to-365 scale, and a dedicated ordinal subdial. Leap-day behavior is not mechanically resolved.</desc>
+<rect width="1500" height="760" fill="#f2efe7"/>
+<g font-family="Arial, Helvetica, sans-serif" text-anchor="middle" fill="#25241f">
+ <text x="750" y="48" font-size="25" letter-spacing="6">STEWARD  /  CALENDAR STUDIES</text>
+ <text x="750" y="80" font-size="15" letter-spacing="3">P5  ·  DAY OF THE YEAR</text>
+ <text x="750" y="106" font-size="11" fill="#77736b">ORDINAL CALENDAR  ·  EXPLORATORY CONCEPTS  ·  NOT TO SCALE</text>
+ <text x="270" y="158" font-size="19" font-weight="bold">P5-A  /  APERTURE</text>
+ <text x="750" y="158" font-size="19" font-weight="bold">P5-B  /  PERIPHERAL POINTER</text>
+ <text x="1230" y="158" font-size="19" font-weight="bold">P5-C  /  SUBDIAL</text>
+ <text x="270" y="180" font-size="10" fill="#77736b">DIRECT NUMERIC READING</text>
+ <text x="750" y="180" font-size="10" fill="#77736b">ANNUAL PROGRESSION</text>
+ <text x="1230" y="180" font-size="10" fill="#77736b">DEDICATED COMPLICATION</text>
+</g>
+<defs><g id="case">
+ <circle cx="0" cy="0" r="190" fill="#e2ddcf" stroke="#56534b" stroke-width="3"/>
+ <circle cx="0" cy="0" r="178" fill="#f8f5ed" stroke="#827d72" stroke-width="1.5"/>
+ <circle cx="0" cy="0" r="157" fill="none" stroke="#c9c3b7" stroke-width="1"/>
+ <text x="0" y="-118" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="14" letter-spacing="4" fill="#33312c">STEWARD</text>
+ <path d="M-80 25H80 M0 -55V105" stroke="#d5d0c5" stroke-width="1"/>
+ <circle cx="0" cy="0" r="4" fill="#383630"/>
+ <path d="M0 0L-55 -75 M0 0L65 40" stroke="#383630" stroke-width="3" stroke-linecap="round"/>
+</g></defs>
+<!-- P5-A -->
+<g transform="translate(270 405)"><use href="#case"/>
+ <rect x="-57" y="55" width="114" height="48" rx="4" fill="#d6d0c2" stroke="#656158" stroke-width="1.5"/>
+ <text x="0" y="88" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="27" fill="#24231f">342</text>
+ <text x="0" y="126" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="9" letter-spacing="2" fill="#77736b">DAY OF YEAR</text>
+</g>
+<!-- P5-B -->
+<g transform="translate(750 405)"><use href="#case"/>
+ <circle cx="0" cy="0" r="145" fill="none" stroke="#68645b" stroke-width="2"/>
+ <g stroke="#68645b" stroke-width="2"><path d="M0 -145V-133 M72 -126L66 -116 M126 -72L116 -66 M145 0H133 M126 72L116 66 M72 126L66 116 M0 145V133 M-72 126L-66 116 M-126 72L-116 66 M-145 0H-133 M-126 -72L-116 -66 M-72 -126L-66 -116"/></g>
+ <g font-family="Arial, Helvetica, sans-serif" font-size="10" fill="#514d45" text-anchor="middle"><text x="0" y="-151">1</text><text x="151" y="4">91</text><text x="0" y="164">183</text><text x="-158" y="4">274</text><text x="0" y="22" font-size="20">342</text><text x="0" y="40" font-size="8" letter-spacing="1">DAY</text></g>
+ <path d="M0 -105L-7 -122L7 -122Z" fill="#9a3330"/>
+</g>
+<!-- P5-C -->
+<g transform="translate(1230 405)"><use href="#case"/>
+ <circle cx="0" cy="20" r="68" fill="#eee9df" stroke="#68645b" stroke-width="1.8"/>
+ <circle cx="0" cy="20" r="54" fill="none" stroke="#c9c3b7"/>
+ <path d="M0 20L30 -25" stroke="#9a3330" stroke-width="3" stroke-linecap="round"/>
+ <circle cx="0" cy="20" r="3" fill="#383630"/>
+ <text x="0" y="27" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="18" fill="#24231f">342</text>
+ <text x="0" y="108" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="9" letter-spacing="2" fill="#77736b">OF 365</text>
+</g>
+<g font-family="Arial, Helvetica, sans-serif" text-anchor="middle" fill="#625e56">
+ <text x="750" y="665" font-size="12">Leap-year policy is intentionally unresolved: 365-day cycle, 366-position cycle, or wearer correction.</text>
+ <text x="750" y="690" font-size="10">All three concepts are display studies only. No calendar cam, gearing, drive, correction, or perpetual-calendar mechanism is selected.</text>
+ <text x="750" y="715" font-size="10">Example 342 is illustrative; it does not represent the current date.</text>
+</g></svg>

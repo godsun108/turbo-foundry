@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1320" viewBox="0 0 1800 1320" role="img" aria-labelledby="title desc">
+<title id="title">STEWARD C-01M typeface family specimen board</title>
+<desc id="desc">A controlled, dimensionless comparison of EB Garamond, Inter, and IBM Plex Sans across unified, segmented, and distributed calendar layouts. All specimens use identical calendar content and chronograph register positions by row.</desc>
+<rect width="1800" height="1320" fill="#f2efe7"/>
+<g fill="#24231f" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">
+ <text x="900" y="48" font-size="25" letter-spacing="6">STEWARD  /  C-01M</text>
+ <text x="900" y="78" font-size="13" letter-spacing="3" fill="#6a675f">TYPEFACE FAMILY × CALENDAR PRESENTATION SPECIMEN</text>
+ <text x="900" y="108" font-size="11" fill="#77736b">SCHEMATIC STUDY  ·  NOT TO SCALE  ·  NO FONT SELECTED</text>
+</g>
+<g font-family="Arial, Helvetica, sans-serif" fill="#292824" text-anchor="middle">
+ <text x="360" y="160" font-size="21" font-weight="bold">A  /  EB GARAMOND</text>
+ <text x="900" y="160" font-size="21" font-weight="bold">B  /  INTER</text>
+ <text x="1440" y="160" font-size="21" font-weight="bold">C  /  IBM PLEX SANS</text>
+ <text x="360" y="184" font-size="11" fill="#77736b">HERITAGE / EXPRESSIVE</text>
+ <text x="900" y="184" font-size="11" fill="#77736b">CONTEMPORARY / NEUTRAL</text>
+ <text x="1440" y="184" font-size="11" fill="#77736b">INSTRUMENT / TECHNICAL</text>
+</g>
+<g stroke="#c9c3b7" stroke-width="1"><path d="M35 205H1765 M35 565H1765 M35 925H1765"/></g>
+<g font-family="Arial, Helvetica, sans-serif" fill="#555149">
+ <text x="42" y="230" font-size="13" font-weight="bold">P1  /  UNIFIED</text>
+ <text x="42" y="248" font-size="10">Continuous calendar band</text>
+ <text x="42" y="590" font-size="13" font-weight="bold">P2  /  SEGMENTED</text>
+ <text x="42" y="608" font-size="10">Three aligned fields</text>
+ <text x="42" y="950" font-size="13" font-weight="bold">P3  /  DISTRIBUTED</text>
+ <text x="42" y="968" font-size="10">Separate indications</text>
+</g>
+<defs>
+ <g id="dial">
+  <rect x="0" y="0" width="340" height="300" rx="26" fill="#e2ddcf" stroke="#56534b" stroke-width="2.5"/>
+  <rect x="10" y="10" width="320" height="280" rx="20" fill="#f8f5ed" stroke="#827d72" stroke-width="1.2"/>
+  <text x="170" y="36" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11" letter-spacing="3" fill="#33312c">STEWARD</text>
+  <g fill="none" stroke="#68645b" stroke-width="1.5"><circle cx="102" cy="154" r="27"/><circle cx="238" cy="154" r="27"/><circle cx="170" cy="245" r="27"/></g>
+  <g fill="#403e38" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="8"><text x="102" y="157">RUN</text><text x="238" y="157">30 MIN</text><text x="170" y="248">12 H</text></g>
+  <circle cx="170" cy="196" r="3.5" fill="#383630"/>
+  <path d="M170 196L145 171 M170 196L197 210" stroke="#383630" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M170 196L170 160" stroke="#9a3330" stroke-width="1.5" stroke-linecap="round"/>
+ </g>
+</defs>
+<!-- P1: identical compact and expanded strings across font columns -->
+<g transform="translate(145 265)"><use href="#dial"/><rect x="35" y="52" width="270" height="32" rx="3" fill="#d6d0c2" stroke="#656158"/><text x="170" y="73" text-anchor="middle" font-family="'EB Garamond', Georgia, serif" font-size="15" fill="#24231f">MON · 08 · JAN</text><text x="170" y="104" text-anchor="middle" font-family="'EB Garamond', Georgia, serif" font-size="9" fill="#5b574f">WEDNESDAY · 28 · SEPTEMBER</text></g>
+<g transform="translate(685 265)"><use href="#dial"/><rect x="35" y="52" width="270" height="32" rx="3" fill="#d6d0c2" stroke="#656158"/><text x="170" y="73" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="15" fill="#24231f">MON · 08 · JAN</text><text x="170" y="104" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="9" fill="#5b574f">WEDNESDAY · 28 · SEPTEMBER</text></g>
+<g transform="translate(1225 265)"><use href="#dial"/><rect x="35" y="52" width="270" height="32" rx="3" fill="#d6d0c2" stroke="#656158"/><text x="170" y="73" text-anchor="middle" font-family="'IBM Plex Sans', Arial, sans-serif" font-size="15" fill="#24231f">MON · 08 · JAN</text><text x="170" y="104" text-anchor="middle" font-family="'IBM Plex Sans', Arial, sans-serif" font-size="9" fill="#5b574f">WEDNESDAY · 28 · SEPTEMBER</text></g>
+<!-- P2: same segmented contents in every family -->
+<g transform="translate(145 625)"><use href="#dial"/><rect x="24" y="52" width="116" height="32" rx="3" fill="#d6d0c2" stroke="#656158"/><rect x="146" y="52" width="48" height="32" rx="3" fill="#d6d0c2" stroke="#656158"/><rect x="200" y="52" width="116" height="32" rx="3" fill="#d6d0c2" stroke="#656158"/><g font-family="'EB Garamond', Georgia, serif" font-size="12" fill="#24231f" text-anchor="middle"><text x="82" y="73">WEDNESDAY</text><text x="170" y="73">28</text><text x="258" y="73">SEPTEMBER</text></g></g>
+<g transform="translate(685 625)"><use href="#dial"/><rect x="24" y="52" width="116" height="32" rx="3" fill="#d6d0c2" stroke="#656158"/><rect x="146" y="52" width="48" height="32" rx="3" fill="#d6d0c2" stroke="#656158"/><rect x="200" y="52" width="116" height="32" rx="3" fill="#d6d0c2" stroke="#656158"/><g font-family="Inter, Arial, sans-serif" font-size="12" fill="#24231f" text-anchor="middle"><text x="82" y="73">WEDNESDAY</text><text x="170" y="73">28</text><text x="258" y="73">SEPTEMBER</text></g></g>
+<g transform="translate(1225 625)"><use href="#dial"/><rect x="24" y="52" width="116" height="32" rx="3" fill="#d6d0c2" stroke="#656158"/><rect x="146" y="52" width="48" height="32" rx="3" fill="#d6d0c2" stroke="#656158"/><rect x="200" y="52" width="116" height="32" rx="3" fill="#d6d0c2" stroke="#656158"/><g font-family="'IBM Plex Sans', Arial, sans-serif" font-size="12" fill="#24231f" text-anchor="middle"><text x="82" y="73">WEDNESDAY</text><text x="170" y="73">28</text><text x="258" y="73">SEPTEMBER</text></g></g>
+<!-- P3: same distributed contents in every family -->
+<g transform="translate(145 985)"><use href="#dial"/><rect x="18" y="53" width="130" height="31" rx="3" fill="#d6d0c2" stroke="#656158"/><rect x="192" y="53" width="130" height="31" rx="3" fill="#d6d0c2" stroke="#656158"/><rect x="108" y="100" width="124" height="31" rx="3" fill="#d6d0c2" stroke="#656158"/><g font-family="'EB Garamond', Georgia, serif" font-size="13" fill="#24231f" text-anchor="middle"><text x="83" y="74">THURSDAY</text><text x="257" y="74">30</text><text x="170" y="121">NOVEMBER</text></g></g>
+<g transform="translate(685 985)"><use href="#dial"/><rect x="18" y="53" width="130" height="31" rx="3" fill="#d6d0c2" stroke="#656158"/><rect x="192" y="53" width="130" height="31" rx="3" fill="#d6d0c2" stroke="#656158"/><rect x="108" y="100" width="124" height="31" rx="3" fill="#d6d0c2" stroke="#656158"/><g font-family="Inter, Arial, sans-serif" font-size="13" fill="#24231f" text-anchor="middle"><text x="83" y="74">THURSDAY</text><text x="257" y="74">30</text><text x="170" y="121">NOVEMBER</text></g></g>
+<g transform="translate(1225 985)"><use href="#dial"/><rect x="18" y="53" width="130" height="31" rx="3" fill="#d6d0c2" stroke="#656158"/><rect x="192" y="53" width="130" height="31" rx="3" fill="#d6d0c2" stroke="#656158"/><rect x="108" y="100" width="124" height="31" rx="3" fill="#d6d0c2" stroke="#656158"/><g font-family="'IBM Plex Sans', Arial, sans-serif" font-size="13" fill="#24231f" text-anchor="middle"><text x="83" y="74">THURSDAY</text><text x="257" y="74">30</text><text x="170" y="121">NOVEMBER</text></g></g>
+<g font-family="Arial, Helvetica, sans-serif" text-anchor="middle" fill="#666158"><text x="900" y="1308" font-size="10">Font-family declarations are requests, not embedded font files. Actual appearance depends on installed fonts and renderer fallback.</text></g>
+</svg>
