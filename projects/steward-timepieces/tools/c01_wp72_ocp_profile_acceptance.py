@@ -7,10 +7,15 @@ contact, axial stack, tolerance, or manufacturing release is claimed.
 from __future__ import annotations
 
 import json
+from pathlib import Path
 from OCP.BRepBuilderAPI import BRepBuilderAPI_MakeFace, BRepBuilderAPI_MakePolygon
 from OCP.BRepCheck import BRepCheck_Analyzer
+from OCP.BRep import BRep_Builder
 from OCP.TopAbs import TopAbs_FACE
 from OCP.TopExp import TopExp_Explorer
+from OCP.TopoDS import TopoDS_Compound
+from OCP.IFSelect import IFSelect_RetDone
+from OCP.STEPControl import STEPControl_AsIs, STEPControl_Reader, STEPControl_Writer
 from OCP.gp import gp_Pnt
 
 from c01_wp72l_backlash_profiles import generate_backlash_adjusted_mesh
@@ -47,6 +52,9 @@ def profile_to_face(profile):
 
 def run_acceptance():
     records = []
+    compound = TopoDS_Compound()
+    compound_builder = BRep_Builder()
+    compound_builder.MakeCompound(compound)
     for mesh_id, teeth, shifts, center in MESHES:
         for target in TARGET_BACKLASH_MM:
             mesh = generate_backlash_adjusted_mesh(
@@ -62,6 +70,7 @@ def run_acceptance():
             member_results = []
             for member in mesh["members"]:
                 face = profile_to_face(member["profile"])
+                compound_builder.Add(compound, face)
                 member_results.append({
                     "member": member["member"],
                     "profile_id": member["profile"]["profile_id"],
@@ -75,6 +84,33 @@ def run_acceptance():
                 "members": member_results,
                 "status": "OCP_PLANAR_PROFILE_FACE_PASS",
             })
+    artifact_dir = Path("artifacts")
+    artifact_dir.mkdir(parents=True, exist_ok=True)
+    step_path = artifact_dir / "c01_wp72l_profiles.step"
+    writer = STEPControl_Writer()
+    transfer_status = writer.Transfer(compound, STEPControl_AsIs)
+    if transfer_status != IFSelect_RetDone:
+        raise RuntimeError(f"STEP transfer failed: {transfer_status}")
+    write_status = writer.Write(str(step_path))
+    if write_status != IFSelect_RetDone:
+        raise RuntimeError(f"STEP write failed: {write_status}")
+    reader = STEPControl_Reader()
+    read_status = reader.ReadFile(str(step_path))
+    if read_status != IFSelect_RetDone or reader.TransferRoots() <= 0:
+        raise RuntimeError("STEP round-trip import failed")
+    imported = reader.OneShape()
+    if imported.IsNull() or not BRepCheck_Analyzer(imported).IsValid():
+        raise RuntimeError("STEP round-trip shape is null or invalid")
+    imported_face_count = 0
+    imported_faces = TopExp_Explorer(imported, TopAbs_FACE)
+    while imported_faces.More():
+        imported_face_count += 1
+        imported_faces.Next()
+    expected_face_count = sum(len(row["members"]) for row in records)
+    if imported_face_count != expected_face_count:
+        raise RuntimeError(
+            f"STEP round-trip face count mismatch: {imported_face_count} != {expected_face_count}"
+        )
     return {
         "candidate_id": "C01-WP72L-TO-OCP-PLANAR-FACES-001",
         "status": "ALL_SOURCE_PROFILES_IMPORTED_AS_VALID_BREP_FACES",
@@ -82,7 +118,10 @@ def run_acceptance():
         "module_mm": 0.08,
         "mesh_instances": len(MESHES),
         "backlash_targets_um": [value * 1000.0 for value in TARGET_BACKLASH_MM],
-        "profile_faces_validated": sum(len(row["members"]) for row in records),
+        "profile_faces_validated": expected_face_count,
+        "step_export": str(step_path),
+        "step_round_trip_valid": True,
+        "step_round_trip_face_count": imported_face_count,
         "cases": records,
         "release_flags": {
             "actual_wp72l_profile_coordinates_used": True,
