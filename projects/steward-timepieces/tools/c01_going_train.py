@@ -215,6 +215,43 @@ def evaluate_outputs(data: dict[str, Any]) -> dict[str, Any]:
     }
 
 
+
+def compare_wheel_advancement_rate(
+    balance_hz: Any,
+    advancement_events_per_cycle: Any,
+    advancement_events_per_revolution: Any,
+) -> dict[str, Any]:
+    """Return exact conditional wheel RPM from explicit advancement events.
+
+    This general form distinguishes wheel-advancement events from balance
+    beats and from lock/impulse actions. Each wheel in a multi-wheel escapement
+    must be evaluated independently. No tooth count is inferred.
+    """
+    hz = _fraction(balance_hz, "balance_hz", positive=True)
+    events_per_cycle = _positive_int(
+        advancement_events_per_cycle, "advancement_events_per_cycle"
+    )
+    events_per_revolution = _positive_int(
+        advancement_events_per_revolution, "advancement_events_per_revolution"
+    )
+    events_per_second = hz * events_per_cycle
+    revolutions_per_second = events_per_second / events_per_revolution
+    speed_rpm = revolutions_per_second * 60
+    return {
+        "balance_frequency_hz": str(hz),
+        "wheel_advancement_events_per_cycle": events_per_cycle,
+        "wheel_advancement_events_per_revolution": events_per_revolution,
+        "wheel_advancement_events_per_second": str(events_per_second),
+        "conditional_wheel_speed_rpm": str(speed_rpm),
+        "status": "conditional_on_explicit_wheel_advancement_definition",
+        "candidate_only": True,
+        "note": (
+            "No tooth count or event convention is inferred; evaluate each "
+            "independently rotating wheel separately."
+        ),
+    }
+
+
 def compare_escapement_frequency(balance_hz: Any, beats_per_balance_cycle: Any,
                                   escape_wheel_teeth: Any,
                                   lock_events_per_escape_revolution: Any) -> dict[str, Any]:

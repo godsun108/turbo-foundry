@@ -18,6 +18,11 @@ class TestWP75GoingTrain(unittest.TestCase):
     def test_initial_functional_graph_is_structurally_valid(self):
         self.assertIn("schema_valid", validate_graph(self.baseline))
 
+    def test_p1_calendar_branch_is_weekday_date_only(self):
+        node = next(node for node in self.baseline["nodes"] if node["id"] == "P1-CALENDAR")
+        self.assertEqual(node["role"], "weekday_date_calendar_branch")
+        self.assertNotIn("month", node["role"].lower())
+
     def test_duplicate_node_id_is_rejected(self):
         data = deepcopy(self.baseline)
         data["nodes"].append(deepcopy(data["nodes"][0]))

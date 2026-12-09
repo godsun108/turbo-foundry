@@ -131,8 +131,8 @@ The model compares chronograph stopped/running energy demand only when measureme
 Day and date mechanism energy must be assessed across the full changeover cycle. Measure normal drive load, jumper/spring work, friction, indexing impacts, correction operations, and any carry interaction.
 
 Required tests:
-- ordinary day/date changeover;
-- month-end date transition and date rollover;
+- ordinary daily mechanical changeover: advance weekday once and date once on the 31-position wheel, including its natural 31→1 wrap;
+- shorter-month user correction after the ordinary daily changeover: manually advance the date only by 3, 2, or 1 positions after 28-, 29-, or 30-day months respectively; no month length is sensed or stored by the C-01 mechanism;
 - day indication cycle;
 - independent correction in every approved crown position;
 - correction near the prohibited changeover window;
