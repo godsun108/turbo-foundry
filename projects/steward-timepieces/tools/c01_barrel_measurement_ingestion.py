@@ -15,7 +15,8 @@ import io
 from collections import defaultdict
 from typing import Any
 
-from c01_barrel_data_schema import SchemaError, validate_manifest, validate_records
+from c01_barrel_data_schema import (NUMERIC_FIELDS, SchemaError,
+                                    validate_manifest, validate_records)
 from c01_barrel_power import evaluate_usable_barrel_window, integrate_torque_angle
 
 
@@ -99,6 +100,18 @@ def ingest_torque_angle_csv(
         validation = validate_records(rows, manifest=manifest)
     except SchemaError as exc:
         raise IngestionError(f"WP-96 record validation failed: {exc}") from exc
+
+    # CSV blank numeric cells are represented by empty strings, while the
+    # normalized record contract uses None for an absent measurement.
+    rows = [
+        {**row, **{
+            field: (None if row.get(field) is None or
+                    (isinstance(row.get(field), str) and not row[field].strip())
+                    else row[field])
+            for field in NUMERIC_FIELDS
+        }}
+        for row in rows
+    ]
 
     if any(str(row.get("source_file_sha256", "")).lower() != digest for row in rows):
         raise IngestionError("every normalized record source digest must match native raw bytes")
