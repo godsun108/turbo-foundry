@@ -120,7 +120,7 @@ class WP97IngestionTests(unittest.TestCase):
             if row["channel_id"] == angle_id:
                 row["angle_rad"] = str(2.0 - float(row["angle_rad"]))
         output = io.StringIO()
-        writer = csv.DictWriter(output, fieldnames=CSV_FIELDS, lineterminator="\\n")
+        writer = csv.DictWriter(output, fieldnames=CSV_FIELDS, lineterminator="\n")
         writer.writeheader()
         writer.writerows(rows)
         unloading_csv = output.getvalue().encode("utf-8")
