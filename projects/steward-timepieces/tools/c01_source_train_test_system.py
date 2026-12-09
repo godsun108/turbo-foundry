@@ -42,7 +42,6 @@ def validate_channel_register(channels: list[dict[str, Any]]) -> dict[str, Any]:
     normalized = []
     required = ("channel_id", "measurand", "unit", "boundary_id", "sensor_id",
                 "instrument_id", "calibration_record_id", "calibration_status",
-                "range_min", "range_max", "resolution", "bandwidth_hz",
                 "sample_method", "timebase_id", "evidence_id", "source_revision",
                 "loading_assessment_id", "anti_alias_disposition")
     for c in channels:
@@ -52,10 +51,10 @@ def validate_channel_register(channels: list[dict[str, Any]]) -> dict[str, Any]:
         ids.append(cid); kinds.add(c["measurand"])
         if c["calibration_status"] != "current":
             raise ValueError(f"{cid}: calibration must be current")
-        lo = _num(c["range_min"], f"{cid}.range_min")
-        hi = _num(c["range_max"], f"{cid}.range_max")
-        _num(c["resolution"], f"{cid}.resolution", positive=True)
-        bw = _num(c["bandwidth_hz"], f"{cid}.bandwidth_hz", positive=True)
+        lo = _num(c.get("range_min"), f"{cid}.range_min")
+        hi = _num(c.get("range_max"), f"{cid}.range_max")
+        _num(c.get("resolution"), f"{cid}.resolution", positive=True)
+        bw = _num(c.get("bandwidth_hz"), f"{cid}.bandwidth_hz", positive=True)
         if hi <= lo:
             raise ValueError(f"{cid}: range_max must exceed range_min")
         rate = c.get("sample_rate_hz")
