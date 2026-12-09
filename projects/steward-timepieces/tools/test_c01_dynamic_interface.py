@@ -92,7 +92,7 @@ class WP98DynamicInterfaceTests(unittest.TestCase):
         with self.assertRaises(DynamicInterfaceError):
             self.evaluate(dataset=d)
         _, d = fixture()
-        d["samples"].pop()
+        d["samples"] = d["samples"][:1]
         with self.assertRaises(DynamicInterfaceError):
             self.evaluate(dataset=d)
 
